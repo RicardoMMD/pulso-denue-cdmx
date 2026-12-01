@@ -12,11 +12,19 @@ PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
 EDICION  ?= 2026-05
 
-.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar
+.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar esperado esperado-al-dia
 
 ## verify: comprobación completa antes de dar algo por terminado (solo lectura)
-verify: ci tunel test
+verify: ci tunel test esperado-al-dia
 	@echo "verify: OK"
+
+## esperado: recalcula las cifras esperadas del banco del Analista (EDICION=2026-05; solo lectura, rol del Analista)
+esperado: tunel
+	@cd backend && $(ENV) && uv run --group base python -m evaluacion.exportar_esperado $(EDICION)
+
+## esperado-al-dia: falla si las referencias del banco ya no dan lo guardado en esperado/<EDICION>.json
+esperado-al-dia: tunel
+	@cd backend && $(ENV) && uv run --group base python -m evaluacion.exportar_esperado --comprobar $(EDICION)
 
 ## ci: lo que corre GitHub Actions, sin base de datos: check + contratos + diseno
 ci: check contratos diseno

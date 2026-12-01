@@ -75,7 +75,6 @@ def test_los_bancos_del_repo_son_validos():
     # catálogo de la edición
     ({"lugar": {"tipo": "colonia", "claves": ["999-999"]}}, "no existe en 2026-05"),
     ({"giro": {"clases": ["999999"]}}, "no existe en SCIAN"),
-    ({"edicion": "2031-05"}, "no hay catálogo de referencias"),
     # escena contra el contrato
     ({"escena": {"escena.tipo": "rarezas"}}, "escena: escena.tipo"),
     ({"escena": {"escena.inventado": 1}}, "escena: escena.inventado"),
@@ -86,6 +85,12 @@ def test_los_bancos_del_repo_son_validos():
 def test_cada_regla_rechaza_su_caso(cambios, esperado):
     msgs = errores(con(**cambios))
     assert any(esperado in m for m in msgs), msgs
+
+
+def test_edicion_pasada_sin_catalogo_usa_el_vigente():
+    assert errores(con(edicion="2024-11")) == []
+    assert any("no existe en 2026-05" in m
+               for m in errores(con(edicion="2024-11", lugar={"tipo": "colonia", "claves": ["999-999"]})))
 
 
 def test_cte_no_cuenta_como_tabla_ajena():

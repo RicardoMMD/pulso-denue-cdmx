@@ -33,6 +33,7 @@ from .caso import Caso
 
 RAIZ_REPO = Path(__file__).resolve().parents[2]
 DIRECTORIO_BANCO = Path(__file__).resolve().parent / "banco"
+DIRECTORIO_ESPERADO = Path(__file__).resolve().parent / "esperado"
 SEMANTIC_YML = RAIZ_REPO / "dbt" / "models" / "semantic" / "_semantic.yml"
 PREFIJOS = {"ajuste": "a", "ciego": "c"}
 PARAMETROS = {"edicion"}
@@ -167,12 +168,15 @@ def validar_banco(datos, ref_vigente: Referencias, archivo: str, tablas: frozens
         vistos.add(caso.id)
         if prefijo and not caso.id.startswith(prefijo):
             propios.append(f"en {Path(archivo).name} los ids empiezan con «{prefijo}»")
+        # Solo se exporta el catálogo de la edición vigente (semantic.lugar describe la vigente). Un caso de una
+        # edición pasada se revisa con el catálogo de esa edición si existe y, si no, con el vigente: las claves de
+        # lugar cambian poco, y que la referencia corra en esa edición lo comprueba `esperado`.
         ref = ref_vigente
         if caso.edicion != "vigente":
             try:
                 ref = referencias_de(caso.edicion)
             except FileNotFoundError:
-                propios.append(f"edicion: no hay catálogo de referencias para {caso.edicion}")
+                pass
         if caso.referencia:
             propios += errores_referencia(caso.referencia, [c.columna for c in caso.cifras], tablas)
         propios += errores_catalogo(caso, ref)
@@ -180,6 +184,22 @@ def validar_banco(datos, ref_vigente: Referencias, archivo: str, tablas: frozens
         errores += [ErrorCaso(archivo, caso.id, m) for m in propios]
         casos.append(caso)
     return casos, errores
+
+
+def errores_esperado(casos: list[Caso], edicion: str, directorio: Path = DIRECTORIO_ESPERADO) -> list[ErrorCaso]:
+    """Sin base: cada caso con referencia tiene su cifra guardada, y no sobran cifras de casos que ya no existen."""
+    import json
+    ruta = directorio / f"{edicion}.json"
+    con_referencia = {c.id for c in casos if c.referencia}
+    if not con_referencia:
+        return []
+    if not ruta.exists():
+        return [ErrorCaso(ruta.name, None, f"falta; genéralo con `make esperado EDICION={edicion}`")]
+    guardados = set(json.loads(ruta.read_text(encoding="utf-8"))["casos"])
+    return ([ErrorCaso(ruta.name, cid, "falta su cifra esperada; corre `make esperado`")
+             for cid in sorted(con_referencia - guardados)] +
+            [ErrorCaso(ruta.name, cid, "sobra: el caso ya no existe o no tiene referencia")
+             for cid in sorted(guardados - con_referencia)])
 
 
 def _normal(texto: str) -> str:
@@ -201,7 +221,7 @@ def main(argv: list[str] | None = None) -> int:
 
     errores: list[ErrorCaso] = []
     preguntas: dict[str, str] = {}
-    total = 0
+    todos: list[Caso] = []
     for ruta in rutas:
         try:
             datos = yaml.safe_load(ruta.read_text(encoding="utf-8"))
@@ -210,19 +230,21 @@ def main(argv: list[str] | None = None) -> int:
             continue
         casos, propios = validar_banco(datos, ref, ruta.name, tablas)
         errores += propios
-        total += len(casos)
+        todos += casos
         for c in casos:  # una pregunta repetida entre ajuste y ciego filtra el ciego
             clave = _normal(c.pregunta)
             if clave in preguntas:
                 errores.append(ErrorCaso(ruta.name, c.id, f"la pregunta repite la de {preguntas[clave]}"))
             preguntas[clave] = f"{ruta.name}:{c.id}"
 
+    if not args.archivos:  # el banco completo: sus cifras esperadas tienen que estar al día
+        errores += errores_esperado(todos, edicion)
     for e in errores:
         print(e, file=sys.stderr)
     if errores:
         print(f"validar-banco: {len(errores)} errores en {len(rutas)} bancos", file=sys.stderr)
         return 1
-    print(f"validar-banco: OK ({total} casos en {len(rutas)} bancos, edición vigente {edicion})")
+    print(f"validar-banco: OK ({len(todos)} casos en {len(rutas)} bancos, edición vigente {edicion})")
     return 0
 
 

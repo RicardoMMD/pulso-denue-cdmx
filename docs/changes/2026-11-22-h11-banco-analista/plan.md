@@ -241,7 +241,10 @@ Rama `h11-banco-analista`, desde `ruta-analista` (que trae este plan).
 - Entra a `make ci`.
 - **Resultado:** `backend/evaluacion/caso.py` (el modelo `Caso`, con las reglas por tipo) y `validar_banco.py`. Una referencia válida es un solo `SELECT`, solo sobre tablas documentadas en `_semantic.yml`, con `:edicion` como único parámetro, y devuelve las columnas que piden las cifras. Hay 35 pruebas en `backend/tests/evaluacion/`, una por regla. `banco/ajuste.yml` tiene los casos a01 (fondas en la Roma), a02 (comercio en Iztapalapa, mixta) y a03 (papelerías cerca del metro, aclaración). Sus referencias todavía no se corren: eso es el paso 2. `sqlglot` entró a las dependencias base y el validador corre en `make contratos` (dentro de `make ci`).
 
-### Paso 2 · Banco de ajuste (30 casos; con túnel, solo lectura; después de H07)
+### Paso 2 · Banco de ajuste (30 casos; con túnel, solo lectura; después de H07) ✅ 1 dic 2026
+- **Resultado:** 30 casos en `banco/ajuste.yml`, contra 2026-05 (H07 se omitió): 12 cuantitativas, 5 metodológicas, 4 mixtas, 3 fuera de cobertura, 3 de aclaración y 3 adversarias. Las cuantitativas cubren las tres escenas; los territorios ciudad, alcaldía, colonia, estación, línea y conglomerado; cuatro giros coloquiales y tres relaciones espaciales. Hay una mixta con edición fija (2024-11). Las 17 referencias se corrieron con el rol del Analista y se contrastaron por otra vía: conteo por nombre de colonia, `conteo_clase` contra `establecimiento`, radios de `metro_estacion`, suma de estaciones contra `metro_linea` y estratos contra `resumen_territorio`. Todas cuadran.
+- `exportar_esperado.py` escribe `esperado/2026-05.json`, un caso por línea. `make esperado` lo regenera, `make verify` lo comprueba (`esperado-al-dia`) y `make ci` revisa sin base que cada referencia tenga su cifra guardada.
+- Un caso de edición pasada se valida con el catálogo vigente si no hay catálogo de su edición: solo se exporta el de la vigente.
 - Caso por caso: escribir la referencia, correrla y revisar el resultado a ojo.
 - Contrastar con una segunda vía cuando la haya (el guion de H12, `resumen_territorio` contra `conteo_clase`). Si no coinciden, se investiga antes de aceptar el caso.
 - `exportar_esperado.py` y la comprobación en `make verify`.
