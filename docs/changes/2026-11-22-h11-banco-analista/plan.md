@@ -254,7 +254,20 @@ Rama `h11-banco-analista`, desde `ruta-analista` (que trae este plan).
 - Se escribe ahora para que nada de lo que se aprenda al afinar se cuele en él.
 - Sus referencias se revisan, pero el archivo no se mira al afinar.
 
-### Paso 4 · Respuesta y calificador (acuerdo con Ricardo)
+### Paso 4 · Respuesta y calificador (acuerdo con Ricardo) ✅ 1 dic 2026
+- **Resultado:** `analista/respuesta.py`, aprobada por Ricardo. Trae clase, texto, estado, consultas con sus filas, llamadas a herramientas, edición, fecha de corte, costo por modelo, versión y límite alcanzado.
+- `evaluacion/numeros.py` lee los números del texto con reglas explícitas:
+  - Formatos de México. Cada número lleva su precisión (los ceros finales y la palabra «mil» indican redondeo).
+  - No cuentan como cifras las fechas, las ediciones, las líneas del Metro, los códigos SCIAN ni los años.
+  - Hay una lista corta de constantes de método permitidas, cada una con su razón: los radios y los límites de los estratos.
+  - Una proporción de 0 a 1 de una consulta se puede decir como porcentaje.
+- `evaluacion/calificar.py`: los criterios de la tabla, más `sin_consultas` y `lecturas` para las aclaraciones y `solo_semantic` para cualquier consulta. Un criterio que no aplica queda en None. El diagnóstico de lugar y clases sale de las herramientas o de las literales del SQL.
+- `evaluacion/informe.py`: tabla por tipo y por criterio, estados entre corridas, arreglados y rotos con `--contra`, y costo por corrida. `--comprobar` vuelve a calificar en `make ci` las respuestas grabadas.
+- 37 pruebas nuevas, entre ellas todas las que pide la lista de arriba.
+- **Decidido al construirlo:**
+  - La tolerancia de 0.1 puntos deja pasar «52 %» cuando la cifra es 51.9 %.
+  - En una aclaración, la pregunta debe nombrar *todas* las lecturas del caso.
+  - Las cifras secundarias de un caso también se exigen, pero pueden ir redondeadas.
 - `respuesta.py`, acordada antes de seguir.
 - `calificar.py` con las reglas de arriba, incluida "ninguna cifra sin consulta".
 - Pruebas con respuestas de juguete, por tipo: una buena, una con la cifra mal, una con un número huérfano, una sin fecha de corte y una con escena inválida. Para la lectura de números: una cifra redondeada que pasa («casi 3 mil»), una redondeada que no cuenta como cifra principal, un porcentaje calculado por el modelo (huérfano) y los formatos con coma, espacio y «mil».
