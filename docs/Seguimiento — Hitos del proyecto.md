@@ -110,6 +110,7 @@ Preguntas sobre CDMX con respuestas verificadas a mano contra `semantic`.
 - **Entregables:** al menos 20 preguntas para la primera versión (cuantitativas, metodológicas y mixtas), con cifra esperada, consulta de referencia y escena esperada; casos reales de usuarios para resolver lugar.
 - **Terminado cuando:** corre en integración continua y reporta acierto por tipo de pregunta.
 - **Plan (22 nov 2026):** se trabaja junto con H19a como un solo subproyecto, con línea base temprana y registro de experimentos. Plan en `docs/changes/2026-11-22-h11-banco-analista/plan.md`.
+- **Avance (1 dic 2026):** se aprobó el plan con sus decisiones D1 a D8. El paso 1 está terminado: modelo del caso, validador sin base (con sqlglot) en `make ci` y tres casos de ejemplo en `backend/evaluacion/banco/ajuste.yml`.
 
 ### H12 · Guion de "Vida comercial del Metro" ✅
 Historia de 5 a 8 paneles sobre Corredores del Metro (modos línea y ranking).

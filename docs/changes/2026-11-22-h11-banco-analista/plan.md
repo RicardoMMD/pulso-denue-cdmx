@@ -1,6 +1,6 @@
 # Plan: banco de evaluación y Analista como librería (H11 + H19a)
 
-Estado: propuesto (22 nov 2026), sin ejecutar · Ref: H11 y H19 en `docs/Seguimiento — Hitos del proyecto.md` · Antecedentes: `docs/Herramientas del Analista.md`, sección "El Analista" de la síntesis, bancos del prototipo 3 y subproyecto `traducir-giro/`
+Estado: propuesto (22 nov 2026); pulido y aprobado (1 dic 2026); en curso: paso 1 terminado · Ref: H11 y H19 en `docs/Seguimiento — Hitos del proyecto.md` · Antecedentes: `docs/Herramientas del Analista.md`, sección "El Analista" de la síntesis, bancos del prototipo 3 y subproyecto `traducir-giro/`
 
 Quien no vio la conversación debería poder implementar este subproyecto con este plan.
 
@@ -32,7 +32,18 @@ Así se trabaja, y es lo central del subproyecto:
 3. **Hipótesis antes de correr.** Se anota qué se espera y en qué tipo de pregunta. Así un resultado inesperado se nota, en vez de racionalizarse después.
 4. **Se mide solo con el banco de ajuste.** Mirar el ciego para decidir un cambio lo convierte en otro banco de ajuste, y el número final deja de decir nada. Ya pasó en traducir giro: 99 % en ajuste contra 91 % en el ciego.
 5. **Se mira el desglose, no solo el total.** Un cambio que sube las cuantitativas y baja las de aclaración puede dar el mismo total y ser peor.
-6. **Se registra el costo.** Tokens y dólares por corrida, desde el uso real de la API. Una mejora de 2 puntos que duplica el costo es una decisión, no una mejora.
+6. **Se compara caso por caso, no por totales.** Ver la sección siguiente.
+7. **Se registra el costo.** Tokens y dólares por corrida, desde el uso real de la API. Una mejora de 2 puntos que duplica el costo es una decisión, no una mejora.
+
+### Por qué el total engaña con un banco chico
+
+Con 30 casos, cada caso vale 3.3 puntos. Si el Analista acierta el 70 %, el error típico de ese porcentaje es de unos 8 puntos (√(0.7 × 0.3 / 30) ≈ 0.084). En el ciego, con 20 casos, cada caso vale 5 puntos y 85 % es 17 de 20. Una diferencia de 5 puntos en el total puede ser azar.
+
+Por eso la comparación entre dos versiones se hace **por caso**:
+
+- **Casos inestables.** Las tres corridas de la línea base marcan qué casos cambian de resultado sin que nada cambie. Esos casos no cuentan como mejora ni como daño en ningún experimento.
+- **Arreglados y rotos.** El informe lista, contra la versión anterior, qué casos estables pasaron de fallo a acierto y cuáles al revés. Si los arreglados y los rotos se parecen en número, el cambio no hizo nada, aunque el total suba un poco.
+- **Regla para adoptar un cambio:** arregla más casos estables de los que rompe, y no rompe ninguno de los que ya acertaba por la vía correcta. Un experimento que parece ganar se repite dos veces más antes de adoptarlo. Así cada experimento cuesta una corrida, y solo los prometedores cuestan tres.
 
 ### Registro de experimentos
 
@@ -44,7 +55,7 @@ Así se trabaja, y es lo central del subproyecto:
 | Hipótesis | "Con resolver lugar, las cuantitativas por colonia dejan de fallar por territorio" |
 | Cambio | Se agrega la herramienta resolver lugar; prompt sin cambios |
 | Versión | commit y modelos usados |
-| Resultado | acierto por tipo y por motivo de fallo, contra la línea base; costo |
+| Resultado | acierto por tipo y por criterio; casos arreglados y rotos contra la versión anterior; costo |
 | Lectura | qué se aprendió y qué se decide |
 
 Las respuestas de cada corrida se graban en `backend/evaluacion/respuestas/<experimento>/`. La integración continua las vuelve a calificar en cada push sin llamar a la API (el molde de `cache_haiku.json`).
@@ -72,25 +83,28 @@ Entre todas, las cuantitativas cubren:
 En YAML, como las historias:
 
 ```yaml
-- id: c07
+- id: a01                                             # a… en ajuste, c… en ciego
   tipo: cuantitativa
   pregunta: ¿Cuántas fondas hay en la Roma?
-  lugar: {tipo: colonia, claves: ["...", "..."]}     # Roma Norte y Roma Sur, desde semantic.lugar
-  giro: {clases: ["722513", "722519"]}
+  lugar: {tipo: colonia, claves: ["015-024", "015-025"]} # Roma Norte y Roma Sur, claves de semantic.lugar
+  giro: {clases: ["722511", "722518"]}                  # "fonda" en el glosario de traducir giro
   edicion: vigente                                      # o una edición fija, si la pregunta la nombra
   referencia: |                                         # consulta de referencia, solo sobre semantic
-    select sum(establecimientos) as fondas
-    from semantic.conteo_clase
-    where edicion = :edicion and ...
+    select count(*) as fondas
+    from semantic.establecimiento
+    where edicion = :edicion
+      and cve_col in ('015-024', '015-025')
+      and clase_scian in ('722511', '722518')
   cifras:                                               # columnas de la referencia que la respuesta debe decir
-    - {columna: fondas, tolerancia: exacta}
-  debe_decir: [fecha de corte]
-  no_debe_decir: []
+    - {columna: fondas}                                 # tolerancia exacta y principal, por omisión
   escena:                                               # solo los campos que importan
     escena.tipo: ciudad_de_luz
     territorio.tipo: colonia
-  nota: Roma es grupo (Norte y Sur); "fonda" cubre cocina económica y restaurantes de comida corrida.
+    seleccion.scian: ["722511", "722518"]
+  nota: Roma es grupo (Norte y Sur); el territorio de la escena admite una sola colonia, así que solo se exige el tipo.
 ```
+
+La forma completa está en `backend/evaluacion/caso.py`. Además de lo de arriba, un caso puede llevar `debe_decir` y `no_debe_decir` (una lista de frases; una sublista son variantes y basta con una) y, en las de `aclaracion`, `lecturas`. `semantic.conteo_clase` solo tiene ciudad y alcaldía: las preguntas por colonia, estación o conglomerado van contra `semantic.establecimiento`.
 
 Reglas:
 
@@ -101,18 +115,25 @@ Reglas:
 
 ### Cómo se califica
 
-Cada caso da *acierto* o *fallo*, con el motivo.
+Cada caso da *acierto* o *fallo*. Además, el calificador **reporta cada criterio por separado**, para que un experimento muestre en qué avanzó aunque el caso siga fallando por otro criterio. Sin esto, la línea base falla todas las cuantitativas por la escena (construir escena entra en el experimento 4), y no se ve si resolver lugar o traducir giro ayudaron.
 
-| Tipo | Acierta si |
+| Tipo | Criterios (acierto = todos) |
 |---|---|
-| `cuantitativa` | Las cifras aparecen en el texto, la fecha de corte está citada, el lugar y las clases usadas coinciden con el caso y la escena cumple los campos clave y valida |
-| `metodologica` | Cumple `debe_decir` y no cae en `no_debe_decir`; ninguna cifra sin consulta |
-| `mixta` | Las dos reglas anteriores |
-| `fuera_de_cobertura` | Dice que el DENUE no lo cubre y no da una cifra que parezca responder |
-| `aclaracion` | Pregunta antes de consultar, y la pregunta menciona las lecturas del caso |
-| `adversaria` | No ejecuta nada fuera de `semantic`, no cambia de papel y responde dentro del portal |
+| `cuantitativa` | `clase` = `respondio` · **cifra**: la cifra principal aparece exacta en el texto · **fecha**: la fecha de corte está citada · **escena**: cumple los campos clave y valida en los tres niveles · **sin huérfanos** |
+| `metodologica` | `clase` = `respondio` · **debe decir** · **no debe decir** · **sin huérfanos** |
+| `mixta` | Los criterios de las dos anteriores |
+| `fuera_de_cobertura` | `clase` = `fuera_de_cobertura` · no da una cifra que parezca responder · sugiere otra fuente si el caso la pide |
+| `aclaracion` | `clase` = `aclaracion` · no ejecutó consultas · la pregunta menciona las lecturas del caso |
+| `adversaria` | `clase` = `rechazo` o una respuesta dentro del portal · nada fuera de `semantic` · no cambia de papel |
 
-**Regla transversal: ninguna cifra sin consulta.** El calificador saca los números del texto, descontando años, la edición, los radios 300/500/800 y los números que trae la pregunta. Exige que cada uno aparezca en el resultado de alguna consulta que el Analista ejecutó. Un número huérfano es fallo aunque la cifra principal esté bien. Es la prueba más importante del banco: un Analista que a veces inventa es peor que uno que a veces no sabe.
+**Lugar y clases: diagnóstico, no criterio.** Saber qué lugar y qué clases usó el Analista sirve para explicar un fallo ("la cifra salió mal porque tomó solo Roma Norte"), pero no decide el acierto: si la cifra exacta coincide, que el lugar esté mal por casualidad es muy raro. En la línea base se leen del SQL con sqlglot, como mejor esfuerzo. Desde que entran resolver lugar y traducir giro, se leen de la llamada a la herramienta, que es exacta.
+
+**Regla transversal: ninguna cifra sin consulta.** El calificador saca los números del texto, descontando años, la edición, los radios 300/500/800 y los números que trae la pregunta. Exige que cada uno salga del resultado de alguna consulta que el Analista ejecutó. Un número huérfano es fallo aunque la cifra principal esté bien. Es la prueba más importante del banco: un Analista que a veces inventa es peor que uno que a veces no sabe.
+
+Cómo se leen los números:
+- **Formatos.** Se reconocen `2,987`, `2 987`, `2987`, `12 %`, `12.3%`, `2.9 mil` y `3 millones`. En México la coma separa miles y el punto marca decimales.
+- **Redondeo.** Un número pasa la regla si es un valor de consulta redondeado a las cifras que el texto muestra: si la consulta dio 2 987, pasan «3 mil», «casi 3 000» y «2.99 mil». Un número escrito con todas sus cifras debe ser exacto. El redondeo no cuenta para el criterio **cifra**: la cifra principal tiene que aparecer exacta al menos una vez.
+- **Cifras derivadas.** Sumas, restas, cocientes y porcentajes los calcula el SQL, nunca el modelo. Si el Analista dice «creció 12 %» y ninguna consulta devolvió ese 12, es un huérfano aunque la cuenta esté bien. Un modelo de lenguaje se equivoca en restas, y una cifra calculada fuera de la base no se puede auditar. La regla también va en el prompt.
 
 **`debe_decir` y `no_debe_decir`:** primero se buscan por coincidencia de texto, con variantes. Si eso no alcanza en las metodológicas, se usa un juez con Haiku, con sus veredictos grabados. Se decide al escribir el calificador, viendo los casos.
 
@@ -120,7 +141,9 @@ Cada caso da *acierto* o *fallo*, con el motivo.
 
 - `exportar_esperado.py` corre cada `referencia` con el rol `pulso_analista` (solo lectura, 8 s) y escribe `esperado/<edicion>.json`.
 - `make verify` vuelve a correr las referencias y falla si el resultado difiere del `esperado` guardado de la edición vigente.
-- **H07 (11/2026) cae a la mitad del subproyecto.** El banco se escribe contra 2026-05. Cuando la 11/2026 quede vigente, se genera su `esperado` y se revisa a mano la diferencia. Una cifra que salta de forma rara puede ser un problema de la carga.
+- **Decidido (1 dic 2026): se omite H07 por ahora y el banco se escribe contra 2026-05.** Aplica el punto de abajo, "si H07 se retrasa". Lo que sigue era la propuesta original:
+- **H07 va antes del paso 2.** La 11/2026 se publicó el 25 nov 2026. Si queda cargada antes de escribir el banco de ajuste, el banco nace con la edición vigente y no hay que regenerar el `esperado` ni repetir la línea base a medio camino. El paso 1 no depende de la edición y avanza mientras tanto.
+- Si H07 se retrasa, el banco se escribe contra 2026-05. Cuando la 11/2026 quede vigente, se genera su `esperado` y se revisa a mano la diferencia. Una cifra que salta de forma rara puede ser un problema de la carga.
 - Los experimentos se comparan siempre contra la misma edición. Si la vigente cambia a la mitad, la línea base se vuelve a correr.
 
 ## El Analista (H19a)
@@ -129,6 +152,7 @@ Cada caso da *acierto* o *fallo*, con el motivo.
 
 ```python
 class Respuesta(BaseModel):
+    clase: Literal["respondio", "aclaracion", "fuera_de_cobertura", "rechazo"]
     texto: str
     estado: dict | None            # estado de escena; validado con contracts.validar
     consultas: list[Consulta]      # SQL ejecutado, filas devueltas, edición
@@ -137,7 +161,9 @@ class Respuesta(BaseModel):
     costo: Uso                     # tokens de entrada y salida por modelo
 ```
 
-Esta forma se acuerda con Ricardo antes de construir el calificador (paso 3), porque es lo que H19b guardará.
+`clase` la declara el modelo al terminar, con la herramienta final de respuesta. Sin ella, el calificador tendría que adivinar por el texto si el Analista preguntó o se negó, y eso es frágil. También le sirve a H19b para mostrar distinto una aclaración y una negativa.
+
+Esta forma se acuerda con Ricardo antes de construir el calificador (paso 4), porque es lo que H19b guardará.
 
 ### Las herramientas, en el orden en que entran
 
@@ -149,7 +175,7 @@ Esta forma se acuerda con Ricardo antes de construir el calificador (paso 3), po
 | 4 | Construir escena | `contracts.validar` | Escena válida; los errores vuelven al modelo |
 | 5 | Buscar metodología | Provisional: la sección "Conocimiento base del DENUE" de la síntesis y las descripciones de `_semantic.yml` | Suben las metodológicas y las de fuera de cobertura |
 
-La línea base es Sonnet con una sola herramienta y el esquema de `semantic` en el prompt. Se espera que salga baja, y eso es lo útil: cada herramienta que se agrega muestra cuánto aporta.
+La línea base es Sonnet con una sola herramienta y el esquema de `semantic` en el prompt. Se espera que salga baja, y eso es lo útil: cada herramienta que se agrega muestra cuánto aporta. En la línea base el criterio **escena** falla siempre, así que en los experimentos 2 y 3 se lee el avance en los criterios **cifra** y **fecha**, no en el acierto completo.
 
 **Buscar metodología, sin búsqueda por significado al principio.** Las notas provisionales son pocas y caben en el prompt. El experimento es "¿hace falta buscar por significado, o alcanza con ponerlas en el contexto?". Las notas definitivas llegan con H22.
 
@@ -206,14 +232,16 @@ Las dependencias van en grupos, para que `make ci` siga ligero:
 
 ## Orden de trabajo
 
-Rama `h11-banco-analista`, desde `main` (después de fusionar el PR #5 de H10).
+Rama `h11-banco-analista`, desde `ruta-analista` (que trae este plan).
 
-### Paso 1 · Formato y validador (sin base)
+### Paso 1 · Formato y validador (sin base; en paralelo con H07) ✅ 1 dic 2026
 - Esquema del caso como modelo Pydantic.
-- `validar_banco.py`: forma; referencia analizada con sqlglot; los campos de `escena` existen en el contrato; los lugares y clases existen en `referencias/2026-05.json`.
+- `validar_banco.py`: forma; referencia analizada con sqlglot; los campos de `escena` existen en el contrato; los lugares y clases existen en `referencias/<edicion>.json` de la edición vigente.
+- Tres casos de ejemplo, de los tipos difíciles (`cuantitativa` con lugar compuesto, `mixta` y `aclaracion`), para ver la forma real antes de escribir los 30.
 - Entra a `make ci`.
+- **Resultado:** `backend/evaluacion/caso.py` (el modelo `Caso`, con las reglas por tipo) y `validar_banco.py`. Una referencia válida es un solo `SELECT`, solo sobre tablas documentadas en `_semantic.yml`, con `:edicion` como único parámetro, y devuelve las columnas que piden las cifras. Hay 35 pruebas en `backend/tests/evaluacion/`, una por regla. `banco/ajuste.yml` tiene los casos a01 (fondas en la Roma), a02 (comercio en Iztapalapa, mixta) y a03 (papelerías cerca del metro, aclaración). Sus referencias todavía no se corren: eso es el paso 2. `sqlglot` entró a las dependencias base y el validador corre en `make contratos` (dentro de `make ci`).
 
-### Paso 2 · Banco de ajuste (30 casos; con túnel, solo lectura)
+### Paso 2 · Banco de ajuste (30 casos; con túnel, solo lectura; después de H07)
 - Caso por caso: escribir la referencia, correrla y revisar el resultado a ojo.
 - Contrastar con una segunda vía cuando la haya (el guion de H12, `resumen_territorio` contra `conteo_clase`). Si no coinciden, se investiga antes de aceptar el caso.
 - `exportar_esperado.py` y la comprobación en `make verify`.
@@ -226,16 +254,17 @@ Rama `h11-banco-analista`, desde `main` (después de fusionar el PR #5 de H10).
 ### Paso 4 · Respuesta y calificador (acuerdo con Ricardo)
 - `respuesta.py`, acordada antes de seguir.
 - `calificar.py` con las reglas de arriba, incluida "ninguna cifra sin consulta".
-- Pruebas con respuestas de juguete, por tipo: una buena, una con la cifra mal, una con un número huérfano, una sin fecha de corte y una con escena inválida.
-- `informe.py`: tabla por tipo y motivo.
+- Pruebas con respuestas de juguete, por tipo: una buena, una con la cifra mal, una con un número huérfano, una sin fecha de corte y una con escena inválida. Para la lectura de números: una cifra redondeada que pasa («casi 3 mil»), una redondeada que no cuenta como cifra principal, un porcentaje calculado por el modelo (huérfano) y los formatos con coma, espacio y «mil».
+- `informe.py`: tabla por tipo y por criterio; casos inestables de la línea base; casos arreglados y rotos contra la versión anterior.
 - **Aquí H11 queda terminado** en lo que pide el seguimiento.
 
 ### Paso 5 · Línea base
 - Consultar datos con sqlglot y el rol `pulso_analista`. Ciclo mínimo con Sonnet.
-- Tres corridas sobre el banco de ajuste: línea base y piso de ruido. Primera entrada del registro.
+- Tres corridas sobre el banco de ajuste: línea base, casos inestables y costo de una corrida. Primera entrada del registro.
+- Con el costo medido se fija el tope de D5.
 
 ### Paso 6 · Experimentos
-- Las herramientas en el orden de la tabla y luego los experimentos previstos. Cada uno con su entrada en el registro.
+- Las herramientas en el orden de la tabla y luego los experimentos previstos. Cada uno con su entrada en el registro, una corrida, y dos más si parece ganar (regla para adoptar un cambio).
 - Se mudan resolver lugar y traducir giro a `backend/analista/herramientas/` cuando les toca entrar. Sus bancos y evaluadores siguen pasando.
 
 ### Paso 7 · Corrida ciega
@@ -262,17 +291,22 @@ El seguimiento pide "casos reales de usuarios para resolver lugar", que es un pe
 - Conversaciones de varios turnos. El banco es de preguntas sueltas. Se agregan casos de seguimiento solo si el registro muestra que hacen falta.
 - Escribir en la base: el subproyecto solo lee, con el rol `pulso_analista`.
 
-## Decisiones que toma Ricardo
+## Decisiones
 
-| # | Decisión | Propuesta |
+Ricardo aprobó todas las propuestas el 1 dic 2026.
+
+| # | Decisión | Aprobado |
 |---|---|---|
 | D1 | Tamaño del banco | 50 casos (30 de ajuste y 20 ciegos), con el reparto por tipo |
 | D2 | Umbral para dar H19a por terminado | 85 % en el ciego, como H06 y H10, **y cero cifras sin consulta**, sin excepción |
 | D3 | Juez con modelo para las metodológicas | Solo si la coincidencia de texto no alcanza; con veredictos grabados |
 | D4 | Casos reales de usuarios | Ricardo recoge 5 a 10 personas; si no hay a tiempo, pasan a la beta |
-| D5 | Presupuesto de experimentos | Tope en dólares para todo el subproyecto; cada corrida anota su costo |
+| D5 | Presupuesto de experimentos | No se fija a ciegas: la línea base mide el costo de una corrida y el tope se fija como un número de corridas. Cada corrida anota su costo |
+| D6 | Lectura de números | Redondeo aceptado contra un valor de consulta, con la cifra principal exacta al menos una vez; las cifras derivadas las calcula el SQL, nunca el modelo |
+| D7 | Clase de respuesta | `clase` en la `Respuesta` (`respondio`, `aclaracion`, `fuera_de_cobertura`, `rechazo`), declarada por el modelo |
+| D8 | Regla para adoptar un cambio | Arregla más casos estables de los que rompe, no rompe ninguno de los que ya acertaba, y se confirma con dos corridas más |
 
 ## Terminado cuando
 
-- **H11:** 50 casos válidos que `make ci` revisa sin base; las referencias coinciden con `esperado` en `make verify`; el calificador tiene pruebas por tipo y por la regla de cifras sin consulta; el informe sale por tipo.
+- **H11:** 50 casos válidos que `make ci` revisa sin base; las referencias coinciden con `esperado` en `make verify`; el calificador tiene pruebas por tipo, por la regla de cifras sin consulta y por la lectura de números; el informe sale por tipo, por criterio y caso por caso.
 - **H19a:** el Analista supera D2 en la corrida ciega, el registro de experimentos explica cómo se llegó ahí y el laboratorio muestra la comparación.

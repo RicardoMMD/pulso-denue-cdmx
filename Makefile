@@ -7,7 +7,7 @@ ENV      := set -a && . ../.env && set +a
 # Para `check` y `ci`: usa el .env si existe y, si no (GitHub Actions), variables de mentira. `dbt parse` no se conecta.
 ENV_CHECK := set -a && { [ ! -f ../.env ] || . ../.env; } && : $${PULSO_OWNER_USER:=ci} $${PULSO_OWNER_PASSWORD:=ci} && set +a
 DBT_ARGS := --project-dir ../dbt --profiles-dir ../dbt
-PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py traducir-giro/*.py
+PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py backend/evaluacion/*.py traducir-giro/*.py
 # Lo que genera backend/contracts/generar.py: no se edita a mano.
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
 EDICION  ?= 2026-05
@@ -36,11 +36,12 @@ check:
 backend/contracts-ts/node_modules: backend/contracts-ts/package-lock.json
 	@cd backend/contracts-ts && npm ci --silent && touch node_modules
 
-## contratos: contrato de escena sin base — pytest, pruebas de Node, historias y archivos generados al día
+## contratos: contrato de escena sin base — pytest, pruebas de Node, historias, banco del Analista y archivos generados al día
 contratos: backend/contracts-ts/node_modules
 	@cd backend && uv run pytest -q
 	@cd backend/contracts-ts && npm test --silent
 	@cd backend && uv run python -m contracts.validar_historias
+	@cd backend && uv run python -m evaluacion.validar_banco
 	@$(MAKE) --no-print-directory generado-al-dia
 	@echo "contratos: OK"
 

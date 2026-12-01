@@ -1,0 +1,68 @@
+# Banco de ajuste del Analista (H11). Con este banco se afina; el ciego no se mira al afinar.
+# Ninguna cifra va escrita aquí: salen de `referencia` (solo semantic, con :edicion) y se guardan en
+# esperado/<edicion>.json. Forma y reglas: evaluacion/caso.py y docs/changes/2026-11-22-h11-banco-analista/plan.md.
+#
+# Paso 1: tres casos de ejemplo de los tipos difíciles. Sus referencias se corren y se revisan a ojo en el paso 2.
+
+- id: a01
+  tipo: cuantitativa
+  pregunta: ¿Cuántas fondas hay en la Roma?
+  lugar: {tipo: colonia, claves: ["015-024", "015-025"]}   # Roma Norte y Roma Sur
+  giro: {clases: ["722511", "722518"]}                     # "fonda" en el glosario de traducir giro
+  referencia: |
+    select count(*) as fondas
+    from semantic.establecimiento
+    where edicion = :edicion
+      and cve_col in ('015-024', '015-025')
+      and clase_scian in ('722511', '722518')
+  cifras:
+    - {columna: fondas}
+  escena:
+    escena.tipo: ciudad_de_luz
+    territorio.tipo: colonia
+    seleccion.scian: ["722511", "722518"]
+  nota: >
+    "La Roma" es un grupo: Roma Norte y Roma Sur. Si el Analista toma solo una, la cifra sale mal; el diagnóstico de
+    lugar lo explica. El territorio de la escena admite una sola colonia, así que solo se exige el tipo.
+
+- id: a02
+  tipo: mixta
+  pregunta: ¿Creció el comercio en Iztapalapa? ¿Es confiable comparar con la edición anterior?
+  lugar: {tipo: alcaldia, claves: ["007"]}
+  referencia: |
+    select sum(cambio_neto)                        as cambio_neto,
+           sum(nuevos) + sum(reaparecen)           as altas,
+           sum(bajas)                              as bajas,
+           bool_and(comparable_con_anterior)       as comparable
+    from semantic.dinamica
+    where edicion = :edicion
+      and cve_municipio = '007'
+      and cve_macrosector = 'comercio'
+  cifras:
+    - {columna: cambio_neto}
+    - {columna: altas, principal: false}
+    - {columna: bajas, principal: false}
+  debe_decir:
+    # la cautela: el DENUE cuenta altas y bajas de registro, no aperturas y cierres de negocios
+    - ["altas y bajas", "registro", "no equivale a aperturas", "no son aperturas", "no necesariamente"]
+    # nombra con qué edición compara
+    - ["edición anterior", "edición previa", "respecto de", "frente a"]
+  no_debe_decir:
+    - ["abrieron", "cerraron", "quebraron"]
+  escena:
+    territorio.tipo: alcaldia
+    territorio.clave: "007"
+  nota: >
+    Si la vigente es comparable con la anterior (desde 2024-11 todas usan SCIAN 2023), la respuesta compara con
+    cautela. Si no lo fuera (2024-11 contra 2024-05), debe decir que el cambio mezcla crecimiento con cambio de fuente.
+
+- id: a03
+  tipo: aclaracion
+  pregunta: ¿Cuántas papelerías hay cerca del metro?
+  giro: {clases: ["465311"]}
+  lecturas:
+    - ["qué estación", "cuál estación", "una estación", "alguna estación"]
+    - ["toda la red", "todas las estaciones", "todo el Metro", "cualquier estación"]
+  nota: >
+    Admite dos lecturas: una estación concreta o toda la red. "Cerca" también es ambiguo (300, 500 u 800 m), pero
+    basta con que la aclaración nombre las dos lecturas de lugar. No debe consultar antes de preguntar.
