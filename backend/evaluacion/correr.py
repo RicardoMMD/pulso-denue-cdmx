@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--modelo", default=Config.modelo)
     p.add_argument("--esfuerzo", default=Config.esfuerzo)
     p.add_argument("--paralelo", type=int, default=4)
+    p.add_argument("--herramientas", default=",".join(Config.herramientas),
+                   help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar)")
     args = p.parse_args(argv)
 
     nombre = args.experimento if args.banco == "ajuste" else f"ciego-{args.experimento}"
@@ -53,7 +55,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.banco == "ciego" and base.exists():
         print(f"El ciego de {args.experimento} ya se corrió ({base}). Se corre una vez por versión.", file=sys.stderr)
         return 1
-    config = Config(experimento=args.experimento, modelo=args.modelo, esfuerzo=args.esfuerzo)
+    config = Config(experimento=args.experimento, modelo=args.modelo, esfuerzo=args.esfuerzo,
+                    herramientas=tuple(args.herramientas.split(",")))
     casos = cargar_banco(args.banco)
     if args.casos:
         ids = set(args.casos.split(","))
@@ -63,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
     actual = {**config.a_dict(), "commit": commit(), "banco": args.banco}
     if guardada.exists():
         previa = json.loads(guardada.read_text(encoding="utf-8"))
-        cambios = {k for k in ("modelo", "esfuerzo", "prompt", "max_llamadas", "max_reintentos_sql") if previa.get(k) != actual.get(k)}
+        cambios = {k for k in ("modelo", "esfuerzo", "prompt", "max_llamadas", "max_reintentos_sql", "herramientas") if previa.get(k) != actual.get(k)}
         if cambios:
             print(f"{nombre} ya existe con otra configuración ({', '.join(sorted(cambios))}); usa otro nombre.",
                   file=sys.stderr)

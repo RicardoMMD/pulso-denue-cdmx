@@ -1,4 +1,4 @@
-"""Herramienta "Resolver lugar" del Analista (prototipo 3).
+"""Herramienta "Resolver lugar" del Analista (nació en el prototipo 3; vive aquí desde H19a, 1 dic 2026).
 
 Convierte una forma coloquial de nombrar un lugar de la Ciudad de México ("la Roma", "cerca del metro Balderas",
 "a 10 minutos del Zócalo", "Iztapalpa") en identificadores territoriales que el resto del sistema entiende.
@@ -24,7 +24,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-GLOSARIO = json.loads((Path(__file__).parent / "glosario.json").read_text(encoding="utf-8"))
+GLOSARIO = json.loads((Path(__file__).parent / "glosario_lugar.json").read_text(encoding="utf-8"))
 FUERA = set(GLOSARIO["fuera_de_cdmx"])
 
 PRIORIDAD_TIPO = {"ciudad": 0, "alcaldia": 1, "colonia": 2, "estacion_metro": 3, "conglomerado": 4, "calle": 5}
@@ -362,3 +362,37 @@ def resolver_lugar(conn, texto: str) -> dict:
             res["relacion"] = "en"
             res["nota"] = ((res["nota"] + " ") if res["nota"] else "") + "\"Cerca de\" no aplica a una alcaldía; se usa la alcaldía completa."
     return res
+
+
+# --- Como herramienta del Analista -------------------------------------------------------------------------------
+
+DEFINICION = {
+    "name": "resolver_lugar",
+    "description": (
+        "Convierte una forma coloquial de nombrar un lugar de la Ciudad de México en claves de semantic. Entiende "
+        "colonias y zonas (\"la Roma\", \"Polanco\"), alcaldías y sus apodos (\"GAM\"), estaciones y líneas del Metro, "
+        "mercados y plazas, calles, y relaciones como \"cerca del metro Balderas\" o \"a 300 metros de\". Úsala antes de "
+        "consultar datos de un lugar: no adivines claves. Devuelve estado: resuelto (un lugar), grupo (varios que "
+        "juntos forman el lugar: usa todas sus claves), ambiguo (pregunta a la persona cuál), sin_resultado o "
+        "fuera_de_cdmx (dilo tal cual). Claves por tipo: colonia = establecimiento.cve_col; alcaldia = cve_municipio; "
+        "conglomerado = clave_conglomerado; estacion_metro = metro_estacion.estacion_norm (en establecimiento, la "
+        "columna estacion_metro trae el nombre con acentos). Con relacion cerca_de: si el ancla es una estación del "
+        "Metro, cuenta por estación más cercana (establecimiento.estacion_metro = nombre y distancia_metro_m <= radio, "
+        "o semantic.metro_estacion), como lo hace el portal; si es otro lugar, usa ST_DWithin desde `ancla` con "
+        "`radio_m`. Lee `nota` y `confianza`: con confianza baja, confirma el lugar con la persona."),
+    "input_schema": {
+        "type": "object",
+        "properties": {"consulta": {"type": "string",
+                                    "description": "El lugar tal como lo dijo la persona, sin reformular."}},
+        "required": ["consulta"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+
+def ejecutar(conn, args: dict, max_candidatos: int = 8) -> dict:
+    """Ejecuta la herramienta y recorta la respuesta para el contexto del modelo."""
+    r = resolver_lugar(conn, args["consulta"])
+    r["candidatos"] = r["candidatos"][:max_candidatos]
+    return r

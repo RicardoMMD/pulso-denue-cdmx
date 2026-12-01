@@ -14,8 +14,8 @@ from pathlib import Path
 
 import anthropic
 
-from analista.herramientas import consultar_datos
-from analista.prompt import EDICION_VIGENTE, FECHA_CORTE, RESPONDER, SISTEMA, huella
+from analista.herramientas import consultar_datos, resolver_lugar
+from analista.prompt import BASE, EDICION_VIGENTE, FECHA_CORTE, RESPONDER, huella, sistema
 from analista.respuesta import Consulta, Llamada, Respuesta, Uso, UsoModelo
 
 # US$ por millón de tokens (tabla de la guía de la API, 3 nov 2026). Escritura de caché de 5 min = 1.25 × entrada.
@@ -37,9 +37,14 @@ class Config:
     max_reintentos_sql: int = 2
     max_tokens: int = 16000
     max_turnos: int = 12          # tope duro de vueltas al modelo, por si algo no cierra
+    herramientas: tuple[str, ...] = BASE   # en el orden en que entraron (plan, "Las herramientas")
 
     def a_dict(self) -> dict:
-        return {**self.__dict__, "prompt": huella()}
+        return {**self.__dict__, "herramientas": list(self.herramientas), "prompt": huella(self.herramientas)}
+
+
+# Herramientas que no son consultar datos: nombre -> (definición, ejecutar(conn, entrada) -> dict)
+OTRAS = {"resolver_lugar": (resolver_lugar.DEFINICION, resolver_lugar.ejecutar)}
 
 
 def commit() -> str:
@@ -103,11 +108,29 @@ def _usar_consultar(estado: _Estado, conn, entrada: dict, config: Config) -> tup
     return texto, bool(consulta.error)
 
 
+def _usar_otra(estado: _Estado, conn, nombre: str, entrada: dict, config: Config) -> tuple[str, bool]:
+    import json
+    usadas = sum(1 for l in estado.llamadas if l.herramienta != "responder")
+    if usadas >= config.max_llamadas:
+        estado.limite = estado.limite or "llamadas"
+        return (f"Error: límite de {config.max_llamadas} llamadas a herramientas alcanzado. Responde ya con la "
+                f"herramienta responder, con lo que tengas."), True
+    try:
+        salida = OTRAS[nombre][1](conn, entrada)
+    except Exception as e:  # una falla de la herramienta vuelve al modelo como error, no tumba la respuesta
+        msg = " ".join(str(e).split())[:300]
+        estado.llamadas.append(Llamada(herramienta=nombre, entrada=entrada, error=msg))
+        return f"Error: {msg}", True
+    estado.llamadas.append(Llamada(herramienta=nombre, entrada=entrada, salida=salida))
+    return json.dumps(salida, ensure_ascii=False, default=str), False
+
+
 def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) -> Respuesta:
     inicio = time.monotonic()
     estado = _Estado()
     mensajes: list[dict] = [{"role": "user", "content": pregunta}]
-    tools = [consultar_datos.DEFINICION, RESPONDER]
+    tools = [consultar_datos.DEFINICION] + [OTRAS[h][0] for h in config.herramientas if h in OTRAS] + [RESPONDER]
+    texto_sistema = sistema(config.herramientas)
     final: dict | None = None
     recordado = False
 
@@ -117,7 +140,7 @@ def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) 
             max_tokens=config.max_tokens,
             # Marca de caché al final del prompt del sistema: es igual para todas las preguntas, así que la
             # comparten; la marca automática de abajo cubre la conversación de cada pregunta.
-            system=[{"type": "text", "text": SISTEMA, "cache_control": {"type": "ephemeral"}}],
+            system=[{"type": "text", "text": texto_sistema, "cache_control": {"type": "ephemeral"}}],
             tools=tools,
             messages=mensajes,
             thinking={"type": "adaptive"},
@@ -152,6 +175,9 @@ def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) 
                 resultados.append({"type": "tool_result", "tool_use_id": b.id, "content": "Entregado."})
             elif b.name == "consultar_datos":
                 texto, es_error = _usar_consultar(estado, conn, dict(b.input), config)
+                resultados.append({"type": "tool_result", "tool_use_id": b.id, "content": texto, "is_error": es_error})
+            elif b.name in OTRAS and b.name in config.herramientas:
+                texto, es_error = _usar_otra(estado, conn, b.name, dict(b.input), config)
                 resultados.append({"type": "tool_result", "tool_use_id": b.id, "content": texto, "is_error": es_error})
             else:
                 resultados.append({"type": "tool_result", "tool_use_id": b.id,

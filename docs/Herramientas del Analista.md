@@ -28,7 +28,7 @@ El ciclo es siempre el mismo: clasifica la pregunta, resuelve el lugar y traduce
 - **Para qué sirve:** es la herramienta más crítica. Sin un lugar bien resuelto, ninguna cifra territorial es confiable.
 - **Cómo funciona:** es determinista y no usa modelo de lenguaje. Lee `semantic.lugar` y un glosario de alias. Cuando no puede resolver, lo dice.
 - **Qué devuelve:** un estado (`resuelto`, `grupo`, `ambiguo`, `sin_resultado` o `fuera_de_cdmx`), con confianza y una nota. Si hay relación espacial ("cerca de"), trae el ancla y el radio.
-- **Dónde está:** `prototipos/03-resolver-lugar/` (`resolver_lugar.py`, `herramienta.py`, `glosario.json`).
+- **Dónde está:** `backend/analista/herramientas/resolver_lugar.py` (resolutor, definición y ejecución) y `glosario_lugar.json`, desde el 1 dic 2026 (H19a). Los bancos y `evaluar.py` siguen en `prototipos/03-resolver-lugar/`. **Cerca de una estación del Metro** se cuenta por estación más cercana, como el portal; cerca de cualquier otro lugar, con `ST_DWithin`.
 - **Falta:** el respaldo con modelo ligero para los casos que el glosario no cubre, y probarla con usuarios reales (pasa a H19 y H11).
 
 ### 2. Traducir giro

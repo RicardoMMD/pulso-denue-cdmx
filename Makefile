@@ -7,7 +7,7 @@ ENV      := set -a && . ../.env && set +a
 # Para `check` y `ci`: usa el .env si existe y, si no (GitHub Actions), variables de mentira. `dbt parse` no se conecta.
 ENV_CHECK := set -a && { [ ! -f ../.env ] || . ../.env; } && : $${PULSO_OWNER_USER:=ci} $${PULSO_OWNER_PASSWORD:=ci} && set +a
 DBT_ARGS := --project-dir ../dbt --profiles-dir ../dbt
-PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py backend/evaluacion/*.py backend/analista/*.py traducir-giro/*.py
+PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py backend/evaluacion/*.py backend/analista/*.py backend/analista/herramientas/*.py traducir-giro/*.py
 # Lo que genera backend/contracts/generar.py: no se edita a mano.
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
 EDICION  ?= 2026-05
@@ -87,10 +87,10 @@ referencias: tunel
 esquema-analista: tunel
 	@cd backend && $(ENV) && uv run --group analista python -m analista.esquema
 
-## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E01 CORRIDAS=1 CONTRA=E00). Llama a la API: cuesta.
+## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E01 CORRIDAS=1 CONTRA=E00 HERRAMIENTAS=consultar_datos,resolver_lugar). Llama a la API: cuesta.
 CORRIDAS ?= 1
 eval-analista: tunel
-	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA))
+	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA)) $(if $(HERRAMIENTAS),--herramientas $(HERRAMIENTAS))
 
 ## eval-analista-ciego: el banco ciego, UNA vez por versión del Analista (EXP=E05). Se niega a repetirse.
 eval-analista-ciego: tunel
@@ -98,4 +98,4 @@ eval-analista-ciego: tunel
 
 ## eval-lugar: banco del prototipo 3 (reescribe resultados.md)
 eval-lugar: tunel
-	@cd pipeline && $(ENV) && PYTHONPATH=../prototipos/03-resolver-lugar uv run python ../prototipos/03-resolver-lugar/evaluar.py
+	@cd pipeline && $(ENV) && PYTHONPATH=../backend uv run python ../prototipos/03-resolver-lugar/evaluar.py

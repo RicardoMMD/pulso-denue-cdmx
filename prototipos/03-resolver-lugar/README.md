@@ -11,9 +11,9 @@ glosario de alias de CDMX. Cuando no puede resolver, lo dice; nunca inventa un l
 | Archivo | Qué hace |
 | --- | --- |
 | `dbt/models/semantic/lugar.sql` | Catálogo único: ciudad, 16 alcaldías, 1 543 colonias, 163 estaciones, 2 885 conglomerados y 9 655 calles (por alcaldía), con punto representativo |
-| `resolver_lugar.py` | Interpreta la consulta y la resuelve (`resolver_lugar(conn, texto)`) |
-| `glosario.json` | Alias de CDMX que el catálogo oficial no trae (La Roma, Polanco, el Centro, Tepito, CU, Eje Central…) y municipios de fuera |
-| `herramienta.py` / definición | Definición para el ciclo de herramientas de la API de Claude y su ejecución |
+| `resolver_lugar.py` | **Se mudó a `backend/analista/herramientas/` (1 dic 2026, H19a).** Interpreta la consulta y la resuelve (`resolver_lugar(conn, texto)`) |
+| `glosario.json` | **Ahora `backend/analista/herramientas/glosario_lugar.json`.** Alias de CDMX que el catálogo oficial no trae (La Roma, Polanco, el Centro, Tepito, CU, Eje Central…) y municipios de fuera |
+| `herramienta.py` / definición | **Unida a `resolver_lugar.py` en el backend.** Definición para el ciclo de herramientas de la API de Claude y su ejecución |
 | `casos_prueba.json`, `casos_ciegos*.json`, `evaluar.py` | Bancos de pruebas y evaluador; escribe `resultados*.md` |
 
 ## Cómo resuelve

@@ -52,3 +52,22 @@ informe en `respuestas/<id>/informe.json`; `make ci` las vuelve a calificar en c
     gana la variante "no es una comparación válida". Antes de estos cambios, E00 daba 8, 8 y 9 de 30.
 - **Siguiente:** E01 agrega *resolver lugar* (plan). Hipótesis aparte: un ejemplo en el prompt de "las cuentas en el
   SQL" o un reintento cuando el texto trae números que no salen de las consultas podría bajar los huérfanos.
+
+**Decisiones de Ricardo sobre E00 (1 dic 2026):**
+- D5, presupuesto de todo el subproyecto: **US$10**, unas 40 corridas de US$0.25.
+- a01 se queda: «la Roma» son Roma Norte y Roma Sur.
+- Se aceptan los números de la documentación del esquema (exactos y de 10 en adelante).
+- El reparto del ajuste se queda en 13 cuantitativas y 2 adversarias.
+
+Gastado hasta aquí: US$0.90 (prueba corta y E00).
+
+## E01 · 1 dic 2026 · + resolver lugar
+
+- **Hipótesis (escrita antes de correr):**
+  - **a01 (la Roma):** deja de pedir aclaración, porque el resolver devuelve el grupo Roma Norte y Roma Sur.
+  - **a07, a08 y a11 (cerca del metro):** cuentan por estación más cercana, como dice la descripción de la herramienta.
+  - **Diagnóstico de lugar:** sube en colonias, estaciones y conglomerados.
+  - **Lo que no cambia:** el acierto de las cuantitativas sigue en 0, porque falta la escena. El avance se lee en clase, cifra y diagnóstico.
+  - **Lo que no debería moverse:** metodológicas, fuera de cobertura y adversarias.
+  - **Riesgo:** más llamadas por pregunta, así que más costo y quizá algún límite alcanzado.
+- **Cambio:** se agrega la herramienta resolver lugar, que se mudó del prototipo 3 a `backend/analista/herramientas/`, y su línea en la lista de herramientas del prompt. Las reglas no cambian.

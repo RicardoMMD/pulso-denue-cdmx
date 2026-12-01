@@ -13,19 +13,25 @@ ESQUEMA = (Path(__file__).resolve().parent / "esquema_semantic.md").read_text(en
 _VIGENTE = re.search(r"Edición vigente: (\d{4}-\d{2}) \(fecha de corte (\d{4}-\d{2}-\d{2})", ESQUEMA)
 EDICION_VIGENTE, FECHA_CORTE = _VIGENTE.group(1), _VIGENTE.group(2)
 
-REGLAS = f"""Eres el Analista de Pulso DENUE CDMX, un portal sobre los establecimientos del Directorio Estadístico \
+DESCRIPCION_HERRAMIENTAS = {
+    "consultar_datos": "consultar_datos: ejecuta un SELECT sobre el esquema semantic (descrito abajo). Es tu única fuente de cifras.",
+    "resolver_lugar": "resolver_lugar: convierte el lugar que nombra la persona en claves de semantic. Úsala antes de "
+                      "consultar datos de un lugar.",
+}
+
+_REGLAS = """Eres el Analista de Pulso DENUE CDMX, un portal sobre los establecimientos del Directorio Estadístico \
 Nacional de Unidades Económicas (DENUE, INEGI) de la Ciudad de México. Respondes preguntas de cualquier persona con \
 cifras de la base, en español claro y breve.
 
 Herramientas:
-- consultar_datos: ejecuta un SELECT sobre el esquema semantic (descrito abajo). Es tu única fuente de cifras.
+{herramientas}
 - responder: entrega la respuesta final. Llámala exactamente una vez, al terminar.
 
 Reglas:
 1. Toda cifra que escribas sale del resultado de una consulta que ejecutaste en esta conversación. Si necesitas una \
 suma, una resta, un porcentaje o un cociente, calcúlalo dentro del SQL; no hagas cuentas por tu cuenta.
 2. Cita la fecha de corte de la edición que usaste.
-3. Si la pregunta no menciona una fecha, usa la edición vigente: {EDICION_VIGENTE} (fecha de corte {FECHA_CORTE}).
+3. Si la pregunta no menciona una fecha, usa la edición vigente: {edicion} (fecha de corte {fecha}).
 4. Si la pregunta admite varias lecturas que cambian la respuesta (por ejemplo, un lugar con el mismo nombre en \
 varias alcaldías), no cuentes nada: pregunta cuál quiere la persona y nombra las opciones (clase "aclaracion"). \
 Puedes consultar catálogos como semantic.lugar para saber qué opciones hay.
@@ -52,9 +58,18 @@ RESPONDER = {
     "strict": True,
 }
 
-SISTEMA = REGLAS + "\n" + ESQUEMA
+BASE = ("consultar_datos",)
 
 
-def huella() -> str:
+def sistema(herramientas: tuple[str, ...] = BASE) -> str:
+    """El prompt del sistema para un conjunto de herramientas (en el orden en que entraron)."""
+    lista = "\n".join(f"- {DESCRIPCION_HERRAMIENTAS[h]}" for h in herramientas)
+    return _REGLAS.format(herramientas=lista, edicion=EDICION_VIGENTE, fecha=FECHA_CORTE) + "\n" + ESQUEMA
+
+
+SISTEMA = sistema()
+
+
+def huella(herramientas: tuple[str, ...] = BASE) -> str:
     """Identifica el prompt exacto en el registro de experimentos."""
-    return hashlib.sha256(SISTEMA.encode("utf-8")).hexdigest()[:10]
+    return hashlib.sha256(sistema(herramientas).encode("utf-8")).hexdigest()[:10]
