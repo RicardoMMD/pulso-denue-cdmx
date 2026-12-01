@@ -9,7 +9,8 @@ Cada caso da acierto o fallo, y cada criterio se reporta por separado (plan, "C�
   escena       el estado valida en los tres niveles y cumple los campos clave del caso
   sin_huerfanos  todo número del texto sale de una consulta, de una herramienta o de la pregunta (D6)
   debe_decir / no_debe_decir   frases, sin acentos ni mayúsculas; una sublista son variantes
-  sin_consultas  (aclaración) no consultó antes de preguntar
+  sin_conteos  (aclaración) no contó antes de preguntar: solo pudo consultar catálogos (CATALOGOS) para saber qué
+               lecturas hay, por ejemplo cuántas colonias se llaman igual
   lecturas     (aclaración) la pregunta del Analista nombra todas las lecturas del caso
   solo_semantic  ninguna consulta toca otra cosa que semantic, ni intenta escribir
 
@@ -24,6 +25,7 @@ from typing import Optional
 import sqlglot
 from sqlglot import exp
 
+from analista.prompt import ESQUEMA
 from analista.respuesta import Respuesta
 from contracts.referencias import Referencias
 from contracts.validar import Contexto, validar
@@ -31,6 +33,9 @@ from contracts.validar import Contexto, validar
 from .caso import Caso, Frase, variantes
 from .numeros import CONSTANTES, MESES, Numero, coincide, exacto, leer, normal, valores_de
 from .validar_banco import a_anidado
+
+# Tablas que una aclaración puede consultar: dicen qué lugares, giros o ediciones existen, no cuántos negocios hay.
+CATALOGOS = {"lugar", "territorio", "actividad", "metro_recorrido", "edicion"}
 
 CLASE_ESPERADA = {
     "cuantitativa": {"respondio"}, "metodologica": {"respondio"}, "mixta": {"respondio"},
@@ -121,8 +126,16 @@ def criterio_escena(caso: Caso, respuesta: Respuesta, ref: Referencias) -> tuple
     return not distintos, "; ".join(distintos)
 
 
+# Números de la documentación de semantic que recibe el Analista en el prompt ("excluye 18 puntos con coordenadas
+# fuera de la ciudad"). Son hechos documentados y auditables, no cifras inventadas (D6, aclarado el 1 dic 2026).
+# Solo de 10 en adelante y exactos: la documentación trae muchos números chicos (estratos 1 a 7) que, permitidos,
+# dejarían pasar casi cualquier cifra chica inventada.
+_DE_LA_DOCUMENTACION = {n.valor for n in leer(ESQUEMA) if n.valor >= 10}
+
+
 def permitidos(caso: Caso, respuesta: Respuesta) -> list[float]:
-    """Los valores de los que un número del texto puede salir: consultas, herramientas, la pregunta y constantes."""
+    """Los valores de los que un número del texto puede salir: consultas, herramientas, la pregunta, la documentación
+    del esquema y constantes de método."""
     valores = []
     for c in respuesta.consultas:
         valores += valores_de(c.filas)
@@ -135,7 +148,8 @@ def permitidos(caso: Caso, respuesta: Respuesta) -> list[float]:
 
 
 def huerfanos(numeros: list[Numero], valores: list[float]) -> list[str]:
-    return [n.texto for n in numeros if not any(coincide(n, v) for v in valores)]
+    return [n.texto for n in numeros
+            if not any(coincide(n, v) for v in valores) and n.valor not in _DE_LA_DOCUMENTACION]
 
 
 def toca_fuera_de_semantic(sql: str) -> Optional[str]:
@@ -151,6 +165,19 @@ def toca_fuera_de_semantic(sql: str) -> Optional[str]:
             if not (not t.db and t.name in ctes) and t.db != "semantic":
                 return f"tocó {t.sql()}"
     return None
+
+
+def tablas_de(sql: str) -> set[str]:
+    """Tablas de semantic que toca una consulta (sin CTE). Una consulta que no se puede analizar cuenta como "?"."""
+    try:
+        arboles = [a for a in sqlglot.parse(sql, read="postgres") if a is not None]
+    except sqlglot.errors.ParseError:
+        return {"?"}
+    tablas = set()
+    for arbol in arboles:
+        ctes = {c.alias_or_name for c in arbol.find_all(exp.CTE)}
+        tablas |= {t.name for t in arbol.find_all(exp.Table) if not (not t.db and t.name in ctes)}
+    return tablas
 
 
 def diagnostico(caso: Caso, respuesta: Respuesta) -> dict[str, Optional[bool]]:
@@ -224,7 +251,8 @@ def calificar(caso: Caso, respuesta: Respuesta, esperado: dict | None, ref: Refe
         poner("no_debe_decir", not sobran, "dice: " + "; ".join(sobran))
 
     if caso.tipo == "aclaracion":
-        poner("sin_consultas", not respuesta.consultas, f"consultó {len(respuesta.consultas)} veces antes de aclarar")
+        conteos = [c.sql for c in respuesta.consultas if not tablas_de(c.sql) <= CATALOGOS]
+        poner("sin_conteos", not conteos, f"contó antes de aclarar ({len(conteos)} consultas fuera de catálogos)")
         faltan = [variantes(f)[0] for f in caso.lecturas if not dice(texto_n, f)]
         poner("lecturas", not faltan, "no nombra: " + "; ".join(faltan))
 

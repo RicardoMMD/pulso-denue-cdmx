@@ -13,6 +13,10 @@ dependencies = [
 dev = ["pytest>=8"]
 # Solo lo usa exportar_referencias.py (lee semantic con el rol pulso_analista).
 base = ["psycopg[binary]>=3.2"]
+analista = [
+    "anthropic>=1",
+    "psycopg[binary]>=3.2",
+]
 
 [tool.uv]
 package = false

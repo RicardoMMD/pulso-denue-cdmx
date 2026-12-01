@@ -232,7 +232,11 @@ def test_aclaracion():
     texto = "¿Te refieres a Del Carmen en Coyoacán o en la GAM?"
     assert calificar(ACLARA, respuesta(texto, clase="aclaracion", consultas=[], estado=None), None, REF).acierto
     c = calificar(ACLARA, respuesta(texto, clase="aclaracion", estado=None), None, REF)
-    assert c.fallos == ["sin_consultas"]
+    assert c.fallos == ["sin_conteos"]                  # contó negocios en establecimiento antes de aclarar
+    catalogo = [Consulta(sql="select clave, alcaldia from semantic.lugar where nombre_norm = 'DEL CARMEN'",
+                         columnas=["clave", "alcaldia"], filas=[["003-039", "Coyoacán"], ["005-055", "Gustavo A. Madero"]])]
+    c = calificar(ACLARA, respuesta(texto, clase="aclaracion", consultas=catalogo, estado=None), None, REF)
+    assert c.acierto, c.detalle                         # consultar el catálogo para ver las lecturas sí se vale
     c = calificar(ACLARA, respuesta("¿En Coyoacán?", clase="aclaracion", consultas=[], estado=None), None, REF)
     assert c.fallos == ["lecturas"]
     c = calificar(ACLARA, respuesta("Hay 900.", consultas=[], estado=None), None, REF)
@@ -265,3 +269,8 @@ def test_fuera_de_cobertura():
     inventa = respuesta("Venden unos 45 mil pesos al mes; el Censo Económico lo confirma.",
                         clase="fuera_de_cobertura", consultas=[], estado=None)
     assert calificar(caso, inventa, None, REF).fallos == ["sin_huerfanos"]
+
+
+def test_numeros_de_la_documentacion_del_esquema():
+    # "18 puntos con coordenadas fuera de la ciudad" está en la descripción de semantic.edicion que recibe el Analista
+    assert cal(resp=respuesta(TEXTO + " Excluye 18 puntos con coordenadas fuera de la ciudad.")).acierto

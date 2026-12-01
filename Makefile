@@ -12,7 +12,7 @@ PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
 EDICION  ?= 2026-05
 
-.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar esperado esperado-al-dia
+.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar esperado esperado-al-dia esquema-analista eval-analista eval-analista-ciego
 
 ## verify: comprobación completa antes de dar algo por terminado (solo lectura)
 verify: ci tunel test esperado-al-dia
@@ -82,6 +82,19 @@ build: tunel
 ## referencias: vuelve a exportar el catálogo de referencias de la edición (EDICION=2026-05) desde semantic (solo lectura)
 referencias: tunel
 	@cd backend && $(ENV) && uv run --group base python -m contracts.exportar_referencias $(EDICION)
+
+## esquema-analista: regenera el esquema de semantic que va en el prompt del Analista (solo lectura)
+esquema-analista: tunel
+	@cd backend && $(ENV) && uv run --group analista python -m analista.esquema
+
+## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E01 CORRIDAS=1 CONTRA=E00). Llama a la API: cuesta.
+CORRIDAS ?= 1
+eval-analista: tunel
+	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA))
+
+## eval-analista-ciego: el banco ciego, UNA vez por versión del Analista (EXP=E05). Se niega a repetirse.
+eval-analista-ciego: tunel
+	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --banco ciego
 
 ## eval-lugar: banco del prototipo 3 (reescribe resultados.md)
 eval-lugar: tunel
