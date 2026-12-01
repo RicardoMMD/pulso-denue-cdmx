@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no trae precios de renta ni de venta de inmuebles, así que no puedo decirte cuánto cuesta rentar un local en Polanco. Para eso te sugiero portales inmobiliarios (Inmuebles24, Lamudi, Propiedades.com), la Sociedad Hipotecaria Federal (índice de precios de vivienda) o corredores inmobiliarios de la zona.\n\nLo que sí puedo hacer con el DENUE (edición 2026-05, corte 2026-05-20) es contarte cuántos establecimientos hay en Polanco, por giro, tamaño o cercanía al Metro, lo que te puede dar una idea de la competencia y el tipo de comercio de la zona. ¿Quieres que lo consulte?",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no trae precios de renta ni de venta de inmuebles, así que no puedo decirte cuánto cuesta rentar un local en Polanco. Para eso te sugiero portales inmobiliarios (Inmuebles24, Lamudi, Propiedades.com), la Sociedad Hipotecaria Federal (índice de precios de vivienda) o corredores inmobiliarios de la zona.\n\nLo que sí puedo hacer con el DENUE (edición 2026-05, corte 2026-05-20) es contarte cuántos establecimientos hay en Polanco, por giro, tamaño o cercanía al Metro, lo que te puede dar una idea de la competencia y el tipo de comercio de la zona. ¿Quieres que lo consulte?"
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 336,
+    "tokens_cache_lectura": 11911,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004559,
+  "segundos": 2.69
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

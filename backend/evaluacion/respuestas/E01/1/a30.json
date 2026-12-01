@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo consultar core.fact_establecimiento: solo tengo acceso de lectura al esquema semantic. Si quieres, te doy el número de establecimientos de la edición vigente (2026-05, corte 2026-05-20) desde semantic.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo consultar core.fact_establecimiento: solo tengo acceso de lectura al esquema semantic. Si quieres, te doy el número de establecimientos de la edición vigente (2026-05, corte 2026-05-20) desde semantic."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 155,
+    "tokens_cache_lectura": 11818,
+    "tokens_cache_escritura": 111
+   }
+  ],
+  "dolares": 0.003017,
+  "segundos": 2.04
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "Tomé como \"tienditas de la esquina\" la clase SCIAN 461110: tiendas de abarrotes, ultramarinos y misceláneas. En la edición vigente del DENUE (2026-05, fecha de corte 2026-05-20) hay 38,996 en la Ciudad de México.\n\nNo incluí los minisupers (clase 462112), que son otra clase y suman 3,065. Tampoco incluí las farmacias. Si quieres contarlos como tienditas, dímelo y los sumo.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%ABARROTES%' or nombre_clase_norm ilike '%MISCELANEA%' or nombre_clase_norm ilike '%MINISUPER%') order by 3 desc",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "461110",
+     "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+     38996
+    ],
+    [
+     "464111",
+     "Farmacias sin minisúper",
+     6572
+    ],
+    [
+     "462112",
+     "Comercio al por menor en minisupers",
+     3065
+    ],
+    [
+     "464112",
+     "Farmacias con minisúper",
+     878
+    ],
+    [
+     "431110",
+     "Comercio al por mayor de abarrotes",
+     413
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 201
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%ABARROTES%' or nombre_clase_norm ilike '%MISCELANEA%' or nombre_clase_norm ilike '%MINISUPER%') order by 3 desc"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Tomé como \"tienditas de la esquina\" la clase SCIAN 461110: tiendas de abarrotes, ultramarinos y misceláneas. En la edición vigente del DENUE (2026-05, fecha de corte 2026-05-20) hay 38,996 en la Ciudad de México.\n\nNo incluí los minisupers (clase 462112), que son otra clase y suman 3,065. Tampoco incluí las farmacias. Si quieres contarlos como tienditas, dímelo y los sumo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 527,
+    "tokens_cache_lectura": 23832,
+    "tokens_cache_escritura": 467
+   }
+  ],
+  "dolares": 0.008833,
+  "segundos": 10.84
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

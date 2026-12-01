@@ -1,0 +1,89 @@
+{
+ "clase": "respondio",
+ "texto": "En la alcaldía Cuauhtémoc hay 60,831 micronegocios, es decir, establecimientos de 0 a 10 personas ocupadas. Son el 90.1 % de sus 67,534 establecimientos. La cifra es de la edición 2026-05 del DENUE, con fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select territorio, micronegocios, establecimientos, pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where r.edicion='2026-05' and nivel='alcaldia' and territorio ilike '%Cuauht%'",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select territorio, micronegocios, establecimientos, pct_micr... ^",
+   "ms": 327
+  },
+  {
+   "sql": "select r.territorio, r.micronegocios, r.establecimientos, r.pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where r.edicion='2026-05' and r.nivel='alcaldia' and r.territorio ilike '%Cuauht%'",
+   "parametros": {},
+   "columnas": [
+    "territorio",
+    "micronegocios",
+    "establecimientos",
+    "pct_micronegocios",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Cuauhtémoc",
+     60831,
+     67534,
+     0.9007,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 169
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select territorio, micronegocios, establecimientos, pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where r.edicion='2026-05' and nivel='alcaldia' and territorio ilike '%Cuauht%'"
+   },
+   "salida": null,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select territorio, micronegocios, establecimientos, pct_micr... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select r.territorio, r.micronegocios, r.establecimientos, r.pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where r.edicion='2026-05' and r.nivel='alcaldia' and r.territorio ilike '%Cuauht%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la alcaldía Cuauhtémoc hay 60,831 micronegocios, es decir, establecimientos de 0 a 10 personas ocupadas. Son el 90.1 % de sus 67,534 establecimientos. La cifra es de la edición 2026-05 del DENUE, con fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 520,
+    "tokens_cache_lectura": 35860,
+    "tokens_cache_escritura": 564
+   }
+  ],
+  "dolares": 0.010212,
+  "segundos": 7.6
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

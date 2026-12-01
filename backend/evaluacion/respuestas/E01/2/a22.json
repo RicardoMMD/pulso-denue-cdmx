@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE, la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece con una fila por sucursal. Y cada fila lleva su propio id_denue.\n\nAlgunas precisiones:\n- Contar filas del DENUE es contar establecimientos, no empresas ni razones sociales. La razón social es opcional y puede repetirse en varios establecimientos.\n- Incluye puestos semifijos y negocios muy pequeños. Muchos tienen de 0 a 5 personas ocupadas.\n- El DENUE no dice cuánto vende o gana un negocio. Para eso están los Censos Económicos.\n- La base mide lo que cada establecimiento declara. No sirve para saber si sigue abierto hoy, solo si aparece en la edición.\n\nSi quiere, le doy cifras de establecimientos de un lugar o giro. Usaría la edición vigente 2026-05 (fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE, la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece con una fila por sucursal. Y cada fila lleva su propio id_denue.\n\nAlgunas precisiones:\n- Contar filas del DENUE es contar establecimientos, no empresas ni razones sociales. La razón social es opcional y puede repetirse en varios establecimientos.\n- Incluye puestos semifijos y negocios muy pequeños. Muchos tienen de 0 a 5 personas ocupadas.\n- El DENUE no dice cuánto vende o gana un negocio. Para eso están los Censos Económicos.\n- La base mide lo que cada establecimiento declara. No sirve para saber si sigue abierto hoy, solo si aparece en la edición.\n\nSi quiere, le doy cifras de establecimientos de un lugar o giro. Usaría la edición vigente 2026-05 (fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 456,
+    "tokens_cache_lectura": 11913,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005759,
+  "segundos": 5.15
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,137 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, creció, pero poco. En Iztapalapa el comercio pasó de 46,499 establecimientos en la edición 2025-05 (corte 2025-05-22) a 46,955 en la 2026-05 (corte 2026-05-20), es decir, 456 más.\n\nEntre esas dos ediciones hubo 424 nuevos, 91 que reaparecen y 48 bajas. El cambio neto de la tabla de dinámica es +467. Difiere de 456 porque la dinámica asigna alcaldía y macrosector por separado en cada edición.\n\n¿Es confiable comparar con la edición anterior? Sí. La 2026-05 es comparable con la 2025-05, y también la 2025-05 con la 2024-11. Lo que no se debe hacer es comparar la 2024-11 con la 2024-05. En ese cambio INEGI cambió de fuente y pasó a SCIAN 2023, y cerca del 29 % de los ids son nuevos. El salto de 44,163 a 46,343 entre esas dos ediciones no se puede leer como crecimiento real.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, d.comparable_con_anterior, e.fecha_corte, sum(permanecen) permanecen, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' group by 1,2,3 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "comparable_con_anterior",
+    "fecha_corte",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "neto"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     false,
+     "2024-11-26",
+     29312,
+     17031,
+     0,
+     14939,
+     2092
+    ],
+    [
+     "2025-05",
+     true,
+     "2025-05-22",
+     45920,
+     558,
+     21,
+     372,
+     207
+    ],
+    [
+     "2026-05",
+     true,
+     "2026-05-20",
+     46440,
+     424,
+     91,
+     48,
+     467
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 184
+  },
+  {
+   "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by 1 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "n"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     44163
+    ],
+    [
+     "2024-11",
+     46343
+    ],
+    [
+     "2025-05",
+     46499
+    ],
+    [
+     "2026-05",
+     46955
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 8269
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, d.comparable_con_anterior, e.fecha_corte, sum(permanecen) permanecen, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' group by 1,2,3 order by 1"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by 1 order by 1"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, creció, pero poco. En Iztapalapa el comercio pasó de 46,499 establecimientos en la edición 2025-05 (corte 2025-05-22) a 46,955 en la 2026-05 (corte 2026-05-20), es decir, 456 más.\n\nEntre esas dos ediciones hubo 424 nuevos, 91 que reaparecen y 48 bajas. El cambio neto de la tabla de dinámica es +467. Difiere de 456 porque la dinámica asigna alcaldía y macrosector por separado en cada edición.\n\n¿Es confiable comparar con la edición anterior? Sí. La 2026-05 es comparable con la 2025-05, y también la 2025-05 con la 2024-11. Lo que no se debe hacer es comparar la 2024-11 con la 2024-05. En ese cambio INEGI cambió de fuente y pasó a SCIAN 2023, y cerca del 29 % de los ids son nuevos. El salto de 44,163 a 46,343 entre esas dos ediciones no se puede leer como crecimiento real."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 762,
+    "tokens_cache_lectura": 11926,
+    "tokens_cache_escritura": 12548
+   }
+  ],
+  "dolares": 0.040195,
+  "segundos": 17.94
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

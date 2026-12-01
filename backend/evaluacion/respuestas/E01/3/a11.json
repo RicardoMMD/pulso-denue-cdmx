@@ -1,0 +1,122 @@
+{
+ "clase": "respondio",
+ "texto": "Hay 14 salones y clínicas de belleza y peluquerías (clase SCIAN 812110, la que agrupa a las estéticas) a 300 metros o menos del metro Insurgentes. Cuento los negocios cuya estación más cercana es Insurgentes. Fuente: DENUE, edición 2026-05, fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%SALONES Y CLINICAS DE BELLEZA%' or nombre_clase_norm ilike '%BELLEZA%' or nombre_clase_norm ilike '%ESTETICA%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     23535
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  },
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-05' and clase_scian='812110' and estacion_metro='Insurgentes' and distancia_metro_m<=300",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     14
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 167
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Insurgentes"
+   },
+   "salida": {
+    "consulta": "metro Insurgentes",
+    "normalizada": "INSURGENTES",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "INSURGENTES",
+      "nombre": "Insurgentes",
+      "alcaldia": null,
+      "latitud": 19.423790799999992,
+      "longitud": -99.1629706,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%SALONES Y CLINICAS DE BELLEZA%' or nombre_clase_norm ilike '%BELLEZA%' or nombre_clase_norm ilike '%ESTETICA%')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-05' and clase_scian='812110' and estacion_metro='Insurgentes' and distancia_metro_m<=300"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Hay 14 salones y clínicas de belleza y peluquerías (clase SCIAN 812110, la que agrupa a las estéticas) a 300 metros o menos del metro Insurgentes. Cuento los negocios cuya estación más cercana es Insurgentes. Fuente: DENUE, edición 2026-05, fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 543,
+    "tokens_cache_lectura": 36302,
+    "tokens_cache_escritura": 686
+   }
+  ],
+  "dolares": 0.010791,
+  "segundos": 7.46
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,82 @@
+{
+ "clase": "respondio",
+ "texto": "La base no trae la política de actualización de INEGI. Solo muestra las ediciones que tiene cargadas y sus fechas de corte:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20 (vigente)\n\nEntre 2024-05 y 2025-05 hay ediciones cada seis meses, aproximadamente en mayo y noviembre. Después de 2025-05 la siguiente edición cargada es 2026-05, así que no hay una de 2025-11. No sé si INEGI la publicó y no se cargó, o si no existe. Para el calendario oficial, consulta el sitio de INEGI (inegi.org.mx/app/mapa/denue).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "La base no trae la política de actualización de INEGI. Solo muestra las ediciones que tiene cargadas y sus fechas de corte:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20 (vigente)\n\nEntre 2024-05 y 2025-05 hay ediciones cada seis meses, aproximadamente en mayo y noviembre. Después de 2025-05 la siguiente edición cargada es 2026-05, así que no hay una de 2025-11. No sé si INEGI la publicó y no se cargó, o si no existe. Para el calendario oficial, consulta el sitio de INEGI (inegi.org.mx/app/mapa/denue)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 505,
+    "tokens_cache_lectura": 23818,
+    "tokens_cache_escritura": 273
+   }
+  ],
+  "dolares": 0.008126,
+  "segundos": 6.5
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

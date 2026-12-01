@@ -1,0 +1,77 @@
+{
+ "clase": "respondio",
+ "texto": "Entre la edición 2025-05 del DENUE (corte 2025-05-22) y la vigente 2026-05 (corte 2026-05-20), en la Ciudad de México aparecieron 7,446 establecimientos nuevos. Otros 2,092 reaparecieron: faltaron en alguna edición y volvieron con el mismo id. En total son 9,538 altas en el directorio.\n\nEn el mismo periodo hubo 7,571 bajas, así que el cambio neto fue de +1,967.\n\nEstas cifras cuentan altas en el directorio, no necesariamente aperturas reales. El DENUE puede registrar con retraso negocios que ya operaban.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto, (select fecha_corte from semantic.edicion e where e.edicion=d.edicion) fc, (select fecha_corte from semantic.edicion e where e.edicion='2025-05') fc_ant from semantic.dinamica d where edicion='2026-05' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "neto",
+    "fc",
+    "fc_ant"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     true,
+     7446,
+     2092,
+     7571,
+     1967,
+     "2026-05-20",
+     "2025-05-22"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 120
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto, (select fecha_corte from semantic.edicion e where e.edicion=d.edicion) fc, (select fecha_corte from semantic.edicion e where e.edicion='2025-05') fc_ant from semantic.dinamica d where edicion='2026-05' group by 1,2"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Entre la edición 2025-05 del DENUE (corte 2025-05-22) y la vigente 2026-05 (corte 2026-05-20), en la Ciudad de México aparecieron 7,446 establecimientos nuevos. Otros 2,092 reaparecieron: faltaron en alguna edición y volvieron con el mismo id. En total son 9,538 altas en el directorio.\n\nEn el mismo periodo hubo 7,571 bajas, así que el cambio neto fue de +1,967.\n\nEstas cifras cuentan altas en el directorio, no necesariamente aperturas reales. El DENUE puede registrar con retraso negocios que ya operaban."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 642,
+    "tokens_cache_lectura": 23828,
+    "tokens_cache_escritura": 459
+   }
+  ],
+  "dolares": 0.009962,
+  "segundos": 6.9
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

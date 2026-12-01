@@ -1,0 +1,85 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro (20 estaciones en CDMX) hay, según el radio en línea recta desde las estaciones:\n- 300 m: 14,429 establecimientos\n- 500 m: 30,711 establecimientos\n- 800 m: 45,110 establecimientos\n\nCada establecimiento se cuenta una sola vez por línea. Los datos son de la edición 2026-05 del DENUE (fecha de corte 2026-05-20). Si quieres una sola cifra, el radio de 500 m es el que se usa por omisión en el portal.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e on e.edicion=l.edicion where l.edicion='2026-05' and l.cve_linea in ('1','L1','01') or (l.edicion='2026-05' and l.linea ilike '%1') order by 1,2",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14429,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     500,
+     30711,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     800,
+     45110,
+     20,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 199
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e on e.edicion=l.edicion where l.edicion='2026-05' and l.cve_linea in ('1','L1','01') or (l.edicion='2026-05' and l.linea ilike '%1') order by 1,2"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro (20 estaciones en CDMX) hay, según el radio en línea recta desde las estaciones:\n- 300 m: 14,429 establecimientos\n- 500 m: 30,711 establecimientos\n- 800 m: 45,110 establecimientos\n\nCada establecimiento se cuenta una sola vez por línea. Los datos son de la edición 2026-05 del DENUE (fecha de corte 2026-05-20). Si quieres una sola cifra, el radio de 500 m es el que se usa por omisión en el portal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 450,
+    "tokens_cache_lectura": 23737,
+    "tokens_cache_escritura": 427
+   }
+  ],
+  "dolares": 0.007953,
+  "segundos": 4.77
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

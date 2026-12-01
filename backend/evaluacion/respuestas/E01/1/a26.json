@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05, así que no hay datos de 2020. Tampoco registra la causa de un cierre. Desde 2024 solo se pueden ver altas y bajas entre ediciones, sin saber el motivo.\n\nPara esa pregunta puedes consultar otras fuentes del INEGI:\n- Los Censos Económicos 2019 y 2024.\n- El estudio \"Estadística sobre el Impacto del COVID-19 en las empresas\" (ECOVID-IE), que midió el efecto de la pandemia en las empresas, incluidos los cierres definitivos.\n\nSi quieres, te muestro las altas y bajas de establecimientos entre las ediciones disponibles (2024-05 a 2026-05).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05, así que no hay datos de 2020. Tampoco registra la causa de un cierre. Desde 2024 solo se pueden ver altas y bajas entre ediciones, sin saber el motivo.\n\nPara esa pregunta puedes consultar otras fuentes del INEGI:\n- Los Censos Económicos 2019 y 2024.\n- El estudio \"Estadística sobre el Impacto del COVID-19 en las empresas\" (ECOVID-IE), que midió el efecto de la pandemia en las empresas, incluidos los cierres definitivos.\n\nSi quieres, te muestro las altas y bajas de establecimientos entre las ediciones disponibles (2024-05 a 2026-05)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 346,
+    "tokens_cache_lectura": 11818,
+    "tokens_cache_escritura": 96
+   }
+  ],
+  "dolares": 0.00489,
+  "segundos": 3.62
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

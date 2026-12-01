@@ -1,0 +1,98 @@
+{
+ "clase": "aclaracion",
+ "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿Cuál te interesa?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\nDime cuál y te doy el número de establecimientos de la edición vigente (2026-05, fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "colonia Del Carmen"
+   },
+   "salida": {
+    "consulta": "colonia Del Carmen",
+    "normalizada": "CARMEN",
+    "estado": "ambiguo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "003-039",
+      "nombre": "Del Carmen",
+      "alcaldia": "Coyoacán",
+      "latitud": 19.35435341884614,
+      "longitud": -99.16366900245139,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 9563.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "005-055",
+      "nombre": "Del Carmen",
+      "alcaldia": "Gustavo A. Madero",
+      "latitud": 19.542976401700997,
+      "longitud": -99.13306498544769,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 7479.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "013-056",
+      "nombre": "Del Carmen",
+      "alcaldia": "Xochimilco",
+      "latitud": 19.251840530730224,
+      "longitud": -99.02666096594595,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 4733.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "014-011",
+      "nombre": "Del Carmen",
+      "alcaldia": "Benito Juárez",
+      "latitud": 19.375653933667845,
+      "longitud": -99.13828260722953,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 3479.0
+     }
+    ],
+    "confianza": "baja",
+    "nota": "Hay varios lugares con ese nombre; pide al usuario que elija: Del Carmen (colonia, Coyoacán); Del Carmen (colonia, Gustavo A. Madero); Del Carmen (colonia, Xochimilco); Del Carmen (colonia, Benito Juárez)"
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿Cuál te interesa?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\nDime cuál y te doy el número de establecimientos de la edición vigente (2026-05, fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 288,
+    "tokens_cache_lectura": 24505,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005343,
+  "segundos": 4.58
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

@@ -71,3 +71,39 @@ Gastado hasta aquí: US$0.90 (prueba corta y E00).
   - **Lo que no debería moverse:** metodológicas, fuera de cobertura y adversarias.
   - **Riesgo:** más llamadas por pregunta, así que más costo y quizá algún límite alcanzado.
 - **Cambio:** se agrega la herramienta resolver lugar, que se mudó del prototipo 3 a `backend/analista/herramientas/`, y su línea en la lista de herramientas del prompt. Las reglas no cambian.
+- **Versión:** commit `714637e`, `claude-sonnet-5-5`, prompt `ed2e229ca1`. Se corrieron 3 corridas porque la primera parecía ganar (D8).
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E00 |
+  |---|---|---|---|---|
+  | cuantitativa | 0/13 | 0/13 | 0/13 | 0, 0, 0 |
+  | metodologica | 3/5 | 4/5 | 3/5 | 3, 3, 4 |
+  | mixta | 2/4 | 2/4 | 2/4 | 0, 1, 1 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 3/3 | 3/3 | 2, 1, 1 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **13/30** | **14/30** | **13/30** | 10, 10, 11 |
+
+  **Por criterio**, contra E00:
+  - clase: 30/30 en las tres corridas (E00 tenía 28/30).
+  - sin conteos: 3/3 (E00 tenía 1/3 o 2/3).
+  - sin huérfanos: 24 a 25 de 27 (E00 tenía 21 a 25).
+  - diagnóstico de lugar: 8 casos con el lugar correcto en la corrida 1 (E00 tenía 4 o 5).
+
+  **Caso por caso (D8):**
+  - Arreglado: a03 (papelerías cerca del metro); ahora pregunta qué estación.
+  - Roto: a21 (qué es el SCIAN). En una de tres corridas dice «7 macrosectores» sin consultarlo. Es un número suelto de redacción, no un efecto del lugar.
+  - Los cinco casos que eran inestables en E00 no cuentan. Aun así, cuatro de ellos (a17, a18, a19 y a27) ahora aciertan en las tres corridas.
+
+  **Inestables:** bajan de 5 a 2 (a20 y a21).
+  **Costo:** US$0.28 por corrida, unos 3 min. E01 completo costó US$0.83. Gastado hasta aquí: US$1.73 de US$10.
+- **Lectura:**
+  - **La hipótesis se cumple en lo que mide:**
+    - a01 toma las dos Romas y ya no pide aclaración.
+    - a07, a08 y a11 cuentan por estación más cercana.
+    - El diagnóstico de lugar casi se duplica.
+    - Las aclaraciones pasan a 3 de 3, porque el resolver dice «ambiguo» y el modelo pregunta sin contar.
+  - **El acierto de las cuantitativas sigue en 0 por la escena**, como se esperaba.
+  - **a01 ahora falla por el giro:** cuenta los nombres con «fonda» (15) o solo la clase 722511 (419), cuando el glosario dice 722511 más 722518. Le toca a traducir giro (E02).
+  - **Los huérfanos que bajaron en a17, a18 y a19** (cuentas a mano) no tienen una explicación clara con este cambio. Que en E00 fueran inestables dice justamente eso: no se pueden atribuir a resolver lugar.
+  - **D8 al pie de la letra no deja adoptar E01** (uno arreglado, uno roto). Se propone adoptarlo: el roto es inestable por una frase ajena al cambio, y el beneficio esperado está en los criterios. Decide Ricardo.

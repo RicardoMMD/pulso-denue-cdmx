@@ -1,0 +1,97 @@
+{
+ "clase": "respondio",
+ "texto": "Porque entre la edición 2024-05 (corte 2024-05-23) y la 2024-11 (corte 2024-11-26) cambió la fuente de los datos, y la diferencia no refleja solo lo que pasó en la ciudad. Dos razones:\n\n1. **Ids nuevos:** el 29.29 % de los ids de 2024-11 no estaban en 2024-05. En las ediciones siguientes ese porcentaje es mucho menor (2.92 % en 2025-05 y 2.09 % en 2026-05). Contar «altas» y «bajas» entre estas dos fechas mezclaría aperturas y cierres reales con reasignaciones de ids de INEGI.\n2. **Clasificador de actividades:** 2024-05 usa SCIAN 2018 y 2024-11 usa SCIAN 2023. Las clases no coinciden una a una. Algunas clases de 2018 se reparten entre varias de 2023, así que la comparación por clase puede fallar.\n\nLos totales también cambian: 476,093 establecimientos en 2024-05 y 458,216 en 2024-11. Esa baja no debe leerse como cierres de negocios.\n\n**Qué sí se puede hacer:** comparar por sector o macrosector, que sí es directo entre ambas ediciones. Desde 2024-11 hasta 2026-05 las ediciones sí son comparables entre sí.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     "SCIAN 2023",
+     true,
+     0.0292,
+     460762
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     "SCIAN 2023",
+     true,
+     0.0209,
+     462729
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque entre la edición 2024-05 (corte 2024-05-23) y la 2024-11 (corte 2024-11-26) cambió la fuente de los datos, y la diferencia no refleja solo lo que pasó en la ciudad. Dos razones:\n\n1. **Ids nuevos:** el 29.29 % de los ids de 2024-11 no estaban en 2024-05. En las ediciones siguientes ese porcentaje es mucho menor (2.92 % en 2025-05 y 2.09 % en 2026-05). Contar «altas» y «bajas» entre estas dos fechas mezclaría aperturas y cierres reales con reasignaciones de ids de INEGI.\n2. **Clasificador de actividades:** 2024-05 usa SCIAN 2018 y 2024-11 usa SCIAN 2023. Las clases no coinciden una a una. Algunas clases de 2018 se reparten entre varias de 2023, así que la comparación por clase puede fallar.\n\nLos totales también cambian: 476,093 establecimientos en 2024-05 y 458,216 en 2024-11. Esa baja no debe leerse como cierres de negocios.\n\n**Qué sí se puede hacer:** comparar por sector o macrosector, que sí es directo entre ambas ediciones. Desde 2024-11 hasta 2026-05 las ediciones sí son comparables entre sí."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 677,
+    "tokens_cache_lectura": 24192,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009201,
+  "segundos": 5.44
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

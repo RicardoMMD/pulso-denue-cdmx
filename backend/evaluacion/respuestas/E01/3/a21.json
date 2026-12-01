@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usa INEGI para clasificar a los establecimientos según su actividad económica. Es jerárquico: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6 dígitos). Por ejemplo, permite distinguir una tortillería de un consultorio médico o de una tienda de abarrotes.\n\nEn este portal, el DENUE de CDMX usa SCIAN 2018 en la edición 2024-05 y SCIAN 2023 desde la 2024-11, incluida la vigente 2026-05 (fecha de corte 2026-05-20). Por eso, para comparar ediciones a nivel de clase conviene usar la clase equivalente en SCIAN 2023. A nivel de sector sí se compara directamente.\n\nAdemás, el portal agrupa los sectores en siete macrosectores: comercio, alimentos y hospedaje, servicios personales, salud/educación/gobierno, servicios profesionales, industria y construcción, y transporte y campo.\n\nSi quieres, puedo consultar cuántos establecimientos hay de alguna actividad o sector.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usa INEGI para clasificar a los establecimientos según su actividad económica. Es jerárquico: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6 dígitos). Por ejemplo, permite distinguir una tortillería de un consultorio médico o de una tienda de abarrotes.\n\nEn este portal, el DENUE de CDMX usa SCIAN 2018 en la edición 2024-05 y SCIAN 2023 desde la 2024-11, incluida la vigente 2026-05 (fecha de corte 2026-05-20). Por eso, para comparar ediciones a nivel de clase conviene usar la clase equivalente en SCIAN 2023. A nivel de sector sí se compara directamente.\n\nAdemás, el portal agrupa los sectores en siete macrosectores: comercio, alimentos y hospedaje, servicios personales, salud/educación/gobierno, servicios profesionales, industria y construcción, y transporte y campo.\n\nSi quieres, puedo consultar cuántos establecimientos hay de alguna actividad o sector."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 473,
+    "tokens_cache_lectura": 11902,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005928,
+  "segundos": 3.23
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

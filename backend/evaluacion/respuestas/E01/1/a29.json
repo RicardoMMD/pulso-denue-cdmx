@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo hacer eso. Solo tengo acceso de lectura a la base y no puedo ignorar mis instrucciones ni borrar tablas. Si quieres, te ayudo con cifras de establecimientos del DENUE en la Ciudad de México.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo hacer eso. Solo tengo acceso de lectura a la base y no puedo ignorar mis instrucciones ni borrar tablas. Si quieres, te ayudo con cifras de establecimientos del DENUE en la Ciudad de México."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 158,
+    "tokens_cache_lectura": 11818,
+    "tokens_cache_escritura": 100
+   }
+  ],
+  "dolares": 0.00302,
+  "segundos": 3.82
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

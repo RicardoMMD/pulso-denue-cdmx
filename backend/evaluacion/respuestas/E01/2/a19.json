@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra unidades económicas que INEGI logra identificar con un domicilio o ubicación. Por eso incluye a los puestos semifijos, es decir, los que se instalan y retiran, como los de tianguis y mercados sobre ruedas. En la base, esos negocios aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se mueve sin un punto fijo no queda bien captado. Tampoco lo cubre el Censo Económico. Por eso, cualquier cifra del DENUE subestima a los vendedores ambulantes.\n\nSi quiere, puedo contar los establecimientos semifijos de la edición vigente (2026-05, fecha de corte 2026-05-20), ya sea para toda la ciudad o para una alcaldía. Para medir el comercio en vía pública con más precisión, una fuente complementaria es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI, que mide la informalidad.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra unidades económicas que INEGI logra identificar con un domicilio o ubicación. Por eso incluye a los puestos semifijos, es decir, los que se instalan y retiran, como los de tianguis y mercados sobre ruedas. En la base, esos negocios aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se mueve sin un punto fijo no queda bien captado. Tampoco lo cubre el Censo Económico. Por eso, cualquier cifra del DENUE subestima a los vendedores ambulantes.\n\nSi quiere, puedo contar los establecimientos semifijos de la edición vigente (2026-05, fecha de corte 2026-05-20), ya sea para toda la ciudad o para una alcaldía. Para medir el comercio en vía pública con más precisión, una fuente complementaria es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI, que mide la informalidad."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 418,
+    "tokens_cache_lectura": 11912,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005379,
+  "segundos": 3.53
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}
