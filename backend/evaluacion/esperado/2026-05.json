@@ -18,6 +18,17 @@
   "a15": {"edicion": "2026-05", "columnas": ["micronegocios"], "filas": [[60831]]},
   "a16": {"edicion": "2026-05", "columnas": ["altas", "bajas", "cambio_neto"], "filas": [[9538, 7571, 1967]]},
   "a17": {"edicion": "2024-11", "columnas": ["cambio_neto", "comparable"], "filas": [[-17877, false]]},
-  "a18": {"edicion": "2026-05", "columnas": ["denue", "censo", "razon"], "filas": [[67029, 63215, 1.06]]}
+  "a18": {"edicion": "2026-05", "columnas": ["denue", "censo", "razon"], "filas": [[67029, 63215, 1.06]]},
+  "c01": {"edicion": "2026-05", "columnas": ["tlapalerias"], "filas": [[382]]},
+  "c02": {"edicion": "2026-05", "columnas": ["depositos_cerveza"], "filas": [[223]]},
+  "c03": {"edicion": "2026-05", "columnas": ["consultorios"], "filas": [[187]]},
+  "c04": {"edicion": "2026-05", "columnas": ["estacion", "establecimientos"], "filas": [["Merced", 6103]]},
+  "c05": {"edicion": "2026-05", "columnas": ["establecimientos"], "filas": [[520]]},
+  "c06": {"edicion": "2026-05", "columnas": ["establecimientos"], "filas": [[8089]]},
+  "c07": {"edicion": "2026-05", "columnas": ["florerias"], "filas": [[394]]},
+  "c08": {"edicion": "2026-05", "columnas": ["establecimientos"], "filas": [[81]]},
+  "c12": {"edicion": "2026-05", "columnas": ["establecimientos"], "filas": [[96]]},
+  "c13": {"edicion": "2026-05", "columnas": ["con_presencia_digital", "pct_presencia_digital"], "filas": [[12547, 51.85]]},
+  "c14": {"edicion": "2024-11", "columnas": ["bajas"], "filas": [[151652]]}
  }
 }

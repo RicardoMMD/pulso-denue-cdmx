@@ -249,7 +249,13 @@ Rama `h11-banco-analista`, desde `ruta-analista` (que trae este plan).
 - Contrastar con una segunda vía cuando la haya (el guion de H12, `resumen_territorio` contra `conteo_clase`). Si no coinciden, se investiga antes de aceptar el caso.
 - `exportar_esperado.py` y la comprobación en `make verify`.
 
-### Paso 3 · Banco ciego (20 casos), antes de construir el Analista
+### Paso 3 · Banco ciego (20 casos), antes de construir el Analista ✅ 1 dic 2026
+- **Resultado:** `banco/ciego.yml` tiene 20 casos (c01 a c20) con el mismo reparto por tipo. Los escribió un agente aislado que no vio el banco de ajuste, el plan ni las cifras esperadas. Las 11 referencias se contrastaron por otra vía y sus cifras están en `esperado/2026-05.json`.
+- **Contaminación que hay que vigilar:** el agente que afina (Claude, en esta sesión) leyó en el reporte del agente un resumen de las 20 preguntas, pero no el archivo. Por eso, al afinar, ningún cambio de prompt ni de herramienta puede responder a un caso ciego en particular, y Ricardo puede vetar cualquier cambio que se parezca a uno.
+- **Dudas que dejó el agente** (no cambian el banco):
+  - Los mercados y la Central de Abasto están partidos en varias claves. Por eso c06 se resuelve como colonia y c07 como el grupo de claves que devuelve el resolver.
+  - c14 cuenta las bajas como `dinamica`, que sigue al negocio aunque cambie de id, y no por ids.
+- Pendiente: que Ricardo revise que las preguntas suenen a CDMX.
 - Lo escribe un agente aislado, con la lista de tipos y cantidades, sin ver el banco de ajuste. Ricardo revisa que las preguntas suenen a CDMX.
 - Se escribe ahora para que nada de lo que se aprenda al afinar se cuele en él.
 - Sus referencias se revisan, pero el archivo no se mira al afinar.
