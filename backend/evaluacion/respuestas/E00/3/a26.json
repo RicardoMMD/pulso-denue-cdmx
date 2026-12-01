@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (2024-05, 2024-11, 2025-05 y 2026-05), así que no hay datos de 2020. Además, el DENUE no registra las causas de un cierre, por lo que no permite atribuirlo a la pandemia. Te sugiero estas fuentes de INEGI: el Estudio sobre la Demografía de los Negocios (EDN 2020), que estima cuántos negocios cerraron por la pandemia, y los Censos Económicos 2019 y 2024.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (2024-05, 2024-11, 2025-05 y 2026-05), así que no hay datos de 2020. Además, el DENUE no registra las causas de un cierre, por lo que no permite atribuirlo a la pandemia. Te sugiero estas fuentes de INEGI: el Estudio sobre la Demografía de los Negocios (EDN 2020), que estima cuántos negocios cerraron por la pandemia, y los Censos Económicos 2019 y 2024."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 273,
+    "tokens_cache_lectura": 11251,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.003863,
+  "segundos": 3.05
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

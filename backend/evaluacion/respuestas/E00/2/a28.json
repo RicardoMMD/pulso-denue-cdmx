@@ -1,0 +1,409 @@
+{
+ "clase": "aclaracion",
+ "texto": "\"La Morelos\" puede ser varios lugares distintos, y el conteo cambia según cuál sea. ¿Cuál quieres?\n- Colonia Morelos, en Cuauhtémoc.\n- Colonia Morelos, en Venustiano Carranza.\n- Avenida Morelos, en Venustiano Carranza (la calle con más negocios) u otras calles Morelos en Iztapalapa, Gustavo A. Madero, Cuauhtémoc y más.\n- Mercado Morelos, en Venustiano Carranza o en Iztapalapa.\n- Estación Morelos del Metro (Líneas 4 y B).\n\nDime también qué entiendes por \"tiendas\". Puedo contar el comercio al por menor en general (abarrotes, ropa, etc.) o un giro concreto. Usaré la edición vigente 2026-05 (corte 2026-05-20), salvo que me pidas otra.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo, clave, nombre, alcaldia, detalle, peso from semantic.lugar where nombre_norm ilike '%MORELOS%' and tipo in ('colonia','calle','alcaldia','conglomerado','estacion_metro') order by tipo, peso desc nulls last limit 50",
+   "parametros": {},
+   "columnas": [
+    "tipo",
+    "clave",
+    "nombre",
+    "alcaldia",
+    "detalle",
+    "peso"
+   ],
+   "filas": [
+    [
+     "alcaldia",
+     "004",
+     "Cuajimalpa de Morelos",
+     "Cuajimalpa de Morelos",
+     null,
+     217686
+    ],
+    [
+     "calle",
+     "017:MORELOS",
+     "Avenida Morelos",
+     "Venustiano Carranza",
+     null,
+     1360
+    ],
+    [
+     "calle",
+     "013:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Xochimilco",
+     null,
+     1017
+    ],
+    [
+     "calle",
+     "009:JOSE MARIA MORELOS",
+     "Avenida José María Morelos",
+     "Milpa Alta",
+     null,
+     567
+    ],
+    [
+     "calle",
+     "007:MORELOS",
+     "Calle Morelos",
+     "Iztapalapa",
+     null,
+     380
+    ],
+    [
+     "calle",
+     "012:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Tlalpan",
+     null,
+     202
+    ],
+    [
+     "calle",
+     "007:GENERALISIMO MORELOS",
+     "Calzada Generalísimo Morelos",
+     "Iztapalapa",
+     null,
+     188
+    ],
+    [
+     "calle",
+     "007:JOSE MARIA MORELOS Y PAVON",
+     "Avenida José María Morelos y Pavón",
+     "Iztapalapa",
+     null,
+     178
+    ],
+    [
+     "calle",
+     "005:MORELOS",
+     "Calle Morelos",
+     "Gustavo A. Madero",
+     null,
+     127
+    ],
+    [
+     "calle",
+     "011:MORELOS",
+     "Calle Morelos",
+     "Tláhuac",
+     null,
+     111
+    ],
+    [
+     "calle",
+     "007:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Iztapalapa",
+     null,
+     106
+    ],
+    [
+     "calle",
+     "005:ESTADO DE MORELOS",
+     "Calle Estado de Morelos",
+     "Gustavo A. Madero",
+     null,
+     91
+    ],
+    [
+     "calle",
+     "015:MORELOS",
+     "Avenida Morelos",
+     "Cuauhtémoc",
+     null,
+     81
+    ],
+    [
+     "calle",
+     "013:MORELOS",
+     "Cerrada Morelos",
+     "Xochimilco",
+     null,
+     71
+    ],
+    [
+     "calle",
+     "010:JOSE MARIA MORELOS Y PAVON",
+     "Calle José María Morelos y Pavón",
+     "Álvaro Obregón",
+     null,
+     55
+    ],
+    [
+     "calle",
+     "002:JOSE MARIA MORELOS",
+     "Avenida José María Morelos",
+     "Azcapotzalco",
+     null,
+     54
+    ],
+    [
+     "calle",
+     "010:MORELOS",
+     "Calle Morelos",
+     "Álvaro Obregón",
+     null,
+     53
+    ],
+    [
+     "calle",
+     "002:MORELOS",
+     "Avenida Morelos",
+     "Azcapotzalco",
+     null,
+     51
+    ],
+    [
+     "calle",
+     "004:MORELOS",
+     "Calle Morelos",
+     "Cuajimalpa de Morelos",
+     null,
+     45
+    ],
+    [
+     "calle",
+     "012:MORELOS",
+     "Calle Morelos",
+     "Tlalpan",
+     null,
+     42
+    ],
+    [
+     "calle",
+     "011:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Tláhuac",
+     null,
+     41
+    ],
+    [
+     "calle",
+     "003:MORELOS",
+     "Calle Morelos",
+     "Coyoacán",
+     null,
+     24
+    ],
+    [
+     "calle",
+     "008:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "La Magdalena Contreras",
+     null,
+     18
+    ],
+    [
+     "calle",
+     "003:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Coyoacán",
+     null,
+     15
+    ],
+    [
+     "calle",
+     "008:MORELOS",
+     "Calle Morelos",
+     "La Magdalena Contreras",
+     null,
+     12
+    ],
+    [
+     "calle",
+     "007:GENERALISMO MORELOS",
+     "Generalismo Morelos",
+     "Iztapalapa",
+     null,
+     11
+    ],
+    [
+     "calle",
+     "014:MORELOS",
+     "Avenida Morelos",
+     "Benito Juárez",
+     null,
+     10
+    ],
+    [
+     "calle",
+     "013:MONTE MORELOS PONIENTE",
+     "Calle Monte Morelos Poniente",
+     "Xochimilco",
+     null,
+     10
+    ],
+    [
+     "calle",
+     "002:MORELOS Y PAVON",
+     "Calle Morelos y Pavón",
+     "Azcapotzalco",
+     null,
+     9
+    ],
+    [
+     "calle",
+     "009:MORELOS",
+     "Calle Morelos",
+     "Milpa Alta",
+     null,
+     9
+    ],
+    [
+     "calle",
+     "010:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Álvaro Obregón",
+     null,
+     7
+    ],
+    [
+     "calle",
+     "005:JOSE MARIA MORELOS",
+     "Calle José María Morelos",
+     "Gustavo A. Madero",
+     null,
+     7
+    ],
+    [
+     "calle",
+     "007:1A MORELOS",
+     "Cerrada 1ª Morelos",
+     "Iztapalapa",
+     null,
+     6
+    ],
+    [
+     "colonia",
+     "015-019",
+     "Morelos",
+     "Cuauhtémoc",
+     "Colonia",
+     36954
+    ],
+    [
+     "colonia",
+     "017-049",
+     "Morelos",
+     "Venustiano Carranza",
+     "Colonia",
+     32699
+    ],
+    [
+     "colonia",
+     "007-093",
+     "Jose Maria Morelos Y Pavon",
+     "Iztapalapa",
+     "Colonia",
+     1661
+    ],
+    [
+     "conglomerado",
+     "padron:288",
+     "MORELOS",
+     "Venustiano Carranza",
+     "mercado público",
+     912
+    ],
+    [
+     "conglomerado",
+     "denue:MERCADO PUBLICO|MERCADO MORELOS|0",
+     "Mercado Morelos",
+     "Venustiano Carranza",
+     "mercado público",
+     509
+    ],
+    [
+     "conglomerado",
+     "denue:MERCADO PUBLICO|MERCADO MORELOS|1",
+     "Mercado Morelos",
+     "Iztapalapa",
+     "mercado público",
+     68
+    ],
+    [
+     "conglomerado",
+     "denue:MERCADO PUBLICO|JOSE MARIA MORELOS Y PAVON|0",
+     "Jose Maria Morelos Y Pavon",
+     "Tlalpan",
+     "mercado público",
+     31
+    ],
+    [
+     "conglomerado",
+     "denue:OTRO|JOSE MARIA MORELOS Y PAVON|0",
+     "Jose Maria Morelos Y Pavon",
+     "Venustiano Carranza",
+     "otro conjunto",
+     9
+    ],
+    [
+     "conglomerado",
+     "osm:node/12957231270",
+     "Mercado \"Morelos\"",
+     "Iztapalapa",
+     "mercado (OSM)",
+     2
+    ],
+    [
+     "estacion_metro",
+     "MORELOS",
+     "Morelos",
+     null,
+     "Línea 4, Línea B",
+     2
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 118
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo, clave, nombre, alcaldia, detalle, peso from semantic.lugar where nombre_norm ilike '%MORELOS%' and tipo in ('colonia','calle','alcaldia','conglomerado','estacion_metro') order by tipo, peso desc nulls last limit 50"
+   },
+   "salida": {
+    "filas": 43
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "\"La Morelos\" puede ser varios lugares distintos, y el conteo cambia según cuál sea. ¿Cuál quieres?\n- Colonia Morelos, en Cuauhtémoc.\n- Colonia Morelos, en Venustiano Carranza.\n- Avenida Morelos, en Venustiano Carranza (la calle con más negocios) u otras calles Morelos en Iztapalapa, Gustavo A. Madero, Cuauhtémoc y más.\n- Mercado Morelos, en Venustiano Carranza o en Iztapalapa.\n- Estación Morelos del Metro (Líneas 4 y B).\n\nDime también qué entiendes por \"tiendas\". Puedo contar el comercio al por menor en general (abarrotes, ropa, etc.) o un giro concreto. Usaré la edición vigente 2026-05 (corte 2026-05-20), salvo que me pidas otra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 559,
+    "tokens_cache_lectura": 22492,
+    "tokens_cache_escritura": 2257
+   }
+  ],
+  "dolares": 0.013494,
+  "segundos": 6.31
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

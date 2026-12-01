@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Las cifras brutas son 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso es una diferencia de 17,877 menos. Sin embargo, no se pueden comparar de forma directa y esa diferencia no debe leerse como cierres de negocios.\n\nLa edición 2024-11 cambió de fuente. Cerca del 29.3 % de sus ids son nuevos y pasó del SCIAN 2018 al SCIAN 2023. Por eso el cambio mezcla variación real con el cambio de fuente y de clasificación. El portal marca esa edición como no comparable con la anterior.\n\nPara ver la evolución real conviene comparar ediciones posteriores, que sí son comparables entre sí: 2024-11, 2025-05 y 2026-05. Si necesita comparar por sector o macrosector entre 2024-05 y 2024-11, esos niveles son comparables, pero el cambio de fuente sigue afectando las cifras.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Las cifras brutas son 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso es una diferencia de 17,877 menos. Sin embargo, no se pueden comparar de forma directa y esa diferencia no debe leerse como cierres de negocios.\n\nLa edición 2024-11 cambió de fuente. Cerca del 29.3 % de sus ids son nuevos y pasó del SCIAN 2018 al SCIAN 2023. Por eso el cambio mezcla variación real con el cambio de fuente y de clasificación. El portal marca esa edición como no comparable con la anterior.\n\nPara ver la evolución real conviene comparar ediciones posteriores, que sí son comparables entre sí: 2024-11, 2025-05 y 2026-05. Si necesita comparar por sector o macrosector entre 2024-05 y 2024-11, esos niveles son comparables, pero el cambio de fuente sigue afectando las cifras."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 552,
+    "tokens_cache_lectura": 22803,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.007812,
+  "segundos": 5.48
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,113 @@
+{
+ "clase": "aclaracion",
+ "texto": "\"La Roma\" puede ser dos colonias de la alcaldía Cuauhtémoc: **Roma Norte** o **Roma Sur**. ¿Cuál quieres, o prefieres las dos juntas?\n\nEl DENUE no tiene una categoría llamada \"fondas\". Lo más cercano es la clase SCIAN 722511, \"Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida\". Esa clase incluye también restaurantes a la carta, así que la cifra sería una aproximación. ¿Te sirve esa clase?\n\nCon tu respuesta hago el conteo con la edición vigente (2026-05, corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo, clave, nombre, alcaldia, peso from semantic.lugar where nombre_norm like '%ROMA%' and tipo in ('colonia','alcaldia') order by peso desc nulls last",
+   "parametros": {},
+   "columnas": [
+    "tipo",
+    "clave",
+    "nombre",
+    "alcaldia",
+    "peso"
+   ],
+   "filas": [
+    [
+     "colonia",
+     "015-024",
+     "Roma Norte",
+     "Cuauhtémoc",
+     25611
+    ],
+    [
+     "colonia",
+     "015-025",
+     "Roma Sur",
+     "Cuauhtémoc",
+     18750
+    ],
+    [
+     "colonia",
+     "004-027",
+     "Las Maromas",
+     "Cuajimalpa de Morelos",
+     3815
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 159
+  },
+  {
+   "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%COMIDA CORRIDA%' or nombre_clase_norm like '%FONDA%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase"
+   ],
+   "filas": [
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 265
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo, clave, nombre, alcaldia, peso from semantic.lugar where nombre_norm like '%ROMA%' and tipo in ('colonia','alcaldia') order by peso desc nulls last"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%COMIDA CORRIDA%' or nombre_clase_norm like '%FONDA%')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "\"La Roma\" puede ser dos colonias de la alcaldía Cuauhtémoc: **Roma Norte** o **Roma Sur**. ¿Cuál quieres, o prefieres las dos juntas?\n\nEl DENUE no tiene una categoría llamada \"fondas\". Lo más cercano es la clase SCIAN 722511, \"Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida\". Esa clase incluye también restaurantes a la carta, así que la cifra sería una aproximación. ¿Te sirve esa clase?\n\nCon tu respuesta hago el conteo con la edición vigente (2026-05, corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 707,
+    "tokens_cache_lectura": 22488,
+    "tokens_cache_escritura": 625
+   }
+  ],
+  "dolares": 0.010893,
+  "segundos": 6.97
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

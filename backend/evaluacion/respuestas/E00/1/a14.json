@@ -1,0 +1,146 @@
+{
+ "clase": "respondio",
+ "texto": "En la colonia Santa María la Ribera (Cuauhtémoc) hay 96 establecimientos en la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Esa clase del DENUE agrupa también neverías y refresquerías, así que 96 no son todas cafeterías. De esos 96, 50 tienen \"CAFÉ\" en el nombre comercial, lo que da una idea más estricta. Fuente: DENUE edición 2026-05, fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo, clave, nombre, alcaldia, detalle from semantic.lugar where nombre_norm ilike '%SANTA MARIA LA RIBERA%'",
+   "parametros": {},
+   "columnas": [
+    "tipo",
+    "clave",
+    "nombre",
+    "alcaldia",
+    "detalle"
+   ],
+   "filas": [
+    [
+     "colonia",
+     "015-029",
+     "Santa Maria La Ribera",
+     "Cuauhtémoc",
+     "Colonia"
+    ],
+    [
+     "calle",
+     "015:SANTA MARIA LA RIBERA",
+     "Calle Santa María La Ribera",
+     "Cuauhtémoc",
+     null
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 184
+  },
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%CAFE%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "311921",
+     "Beneficio del café",
+     3
+    ],
+    [
+     "311922",
+     "Elaboración de café tostado y molido",
+     21
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     9860
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 121
+  },
+  {
+   "sql": "select count(*) filter (where clase_scian='722515') clase, count(*) filter (where clase_scian='722515' and nombre ilike '%CAFE%') con_cafe_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "con_cafe_nombre"
+   ],
+   "filas": [
+    [
+     96,
+     50
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 197
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo, clave, nombre, alcaldia, detalle from semantic.lugar where nombre_norm ilike '%SANTA MARIA LA RIBERA%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%CAFE%')"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where clase_scian='722515') clase, count(*) filter (where clase_scian='722515' and nombre ilike '%CAFE%') con_cafe_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la colonia Santa María la Ribera (Cuauhtémoc) hay 96 establecimientos en la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Esa clase del DENUE agrupa también neverías y refresquerías, así que 96 no son todas cafeterías. De esos 96, 50 tienen \"CAFÉ\" en el nombre comercial, lo que da una idea más estricta. Fuente: DENUE edición 2026-05, fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 675,
+    "tokens_cache_lectura": 34194,
+    "tokens_cache_escritura": 868
+   }
+  ],
+  "dolares": 0.012355,
+  "segundos": 7.53
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

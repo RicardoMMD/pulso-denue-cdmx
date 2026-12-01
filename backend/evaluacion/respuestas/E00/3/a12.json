@@ -1,0 +1,85 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro hay, según la edición 2026-05 del DENUE (fecha de corte 2026-05-20), esta cantidad de establecimientos, según qué tan lejos de las estaciones se cuente:\n- A 300 m o menos de una estación: 14,429.\n- A 500 m o menos: 30,711.\n- A 800 m o menos: 45,110.\n\nCada establecimiento se cuenta una sola vez dentro de la línea. Las cifras abarcan las 20 estaciones de la línea que están en CDMX. Las líneas no se pueden sumar entre sí, porque los negocios cercanos a una correspondencia cuentan en las dos líneas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e on e.edicion=l.edicion where l.edicion='2026-05' and l.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1','01')) order by 1,2",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14429,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     500,
+     30711,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     800,
+     45110,
+     20,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e on e.edicion=l.edicion where l.edicion='2026-05' and l.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1','01')) order by 1,2"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro hay, según la edición 2026-05 del DENUE (fecha de corte 2026-05-20), esta cantidad de establecimientos, según qué tan lejos de las estaciones se cuente:\n- A 300 m o menos de una estación: 14,429.\n- A 500 m o menos: 30,711.\n- A 800 m o menos: 45,110.\n\nCada establecimiento se cuenta una sola vez dentro de la línea. Las cifras abarcan las 20 estaciones de la línea que están en CDMX. Las líneas no se pueden sumar entre sí, porque los negocios cercanos a una correspondencia cuentan en las dos líneas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 503,
+    "tokens_cache_lectura": 22512,
+    "tokens_cache_escritura": 336
+   }
+  ],
+  "dolares": 0.008133,
+  "segundos": 5.11
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,72 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable. Incluye los puestos semifijos, es decir, los que se instalan y retiran en el mismo sitio. No cubre el comercio ambulante que se mueve sin ubicación fija.\n\nEn la edición 2026-05 (fecha de corte 2026-05-20) hay 20,586 establecimientos semifijos y 442,143 fijos en la CDMX. Los semifijos son los que más se acercan a ese comercio, pero no son un conteo de vendedores ambulantes.\n\nLos Censos Económicos tampoco incluyen el comercio ambulante. Para dimensionarlo, puedes consultar la ENOE del INEGI, que mide la informalidad y el empleo en la calle. También sirven los padrones de comercio en vía pública del Gobierno de la CDMX.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo_unidad, count(*) n, max(fecha_corte) fc from semantic.establecimiento where edicion='2026-05' group by 1",
+   "parametros": {},
+   "columnas": [
+    "tipo_unidad",
+    "n",
+    "fc"
+   ],
+   "filas": [
+    [
+     "Fijo",
+     442143,
+     "2026-05-20"
+    ],
+    [
+     "Semifijo",
+     20586,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 400
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo_unidad, count(*) n, max(fecha_corte) fc from semantic.establecimiento where edicion='2026-05' group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable. Incluye los puestos semifijos, es decir, los que se instalan y retiran en el mismo sitio. No cubre el comercio ambulante que se mueve sin ubicación fija.\n\nEn la edición 2026-05 (fecha de corte 2026-05-20) hay 20,586 establecimientos semifijos y 442,143 fijos en la CDMX. Los semifijos son los que más se acercan a ese comercio, pero no son un conteo de vendedores ambulantes.\n\nLos Censos Económicos tampoco incluyen el comercio ambulante. Para dimensionarlo, puedes consultar la ENOE del INEGI, que mide la informalidad y el empleo en la calle. También sirven los padrones de comercio en vía pública del Gobierno de la CDMX."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 610,
+    "tokens_cache_lectura": 22498,
+    "tokens_cache_escritura": 328
+   }
+  ],
+  "dolares": 0.009182,
+  "segundos": 7.83
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

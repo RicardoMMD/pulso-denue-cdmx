@@ -1,0 +1,137 @@
+{
+ "clase": "respondio",
+ "texto": "El DENUE no tiene una categoría exclusiva de \"taquerías\", así que la cifra depende de cómo se cuente (edición 2026-05, fecha de corte 2026-05-20, Iztapalapa):\n\n- **1,787** establecimientos están en la clase SCIAN 722514, \"Restaurantes con servicio de preparación de tacos y tortas\". Es la mejor aproximación, pero incluye también loncherías y tortas.\n- **545** tienen \"taquería\" en el nombre comercial. De ellos, 520 están en la clase 722514.\n\nSi quieres una sola cifra, usa 1,787 como el total de negocios de tacos y tortas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Iztapalapa' and (nombre_clase ilike '%taco%' or nombre ilike '%taquer%') group by 1,2 order by 3 desc",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas",
+     1787
+    ],
+    [
+     "722513",
+     "Restaurantes con servicio de preparación de antojitos",
+     18
+    ],
+    [
+     "461190",
+     "Comercio al por menor de otros alimentos",
+     1
+    ],
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+     1
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     1
+    ],
+    [
+     "722516",
+     "Restaurantes de autoservicio",
+     1
+    ],
+    [
+     "311830",
+     "Elaboración de tortillas de maíz y molienda de nixtamal",
+     1
+    ],
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     1
+    ],
+    [
+     "461121",
+     "Comercio al por menor de carnes rojas",
+     1
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 581
+  },
+  {
+   "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%taquer%') nombre_taqueria, count(*) filter (where clase_scian='722514' and nombre ilike '%taquer%') ambos from semantic.establecimiento where edicion='2026-05' and alcaldia='Iztapalapa'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "nombre_taqueria",
+    "ambos"
+   ],
+   "filas": [
+    [
+     1787,
+     545,
+     520
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 509
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Iztapalapa' and (nombre_clase ilike '%taco%' or nombre ilike '%taquer%') group by 1,2 order by 3 desc"
+   },
+   "salida": {
+    "filas": 9
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%taquer%') nombre_taqueria, count(*) filter (where clase_scian='722514' and nombre ilike '%taquer%') ambos from semantic.establecimiento where edicion='2026-05' and alcaldia='Iztapalapa'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El DENUE no tiene una categoría exclusiva de \"taquerías\", así que la cifra depende de cómo se cuente (edición 2026-05, fecha de corte 2026-05-20, Iztapalapa):\n\n- **1,787** establecimientos están en la clase SCIAN 722514, \"Restaurantes con servicio de preparación de tacos y tortas\". Es la mejor aproximación, pero incluye también loncherías y tortas.\n- **545** tienen \"taquería\" en el nombre comercial. De ellos, 520 están en la clase 722514.\n\nSi quieres una sola cifra, usa 1,787 como el total de negocios de tacos y tortas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 661,
+    "tokens_cache_lectura": 34674,
+    "tokens_cache_escritura": 265
+   }
+  ],
+  "dolares": 0.010756,
+  "segundos": 8.74
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

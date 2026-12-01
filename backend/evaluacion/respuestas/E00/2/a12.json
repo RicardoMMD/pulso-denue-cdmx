@@ -1,0 +1,93 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro hay **30,711 establecimientos** a 500 m o menos de alguna de sus 20 estaciones, todas en CDMX. Esa es la medida que uso por omisión.\n\nSegún el radio que se elija, la cifra cambia:\n- 300 m: 14,429\n- 500 m: 30,711\n- 800 m: 45,110\n\nCada establecimiento cuenta una sola vez dentro de la línea. Los que están cerca de una correspondencia también cuentan en las otras líneas, así que no conviene sumar cifras de varias líneas.\n\nFuente: DENUE, edición 2026-05 (fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_con_negocios, l.estaciones, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e using(edicion) where l.edicion='2026-05' and l.cve_linea in (select cve_linea from semantic.metro_linea where edicion='2026-05' and (linea ilike '%1' or cve_linea in ('1','L1','01'))) order by 1,2",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_con_negocios",
+    "estaciones",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14429,
+     20,
+     20,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     500,
+     30711,
+     20,
+     20,
+     20,
+     "2026-05-20"
+    ],
+    [
+     "Línea 1",
+     800,
+     45110,
+     20,
+     20,
+     20,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 239
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select l.linea, l.radio_m, l.establecimientos, l.estaciones_con_negocios, l.estaciones, l.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea l join semantic.edicion e using(edicion) where l.edicion='2026-05' and l.cve_linea in (select cve_linea from semantic.metro_linea where edicion='2026-05' and (linea ilike '%1' or cve_linea in ('1','L1','01'))) order by 1,2"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro hay **30,711 establecimientos** a 500 m o menos de alguna de sus 20 estaciones, todas en CDMX. Esa es la medida que uso por omisión.\n\nSegún el radio que se elija, la cifra cambia:\n- 300 m: 14,429\n- 500 m: 30,711\n- 800 m: 45,110\n\nCada establecimiento cuenta una sola vez dentro de la línea. Los que están cerca de una correspondencia también cuentan en las otras líneas, así que no conviene sumar cifras de varias líneas.\n\nFuente: DENUE, edición 2026-05 (fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 526,
+    "tokens_cache_lectura": 22512,
+    "tokens_cache_escritura": 398
+   }
+  ],
+  "dolares": 0.008518,
+  "segundos": 5.69
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

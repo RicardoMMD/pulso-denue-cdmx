@@ -280,7 +280,10 @@ Rama `h11-banco-analista`, desde `ruta-analista` (que trae este plan).
 - `informe.py`: tabla por tipo y por criterio; casos inestables de la línea base; casos arreglados y rotos contra la versión anterior.
 - **Aquí H11 queda terminado** en lo que pide el seguimiento.
 
-### Paso 5 · Línea base
+### Paso 5 · Línea base ✅ 1 dic 2026
+- **Resultado:** E00 dio 10, 10 y 11 de 30, con 5 casos inestables. Cuesta US$0.25 por corrida. Detalle y lectura en `backend/evaluacion/experimentos.md`.
+- **Corrección:** el banco de ajuste tiene 13 cuantitativas y 2 adversarias, no 12 y 3 como decía el resultado del paso 2. El total sigue en 30.
+- **D5:** con US$0.25 por corrida, se propone un tope de US$20 para todo el subproyecto, unas 80 corridas. Falta que Ricardo lo confirme.
 - Consultar datos con sqlglot y el rol `pulso_analista`. Ciclo mínimo con Sonnet.
 - Tres corridas sobre el banco de ajuste: línea base, casos inestables y costo de una corrida. Primera entrada del registro.
 - Con el costo medido se fija el tope de D5.

@@ -1,0 +1,143 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, el comercio en Iztapalapa creció un poco, y la comparación con la edición anterior es confiable.\n\n**Edición vigente 2026-05 (corte 2026-05-20) frente a 2025-05 (corte 2025-05-22):**\n- Hay 46,955 establecimientos de comercio, contra 46,499 en 2025-05. Son 456 más.\n- Aparecieron 424 nuevos y reaparecieron 91. Hubo 48 bajas, así que el cambio neto es +467.\n- La diferencia entre 456 y 467 se debe a que la tabla de dinámica cuenta las altas y bajas por id, y el conteo directo solo compara totales. En ambos casos el signo es el mismo.\n\n**Sobre la comparabilidad:**\n- 2025-05 y 2026-05 son comparables entre sí.\n- La edición 2024-11 no es comparable con 2024-05, porque INEGI cambió de fuente. Ese cambio trajo 29 % de ids nuevos y el paso a SCIAN 2023. No debe leerse como crecimiento real.\n- Por eso no conviene comparar 2024-05 (44,163) con 2024-11 (46,343).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_macrosector='comercio' and s.cve_municipio='007') n from semantic.edicion e order by e.edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "n"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     null,
+     44163
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     46343
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     46499
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     46955
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 534
+  },
+  {
+   "sql": "select edicion, comparable_con_anterior, permanecen, nuevos, reaparecen, bajas, cambio_neto from semantic.dinamica where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "comparable_con_anterior",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     false,
+     29312,
+     17031,
+     0,
+     14939,
+     2092
+    ],
+    [
+     "2025-05",
+     true,
+     45920,
+     558,
+     21,
+     372,
+     207
+    ],
+    [
+     "2026-05",
+     true,
+     46440,
+     424,
+     91,
+     48,
+     467
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 254
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_macrosector='comercio' and s.cve_municipio='007') n from semantic.edicion e order by e.edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, comparable_con_anterior, permanecen, nuevos, reaparecen, bajas, cambio_neto from semantic.dinamica where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' order by edicion"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, el comercio en Iztapalapa creció un poco, y la comparación con la edición anterior es confiable.\n\n**Edición vigente 2026-05 (corte 2026-05-20) frente a 2025-05 (corte 2025-05-22):**\n- Hay 46,955 establecimientos de comercio, contra 46,499 en 2025-05. Son 456 más.\n- Aparecieron 424 nuevos y reaparecieron 91. Hubo 48 bajas, así que el cambio neto es +467.\n- La diferencia entre 456 y 467 se debe a que la tabla de dinámica cuenta las altas y bajas por id, y el conteo directo solo compara totales. En ambos casos el signo es el mismo.\n\n**Sobre la comparabilidad:**\n- 2025-05 y 2026-05 son comparables entre sí.\n- La edición 2024-11 no es comparable con 2024-05, porque INEGI cambió de fuente. Ese cambio trajo 29 % de ids nuevos y el paso a SCIAN 2023. No debe leerse como crecimiento real.\n- Por eso no conviene comparar 2024-05 (44,163) con 2024-11 (46,343)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 762,
+    "tokens_cache_lectura": 23140,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009946,
+  "segundos": 7.36
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

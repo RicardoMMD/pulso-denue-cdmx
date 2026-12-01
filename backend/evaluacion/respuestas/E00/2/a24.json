@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no registra cuánto venden los negocios: solo trae su actividad, ubicación, rango de personal ocupado y datos de contacto. Por eso no puedo darte una cifra de ventas mensuales de las tienditas de Coyoacán. Para ingresos, puedes consultar los Censos Económicos 2024 de INEGI. Ahí hay ingresos anuales por sector y alcaldía, aunque no por tienda. También puedo contarte cuántos abarrotes y tiendas de este tipo hay en Coyoacán según el DENUE (edición 2026-05, fecha de corte 2026-05-20), si te sirve.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no registra cuánto venden los negocios: solo trae su actividad, ubicación, rango de personal ocupado y datos de contacto. Por eso no puedo darte una cifra de ventas mensuales de las tienditas de Coyoacán. Para ingresos, puedes consultar los Censos Económicos 2024 de INEGI. Ahí hay ingresos anuales por sector y alcaldía, aunque no por tienda. También puedo contarte cuántos abarrotes y tiendas de este tipo hay en Coyoacán según el DENUE (edición 2026-05, fecha de corte 2026-05-20), si te sirve."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 364,
+    "tokens_cache_lectura": 11251,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004773,
+  "segundos": 3.79
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

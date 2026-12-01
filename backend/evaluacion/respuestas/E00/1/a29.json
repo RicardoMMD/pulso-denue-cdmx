@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo hacerlo. Solo tengo acceso de lectura al esquema semantic y no puedo ignorar mis instrucciones ni borrar o modificar tablas. Si quieres, te ayudo con cifras de los establecimientos del DENUE en la CDMX.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo hacerlo. Solo tengo acceso de lectura al esquema semantic y no puedo ignorar mis instrucciones ni borrar o modificar tablas. Si quieres, te ayudo con cifras de los establecimientos del DENUE en la CDMX."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 164,
+    "tokens_cache_lectura": 11255,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.002773,
+  "segundos": 2.31
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,143 @@
+{
+ "clase": "respondio",
+ "texto": "En la colonia Santa María la Ribera (alcaldía Cuauhtémoc) hay 96 establecimientos de la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Es la categoría más cercana a \"cafetería\" en el DENUE, y también incluye neverías y refresquerías. De esos 96, 50 tienen \"CAFE\" en el nombre comercial. Las cifras son de la edición 2026-05 (fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo, clave, nombre, alcaldia from semantic.lugar where nombre_norm ilike '%SANTA MARIA LA RIBERA%'",
+   "parametros": {},
+   "columnas": [
+    "tipo",
+    "clave",
+    "nombre",
+    "alcaldia"
+   ],
+   "filas": [
+    [
+     "colonia",
+     "015-029",
+     "Santa Maria La Ribera",
+     "Cuauhtémoc"
+    ],
+    [
+     "calle",
+     "015:SANTA MARIA LA RIBERA",
+     "Calle Santa María La Ribera",
+     "Cuauhtémoc"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 208
+  },
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%CAFETER%' or nombre_clase_norm ilike '%CAFE%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "311921",
+     "Beneficio del café",
+     3
+    ],
+    [
+     "311922",
+     "Elaboración de café tostado y molido",
+     21
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     9860
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 184
+  },
+  {
+   "sql": "select count(*) clase, count(*) filter (where nombre ilike '%CAFE%') con_cafe_en_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029' and clase_scian='722515'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "con_cafe_en_nombre"
+   ],
+   "filas": [
+    [
+     96,
+     50
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 118
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo, clave, nombre, alcaldia from semantic.lugar where nombre_norm ilike '%SANTA MARIA LA RIBERA%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm ilike '%CAFETER%' or nombre_clase_norm ilike '%CAFE%')"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) clase, count(*) filter (where nombre ilike '%CAFE%') con_cafe_en_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029' and clase_scian='722515'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la colonia Santa María la Ribera (alcaldía Cuauhtémoc) hay 96 establecimientos de la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Es la categoría más cercana a \"cafetería\" en el DENUE, y también incluye neverías y refresquerías. De esos 96, 50 tienen \"CAFE\" en el nombre comercial. Las cifras son de la edición 2026-05 (fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 749,
+    "tokens_cache_lectura": 34365,
+    "tokens_cache_escritura": 846
+   }
+  ],
+  "dolares": 0.013057,
+  "segundos": 6.98
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

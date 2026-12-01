@@ -20,7 +20,7 @@ Este documento lista los hitos para llegar a la primera versión pública y lo q
 | H08 | Sistema visual | Definición | ✅ | H05 |
 | H09 | Contrato de escena | Definición | ✅ | H03 |
 | H10 | Traducir giro: glosario y embeddings | Definición | ✅ | H03 |
-| H11 | Banco de evaluación del Analista | Definición | ⬜ | H06, H10 |
+| H11 | Banco de evaluación del Analista | Definición | ✅ | H06, H10 |
 | H12 | Guion de "Vida comercial del Metro" | Definición | ✅ | H09 |
 | H13 | Paquete estático y prueba de paridad | Construcción | ⬜ | H09 |
 | H14 | Backend: validación y persistencia de paneles | Construcción | ⬜ | H09 |
@@ -105,12 +105,17 @@ Segunda herramienta crítica del Analista: lenguaje común a clases SCIAN ("tien
   - **Vectores (D3):** en archivo, no en pgvector. Son 948 vectores (2.9 MB) y la búsqueda en memoria tarda menos de 1 ms; lo caro es convertir la pregunta en vector, y eso exige cargar el modelo en el backend de todos modos. pgvector se reconsidera si una herramienta necesita buscar por significado entre los 460 mil establecimientos o en las notas de metodología.
 - **Pasa a otros hitos:** banco ciego de la versión corregida (H11); cómo carga el modelo el backend en el VPS, catálogo de clases y vectores por edición y «cerca del metro» (H19); leer la licencia de Gemma antes de publicar (H25); regenerar catálogo y vectores con la edición 11/2026 (H07).
 
-### H11 · Banco de evaluación del Analista ⬜
+### H11 · Banco de evaluación del Analista ✅
 Preguntas sobre CDMX con respuestas verificadas a mano contra `semantic`.
 - **Entregables:** al menos 20 preguntas para la primera versión (cuantitativas, metodológicas y mixtas), con cifra esperada, consulta de referencia y escena esperada; casos reales de usuarios para resolver lugar.
 - **Terminado cuando:** corre en integración continua y reporta acierto por tipo de pregunta.
 - **Plan (22 nov 2026):** se trabaja junto con H19a como un solo subproyecto, con línea base temprana y registro de experimentos. Plan en `docs/changes/2026-11-22-h11-banco-analista/plan.md`.
-- **Avance (1 dic 2026):** se aprobó el plan con sus decisiones D1 a D8. El paso 1 está terminado: modelo del caso, validador sin base (con sqlglot) en `make ci` y tres casos de ejemplo en `backend/evaluacion/banco/ajuste.yml`.
+- **Resultado (1 dic 2026):**
+  - **Banco:** 50 casos en `backend/evaluacion/banco/`. Son 30 de ajuste y 20 ciegos; los ciegos los escribió un agente aislado. Ninguna cifra está escrita a mano: salen de referencias sobre `semantic`, y la primera edición es `esperado/2026-05.json`. `make ci` revisa forma, SQL, catálogo y cobertura sin base, y `make verify` vuelve a correr las referencias.
+  - **Calificador:** criterios por separado, regla de cifras sin consulta con lectura de números de México y diagnóstico de lugar y clases.
+  - **Informe:** comparación caso por caso, con casos inestables, arreglados y rotos.
+  - **Línea base del Analista (H19a):** 10 a 11 de 30, a US$0.25 por corrida. Está en `backend/evaluacion/experimentos.md`.
+  - Pendiente: que Ricardo revise que las preguntas ciegas suenen a CDMX.
 
 ### H12 · Guion de "Vida comercial del Metro" ✅
 Historia de 5 a 8 paneles sobre Corredores del Metro (modos línea y ranking).

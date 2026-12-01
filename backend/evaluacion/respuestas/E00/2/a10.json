@@ -1,0 +1,113 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-05 del DENUE (fecha de corte 2026-05-20) hay 351 establecimientos asignados al Mercado Sonora, en Venustiano Carranza.\n\nTen en cuenta que el padrón de mercados de la CDMX declara 548 locales para ese mercado. Esa cifra no es un conteo del DENUE, y muchos locales no aparecen en el directorio.\n\nTambién hay mercados con nombre parecido que se cuentan por separado:\n- Mercado Merced Sonora Anexo 108: 133 establecimientos.\n- Sonora Anexo (padrón): 23 establecimientos.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clave_conglomerado, nombre, tipo, alcaldia, establecimientos, num_locales from semantic.conglomerado where edicion='2026-05' and nombre_norm ilike '%SONORA%'",
+   "parametros": {},
+   "columnas": [
+    "clave_conglomerado",
+    "nombre",
+    "tipo",
+    "alcaldia",
+    "establecimientos",
+    "num_locales"
+   ],
+   "filas": [
+    [
+     "denue:CENTRO Y PLAZA COMERCIAL|PLAZA SONORA|0",
+     "Plaza Sonora",
+     "centro o plaza comercial",
+     "Venustiano Carranza",
+     13,
+     13
+    ],
+    [
+     "denue:EDIFICIO COMERCIAL Y DE SERVICIOS|EDIFICIO SONORA 119|0",
+     "Edificio Sonora 119",
+     "edificio comercial y de servicios",
+     "Cuauhtémoc",
+     7,
+     8
+    ],
+    [
+     "denue:MERCADO PUBLICO|MERCADO MERCED SONORA ANEXO 108|0",
+     "Mercado Merced Sonora Anexo 108",
+     "mercado público",
+     "Venustiano Carranza",
+     133,
+     133
+    ],
+    [
+     "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "mercado público",
+     "Venustiano Carranza",
+     351,
+     548
+    ],
+    [
+     "padron:297",
+     "SONORA",
+     "mercado público",
+     "Venustiano Carranza",
+     3,
+     407
+    ],
+    [
+     "padron:298",
+     "SONORA ANEXO",
+     "mercado público",
+     "Venustiano Carranza",
+     23,
+     271
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 121
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clave_conglomerado, nombre, tipo, alcaldia, establecimientos, num_locales from semantic.conglomerado where edicion='2026-05' and nombre_norm ilike '%SONORA%'"
+   },
+   "salida": {
+    "filas": 6
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-05 del DENUE (fecha de corte 2026-05-20) hay 351 establecimientos asignados al Mercado Sonora, en Venustiano Carranza.\n\nTen en cuenta que el padrón de mercados de la CDMX declara 548 locales para ese mercado. Esa cifra no es un conteo del DENUE, y muchos locales no aparecen en el directorio.\n\nTambién hay mercados con nombre parecido que se cuentan por separado:\n- Mercado Merced Sonora Anexo 108: 133 establecimientos.\n- Sonora Anexo (padrón): 23 establecimientos."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 473,
+    "tokens_cache_lectura": 23070,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.007049,
+  "segundos": 5.13
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

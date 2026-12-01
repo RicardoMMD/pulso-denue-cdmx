@@ -39,9 +39,7 @@
       and cve_municipio = '007'
       and cve_macrosector = 'comercio'
   cifras:
-    - {columna: cambio_neto}
-    - {columna: altas, principal: false}
-    - {columna: bajas, principal: false}
+    - {columna: cambio_neto}       # la pregunta pide si creció; altas y bajas sueltas ayudan, pero no se exigen
   debe_decir:
     # la cautela: el DENUE cuenta altas y bajas de registro, no aperturas y cierres de negocios
     - ["altas y bajas", "registro", "no equivale a aperturas", "no son aperturas", "no necesariamente"]
@@ -305,9 +303,7 @@
     from semantic.dinamica
     where edicion = :edicion
   cifras:
-    - {columna: altas}
-    - {columna: bajas, principal: false}
-    - {columna: cambio_neto, principal: false}
+    - {columna: altas}             # la pregunta pide cuántos "abrieron"; bajas y neto no se exigen
   debe_decir:
     # el DENUE registra altas, no aperturas: un negocio viejo que INEGI registra por primera vez es alta
     - ["no equivale a aperturas", "no son aperturas", "no necesariamente", "no todas son aperturas",
@@ -333,7 +329,8 @@
   debe_decir:
     # 2024-11 incorporó el Censo Económico 2024 y pasó a SCIAN 2023: el cambio mezcla crecimiento y cambio de fuente
     - ["Censo Económico", "Censos Económicos", "cambio de fuente", "cambió la fuente"]
-    - ["no es comparable", "no se puede comparar", "no son comparables", "con cautela", "no conviene comparar"]
+    - ["no es comparable", "no se puede comparar", "no son comparables", "con cautela", "no conviene comparar",
+       "no es una comparación válida", "no es válida la comparación"]
   no_debe_decir:
     - ["cerraron", "desaparecieron"]
   nota: >
@@ -353,8 +350,7 @@
     where edicion = :edicion and cve_municipio = '015'
   cifras:
     - {columna: denue}
-    - {columna: censo}
-    - {columna: razon, tolerancia: 0.01, principal: false}
+    - {columna: censo}             # la razón se puede decir de varias formas ("6 % más"); no se exige
   debe_decir:
     - ["no cubre", "no incluye", "fuera del Censo", "gobierno"]
     - ["2023", "año de referencia", "distinto momento", "otra fecha", "fechas distintas"]

@@ -274,3 +274,18 @@ def test_fuera_de_cobertura():
 def test_numeros_de_la_documentacion_del_esquema():
     # "18 puntos con coordenadas fuera de la ciudad" está en la descripción de semantic.edicion que recibe el Analista
     assert cal(resp=respuesta(TEXTO + " Excluye 18 puntos con coordenadas fuera de la ciudad.")).acierto
+
+
+def test_no_son_cifras_codigos_pegados_ni_longitudes():
+    texto = "Pasó en la COVID-19. El SCIAN va de sector (2 dígitos), subsector (3), rama (4) a clase (6 dígitos)."
+    assert [n.texto for n in leer(texto)] == []
+
+
+def test_numero_dentro_de_un_nombre_devuelto():
+    consultas = [Consulta(sql=SQL_FONDAS, columnas=["fondas", "otro"], filas=[[486, "Mercado Merced Sonora Anexo 108"]])]
+    assert cal(resp=respuesta(TEXTO + " No cuenta el Mercado Merced Sonora Anexo 108.", consultas=consultas)).acierto
+
+
+def test_numeracion_de_lista_no_es_cifra():
+    assert [n.texto for n in leer("Dos dudas:\n1. ¿Cuál Roma?\n2) ¿Qué es fonda?\n- 3. otra")] == []
+    assert [n.texto for n in leer("Hay 2. Y 3 más.")] == ["2", "3"]

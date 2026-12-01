@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no tiene precios de renta de locales. Solo registra los establecimientos: su actividad, ubicación, tamaño y contacto. Por eso no puedo darte una cifra de renta en Polanco.\n\nPara eso te sirven los portales inmobiliarios, como Inmuebles24 o Lamudi. También puedes consultar a corredores inmobiliarios de la zona o los reportes de mercado de firmas como CBRE, JLL o Cushman & Wakefield.\n\nSi te sirve, puedo contarte cuántos establecimientos hay en Polanco, de qué giros son o qué tan concentrada está la actividad comercial. Las cifras serían de la edición 2026-05 (fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no tiene precios de renta de locales. Solo registra los establecimientos: su actividad, ubicación, tamaño y contacto. Por eso no puedo darte una cifra de renta en Polanco.\n\nPara eso te sirven los portales inmobiliarios, como Inmuebles24 o Lamudi. También puedes consultar a corredores inmobiliarios de la zona o los reportes de mercado de firmas como CBRE, JLL o Cushman & Wakefield.\n\nSi te sirve, puedo contarte cuántos establecimientos hay en Polanco, de qué giros son o qué tan concentrada está la actividad comercial. Las cifras serían de la edición 2026-05 (fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 328,
+    "tokens_cache_lectura": 11248,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004413,
+  "segundos": 3.37
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

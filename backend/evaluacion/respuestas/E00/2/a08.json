@@ -1,0 +1,78 @@
+{
+ "clase": "respondio",
+ "texto": "Cerca del metro Pino Suárez hay **11 farmacias** a 800 m o menos en línea recta (DENUE edición 2026-05, fecha de corte 2026-05-20):\n- 9 son farmacias sin minisúper y 2 son farmacias con minisúper.\n- A 500 m o menos hay 9, y a 300 m o menos hay 4.\n\nCada negocio se cuenta solo en su estación del Metro más cercana. Si una farmacia queda más cerca de otra estación, como Zócalo o San Antonio Abad, no aparece en esta cifra.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) filter (where distancia_metro_m<=300) r300, count(*) filter (where distancia_metro_m<=500) r500, count(*) r800 from semantic.establecimiento where edicion='2026-05' and estacion_metro ilike 'Pino Su%' and nombre_clase ilike '%farmacia%' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "r300",
+    "r500",
+    "r800"
+   ],
+   "filas": [
+    [
+     "464111",
+     "Farmacias sin minisúper",
+     4,
+     9,
+     9
+    ],
+    [
+     "464112",
+     "Farmacias con minisúper",
+     0,
+     0,
+     2
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 512
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) filter (where distancia_metro_m<=300) r300, count(*) filter (where distancia_metro_m<=500) r500, count(*) r800 from semantic.establecimiento where edicion='2026-05' and estacion_metro ilike 'Pino Su%' and nombre_clase ilike '%farmacia%' group by 1,2"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Cerca del metro Pino Suárez hay **11 farmacias** a 800 m o menos en línea recta (DENUE edición 2026-05, fecha de corte 2026-05-20):\n- 9 son farmacias sin minisúper y 2 son farmacias con minisúper.\n- A 500 m o menos hay 9, y a 300 m o menos hay 4.\n\nCada negocio se cuenta solo en su estación del Metro más cercana. Si una farmacia queda más cerca de otra estación, como Zócalo o San Antonio Abad, no aparece en esta cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 596,
+    "tokens_cache_lectura": 22506,
+    "tokens_cache_escritura": 385
+   }
+  ],
+  "dolares": 0.009185,
+  "segundos": 7.06
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio fijo (o semifijo, como un puesto) donde se realiza una actividad económica, con su dirección y actividad. Una empresa puede tener varios establecimientos (por ejemplo, una cadena con muchas sucursales, cada una cuenta por separado), y también un establecimiento puede no estar constituido como empresa formal (un puesto o un negocio familiar). Por eso, al contar en el DENUE se cuentan establecimientos, no empresas. Tampoco equivalen al número de personas que trabajan ni a los dueños. La base incluye la razón social cuando se declara, pero no permite agrupar de forma fiable todos los locales de una misma empresa.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio fijo (o semifijo, como un puesto) donde se realiza una actividad económica, con su dirección y actividad. Una empresa puede tener varios establecimientos (por ejemplo, una cadena con muchas sucursales, cada una cuenta por separado), y también un establecimiento puede no estar constituido como empresa formal (un puesto o un negocio familiar). Por eso, al contar en el DENUE se cuentan establecimientos, no empresas. Tampoco equivalen al número de personas que trabajan ni a los dueños. La base incluye la razón social cuando se declara, pero no permite agrupar de forma fiable todos los locales de una misma empresa."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 320,
+    "tokens_cache_lectura": 11250,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004333,
+  "segundos": 3.52
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

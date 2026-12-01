@@ -1,0 +1,93 @@
+{
+ "clase": "aclaracion",
+ "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿Cuál quieres consultar?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\n\nCon tu elección cuento los establecimientos en la edición vigente (2026-05, fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select cve_territorio, nombre, alcaldia, clasificacion from semantic.territorio where nivel='colonia' and nombre_norm like '%DEL CARMEN%'",
+   "parametros": {},
+   "columnas": [
+    "cve_territorio",
+    "nombre",
+    "alcaldia",
+    "clasificacion"
+   ],
+   "filas": [
+    [
+     "003-039",
+     "Del Carmen",
+     "Coyoacán",
+     "Colonia"
+    ],
+    [
+     "005-055",
+     "Del Carmen",
+     "Gustavo A. Madero",
+     "Colonia"
+    ],
+    [
+     "010-184",
+     "Rancho Del Carmen Del Pueblo San Bartolo Ameyalco",
+     "Álvaro Obregón",
+     "Pueblos y Barrios Originarios"
+    ],
+    [
+     "013-056",
+     "Del Carmen",
+     "Xochimilco",
+     "Colonia"
+    ],
+    [
+     "014-011",
+     "Del Carmen",
+     "Benito Juárez",
+     "Colonia"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select cve_territorio, nombre, alcaldia, clasificacion from semantic.territorio where nivel='colonia' and nombre_norm like '%DEL CARMEN%'"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿Cuál quieres consultar?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\n\nCon tu elección cuento los establecimientos en la edición vigente (2026-05, fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 360,
+    "tokens_cache_lectura": 22500,
+    "tokens_cache_escritura": 368
+   }
+  ],
+  "dolares": 0.006782,
+  "segundos": 4.14
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

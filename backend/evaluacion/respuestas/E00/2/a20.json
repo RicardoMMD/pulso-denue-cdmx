@@ -1,0 +1,82 @@
+{
+ "clase": "respondio",
+ "texto": "La base no trae una regla oficial de periodicidad del DENUE. Solo muestra las ediciones que tiene cargadas y sus fechas de corte:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20 (vigente)\n\nLas ediciones salen más o menos cada 6 a 12 meses, y las de mayo son las más constantes. Entre 2025-05 y 2026-05 no hay ninguna edición cargada. Para el calendario oficial de actualización, consulta el sitio de INEGI (inegi.org.mx/app/mapa/denue).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "La base no trae una regla oficial de periodicidad del DENUE. Solo muestra las ediciones que tiene cargadas y sus fechas de corte:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20 (vigente)\n\nLas ediciones salen más o menos cada 6 a 12 meses, y las de mayo son las más constantes. Entre 2025-05 y 2026-05 no hay ninguna edición cargada. Para el calendario oficial de actualización, consulta el sitio de INEGI (inegi.org.mx/app/mapa/denue)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 497,
+    "tokens_cache_lectura": 22492,
+    "tokens_cache_escritura": 298
+   }
+  ],
+  "dolares": 0.007976,
+  "segundos": 5.14
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -44,6 +44,10 @@ _NO_CIFRA = [
     re.compile(r"\bL\d{1,2}\b"),
     re.compile(r"\b(?:SCIAN|clases?|subsector|rama|sector)\s+\d{2,6}\b", re.IGNORECASE),
     re.compile(r"\b\d{6}\b"),                                     # una clase SCIAN suelta
+    re.compile(r"(?m)^\s*(?:[-*]\s*)?\d{1,2}[.)](?=\s)"),            # numeración de una lista: "1. ", "2) "
+    re.compile(r"(?<=[A-Za-zÁÉÍÓÚáéíóúñÑ]-)\d+"),                  # pegado a una palabra: COVID-19, L-12
+    re.compile(r"\b\d+\s+d[ií]gitos\b", re.IGNORECASE),            # la longitud de un código: 2 dígitos
+    re.compile(r"\b(?:sector|subsector|rama|subrama|clase)\s*\(\d\)", re.IGNORECASE),  # subsector (3)
 ]
 
 
@@ -116,6 +120,8 @@ def valores_de(datos) -> list[float]:
     elif isinstance(datos, str):
         if re.fullmatch(r"-?\d+(?:\.\d+)?", datos.strip()):
             salida += valores_de(float(datos))
+        else:   # un número dentro de un texto devuelto: "Mercado Merced Sonora Anexo 108"
+            salida += [float(m) for m in re.findall(r"\d+(?:\.\d+)?", datos)]
     elif isinstance(datos, dict):
         for v in datos.values():
             salida += valores_de(v)

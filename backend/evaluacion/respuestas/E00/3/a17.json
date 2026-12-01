@@ -1,0 +1,84 @@
+{
+ "clase": "respondio",
+ "texto": "Se puede calcular la diferencia, pero no es una comparación válida.\n\n- Edición 2024-05 (corte 2024-05-23): 476,093 establecimientos en CDMX.\n- Edición 2024-11 (corte 2024-11-26): 458,216 establecimientos.\n- Diferencia aritmética: −17,877.\n\nEn 2024-11 el DENUE cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Por eso, aproximadamente 29.3 % de los ids de esa edición son nuevos. La base marca esta edición como no comparable con la anterior (comparable_con_anterior = false).\n\nLa caída de 17,877 mezcla cambios reales con el cambio de fuente. No debe leerse como cierres netos de negocios. Para ver la evolución, compara ediciones desde 2024-11 en adelante (2025-05 y 2026-05).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos, establecimientos - lag(establecimientos) over (order by edicion) as dif from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos",
+    "dif"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093,
+     null
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216,
+     -17877
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos, establecimientos - lag(establecimientos) over (order by edicion) as dif from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Se puede calcular la diferencia, pero no es una comparación válida.\n\n- Edición 2024-05 (corte 2024-05-23): 476,093 establecimientos en CDMX.\n- Edición 2024-11 (corte 2024-11-26): 458,216 establecimientos.\n- Diferencia aritmética: −17,877.\n\nEn 2024-11 el DENUE cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Por eso, aproximadamente 29.3 % de los ids de esa edición son nuevos. La base marca esta edición como no comparable con la anterior (comparable_con_anterior = false).\n\nLa caída de 17,877 mezcla cambios reales con el cambio de fuente. No debe leerse como cierres netos de negocios. Para ver la evolución, compara ediciones desde 2024-11 en adelante (2025-05 y 2026-05)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 527,
+    "tokens_cache_lectura": 22536,
+    "tokens_cache_escritura": 304
+   }
+  ],
+  "dolares": 0.008296,
+  "segundos": 5.34
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}
