@@ -6,6 +6,11 @@ Uso: uv run python cargar_raw.py <edicion> <csv> [<publicacion>]
 
 Conexión por variables PG* y PULSO_OWNER_* del .env (túnel a localhost:55432).
 Es idempotente: reemplaza la edición si ya estaba cargada.
+
+Desde la 11/2026 INEGI cambió el encabezado: mayúsculas, `CVE_AGEB` y `CVE_MZA` en lugar de `ageb` y `manzana`
+(mismo contenido) y una columna nueva, `CVEGEO`, que es la unión de entidad, municipio, localidad, AGEB y manzana.
+Se leen por nombre y se guardan en las mismas columnas de siempre; `CVEGEO` se comprueba fila por fila y no se
+guarda, porque no agrega nada.
 """
 import csv, hashlib, io, os, pathlib, sys
 import psycopg
@@ -21,6 +26,10 @@ COLUMNAS = [
     "localidad", "ageb", "manzana", "telefono", "correoelec", "www", "tipounieco",
     "latitud", "longitud", "fecha_alta",
 ]
+
+# Nombres nuevos (11/2026 en adelante) -> nombre de la columna en raw.denue
+RENOMBRES = {"cve_ageb": "ageb", "cve_mza": "manzana"}
+REDUNDANTE = "cvegeo"
 
 DDL = f"""
 CREATE TABLE IF NOT EXISTS raw.denue (
@@ -59,13 +68,22 @@ def main(edicion, ruta, publicacion=None):
         cur.execute("DELETE FROM raw.denue WHERE edicion = %s", (edicion,))
         with open(ruta, encoding="latin-1", newline="") as f:
             lector = csv.reader(f)
-            cab = [c.lower() for c in next(lector)]
-            assert cab == COLUMNAS, f"columnas distintas: {set(cab) ^ set(COLUMNAS)}"
+            cab = [RENOMBRES.get(c.lower(), c.lower()) for c in next(lector)]
+            sobran = set(cab) - set(COLUMNAS) - {REDUNDANTE}
+            assert set(COLUMNAS) <= set(cab) and not sobran and len(cab) == len(set(cab)), \
+                f"columnas distintas: {set(cab) ^ set(COLUMNAS)}"
+            pos = {c: k for k, c in enumerate(cab)}
+            orden = [pos[c] for c in COLUMNAS]
+            partes_geo = [pos[c] for c in ("cve_ent", "cve_mun", "cve_loc", "ageb", "manzana")]
             cols = ", ".join(["edicion"] + COLUMNAS)
             filas = 0
             with cur.copy(f"COPY raw.denue ({cols}) FROM STDIN") as copy:
                 for fila in lector:
-                    copy.write_row([edicion] + [v if v != "" else None for v in fila])
+                    assert len(fila) == len(cab), f"fila {filas + 2}: {len(fila)} campos, se esperaban {len(cab)}"
+                    if REDUNDANTE in pos:
+                        assert fila[pos[REDUNDANTE]] == "".join(fila[k] for k in partes_geo), \
+                            f"fila {filas + 2}: {REDUNDANTE} no es la unión de entidad a manzana"
+                    copy.write_row([edicion] + [fila[k] if fila[k] != "" else None for k in orden])
                     filas += 1
         cur.execute(
             """INSERT INTO raw.carga_log (edicion, publicacion, archivo, sha256, filas)
