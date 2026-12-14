@@ -107,3 +107,22 @@ Gastado hasta aquí: US$0.90 (prueba corta y E00).
   - **a01 ahora falla por el giro:** cuenta los nombres con «fonda» (15) o solo la clase 722511 (419), cuando el glosario dice 722511 más 722518. Le toca a traducir giro (E02).
   - **Los huérfanos que bajaron en a17, a18 y a19** (cuentas a mano) no tienen una explicación clara con este cambio. Que en E00 fueran inestables dice justamente eso: no se pueden atribuir a resolver lugar.
   - **D8 al pie de la letra no deja adoptar E01** (uno arreglado, uno roto). Se propone adoptarlo: el roto es inestable por una frase ajena al cambio, y el beneficio esperado está en los criterios. Decide Ricardo.
+
+**Decisiones de Ricardo sobre E01 (13 dic 2026):**
+- **E01 se adopta.** Resolver lugar queda en el Analista.
+- **D8 se afina con el «roto débil».** Un caso que acertaba en todas las corridas de la base y ahora falla en menos
+  de la mitad (1 de 3) es un roto débil: se revisa su causa y, si no tiene que ver con el cambio, no bloquea. Un roto
+  que falla en 2 o 3 de 3, o en la única corrida, sí bloquea. El informe los lista aparte (`rotos_debiles`).
+- **«7 macrosectores» y «siete macrosectores» valen lo mismo.** a21 falló en la corrida 1 solo por escribir el
+  número con cifra; con letra el calificador no lo leía. Ahora una tabla `HECHOS_DEL_PORTAL` en `numeros.py` acepta
+  el valor correcto junto a su sustantivo («8 macrosectores» y «7 papelerías» siguen siendo huérfanos). No se leen los
+  números con letra en general: en E00 y E01 hay «dos ediciones», «cuatro colonias» y «dos fuentes» que darían
+  huérfanos falsos. Límite anotado: un «ocho macrosectores» equivocado no se detecta.
+- **Recalificación** (cambió solo a21 de E01; E00 queda igual): E01 da **14, 14 y 13 de 30**, sin huérfanos 25/27
+  en las tres corridas. Contra E00: arreglado a03, **0 rotos** y 0 rotos débiles. Inestables: solo a20.
+- **Orden siguiente:** antes de traducir giro se carga la edición 11/2026 (H07) y se repite E01 sobre ella como
+  **E02** (el único cambio es la edición), para medir el ruido nuevo. Traducir giro pasa a ser **E03**.
+- **Cada experimento se califica con la edición de sus respuestas**, no con la más reciente, para que cargar la
+  11/2026 no cambie la calificación de E00 y E01.
+
+Gastado hasta aquí: US$1.73 de US$10.

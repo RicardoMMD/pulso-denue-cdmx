@@ -289,3 +289,13 @@ def test_numero_dentro_de_un_nombre_devuelto():
 def test_numeracion_de_lista_no_es_cifra():
     assert [n.texto for n in leer("Dos dudas:\n1. ¿Cuál Roma?\n2) ¿Qué es fonda?\n- 3. otra")] == []
     assert [n.texto for n in leer("Hay 2. Y 3 más.")] == ["2", "3"]
+
+
+def test_hechos_del_portal_con_numero_o_con_letra():
+    # «7 macrosectores» y «siete macrosectores» dicen lo mismo (decisión del 13 dic 2026, caso a21 de E01)
+    for texto in ("El portal agrupa los sectores en 7 macrosectores.", "El portal agrupa los sectores en siete macrosectores."):
+        assert cal(resp=respuesta(TEXTO + " " + texto)).acierto, texto
+    # solo el valor correcto y junto a su sustantivo
+    assert cal(resp=respuesta(TEXTO + " Son 8 macrosectores.")).huerfanos == ["8"]
+    assert cal(resp=respuesta(TEXTO + " Hay 7 papelerías.")).huerfanos == ["7"]
+    assert [n.texto for n in leer("Son 17 macrosectores.")] == ["17"]

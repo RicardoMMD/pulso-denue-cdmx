@@ -44,6 +44,7 @@ Por eso la comparación entre dos versiones se hace **por caso**:
 - **Casos inestables.** Las tres corridas de la línea base marcan qué casos cambian de resultado sin que nada cambie. Esos casos no cuentan como mejora ni como daño en ningún experimento.
 - **Arreglados y rotos.** El informe lista, contra la versión anterior, qué casos estables pasaron de fallo a acierto y cuáles al revés. Si los arreglados y los rotos se parecen en número, el cambio no hizo nada, aunque el total suba un poco.
 - **Regla para adoptar un cambio:** arregla más casos estables de los que rompe, y no rompe ninguno de los que ya acertaba por la vía correcta. Un experimento que parece ganar se repite dos veces más antes de adoptarlo. Así cada experimento cuesta una corrida, y solo los prometedores cuestan tres.
+- **Roto débil (afinada el 13 dic 2026, al decidir E01).** Un caso que acertaba en todas las corridas de la base y con el cambio falla en menos de la mitad de las corridas (1 de 3) es un roto débil: se revisa su causa y, si no tiene que ver con el cambio, no bloquea. Un roto que falla en 2 o 3 de 3 bloquea. Con una sola corrida no se distingue: fallar es roto. Por qué: tres aciertos seguidos en la base no prueban que el caso nunca falle, y un fallo suelto por una frase ajena al cambio (a21 en E01) no debe tumbar un cambio que sí funciona.
 
 ### Registro de experimentos
 
@@ -329,7 +330,7 @@ Ricardo aprobó todas las propuestas el 1 dic 2026.
 | D5 | Presupuesto de experimentos | No se fija a ciegas: la línea base mide el costo de una corrida y el tope se fija como un número de corridas. Cada corrida anota su costo |
 | D6 | Lectura de números | Redondeo aceptado contra un valor de consulta, con la cifra principal exacta al menos una vez; las cifras derivadas las calcula el SQL, nunca el modelo |
 | D7 | Clase de respuesta | `clase` en la `Respuesta` (`respondio`, `aclaracion`, `fuera_de_cobertura`, `rechazo`), declarada por el modelo |
-| D8 | Regla para adoptar un cambio | Arregla más casos estables de los que rompe, no rompe ninguno de los que ya acertaba, y se confirma con dos corridas más |
+| D8 | Regla para adoptar un cambio | Arregla más casos estables de los que rompe, no rompe ninguno de los que ya acertaba, y se confirma con dos corridas más. Un roto débil (falla en 1 de 3) se revisa y no bloquea si su causa es ajena al cambio (13 dic 2026) |
 
 ## Terminado cuando
 

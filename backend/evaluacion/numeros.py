@@ -24,6 +24,14 @@ CONSTANTES = {
     2018, 2023,                                       # versiones del SCIAN (también caen como años)
 }
 
+# Cantidades del portal que el Analista puede decir con número o con letra («7 macrosectores» o «siete
+# macrosectores»): solo el valor correcto y junto a su sustantivo, así que «8 macrosectores» o «7 papelerías» siguen
+# siendo cifras. Los números con letra no se leen en general («dos ediciones», «cuatro colonias» darían huérfanos
+# falsos); el límite es que un «ocho macrosectores» equivocado no se detecta. Agregar una es una decisión del banco.
+HECHOS_DEL_PORTAL = {
+    "macrosectores": 7,     # la lista de cve_macrosector del esquema (decidido por Ricardo, 13 dic 2026)
+}
+
 _SEP = r"(?:,| | | )"
 _NUMERO = re.compile(
     r"(?<![\w.,])"
@@ -48,7 +56,8 @@ _NO_CIFRA = [
     re.compile(r"(?<=[A-Za-zÁÉÍÓÚáéíóúñÑ]-)\d+"),                  # pegado a una palabra: COVID-19, L-12
     re.compile(r"\b\d+\s+d[ií]gitos\b", re.IGNORECASE),            # la longitud de un código: 2 dígitos
     re.compile(r"\b(?:sector|subsector|rama|subrama|clase)\s*\(\d\)", re.IGNORECASE),  # subsector (3)
-]
+] + [re.compile(rf"(?<![\d.,]){valor}\s+{sustantivo}\b", re.IGNORECASE)          # 7 macrosectores
+     for sustantivo, valor in HECHOS_DEL_PORTAL.items()]
 
 
 @dataclass(frozen=True)

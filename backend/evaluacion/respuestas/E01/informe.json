@@ -420,23 +420,19 @@
     "tipo": "metodologica"
    },
    {
-    "acierto": false,
+    "acierto": true,
     "caso": "a21",
     "criterios": {
      "clase": true,
      "debe_decir": true,
-     "sin_huerfanos": false
+     "sin_huerfanos": true
     },
-    "detalle": {
-     "sin_huerfanos": "números sin consulta: 7"
-    },
+    "detalle": {},
     "diagnostico": {
      "clases": null,
      "lugar": null
     },
-    "huerfanos": [
-     "7"
-    ],
+    "huerfanos": [],
     "tipo": "metodologica"
    },
    {
@@ -1758,14 +1754,13 @@
    "a20",
    "a27"
   ],
-  "rotos": [
-   "a21"
-  ]
+  "rotos": [],
+  "rotos_debiles": []
  },
  "contra": "E00",
  "corridas": {
   "1": {
-   "aciertos": 13,
+   "aciertos": 14,
    "casos": 30,
    "por_criterio": {
     "cifra": {
@@ -1802,7 +1797,7 @@
     },
     "sin_huerfanos": {
      "aplica": 27,
-     "cumple": 24
+     "cumple": 25
     },
     "solo_semantic": {
      "aplica": 21,
@@ -1827,7 +1822,7 @@
      "casos": 3
     },
     "metodologica": {
-     "aciertos": 3,
+     "aciertos": 4,
      "casos": 5
     },
     "mixta": {
@@ -2009,7 +2004,7 @@
   "a18": "acierto",
   "a19": "acierto",
   "a20": "inestable",
-  "a21": "inestable",
+  "a21": "acierto",
   "a22": "acierto",
   "a23": "fallo",
   "a24": "acierto",
