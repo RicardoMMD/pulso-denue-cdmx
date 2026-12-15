@@ -14,7 +14,7 @@ from pathlib import Path
 
 import anthropic
 
-from analista.herramientas import consultar_datos, resolver_lugar
+from analista.herramientas import consultar_datos, resolver_lugar, traducir_giro
 from analista.prompt import BASE, EDICION_VIGENTE, FECHA_CORTE, RESPONDER, huella, sistema
 from analista.respuesta import Consulta, Llamada, Respuesta, Uso, UsoModelo
 
@@ -44,7 +44,8 @@ class Config:
 
 
 # Herramientas que no son consultar datos: nombre -> (definición, ejecutar(conn, entrada) -> dict)
-OTRAS = {"resolver_lugar": (resolver_lugar.DEFINICION, resolver_lugar.ejecutar)}
+OTRAS = {"resolver_lugar": (resolver_lugar.DEFINICION, resolver_lugar.ejecutar),
+         "traducir_giro": (traducir_giro.DEFINICION, traducir_giro.ejecutar)}
 
 
 def commit() -> str:
@@ -121,6 +122,13 @@ def _usar_otra(estado: _Estado, conn, nombre: str, entrada: dict, config: Config
         msg = " ".join(str(e).split())[:300]
         estado.llamadas.append(Llamada(herramienta=nombre, entrada=entrada, error=msg))
         return f"Error: {msg}", True
+    for u in salida.pop("_usos", []):   # tokens de modelos que usa la herramienta (Haiku en traducir giro)
+        m = estado.usos.setdefault(u["modelo"], UsoModelo(modelo=u["modelo"]))
+        m.llamadas += 1
+        m.tokens_entrada += u["entrada"]
+        m.tokens_salida += u["salida"]
+        m.tokens_cache_lectura += u["cache_lectura"]
+        m.tokens_cache_escritura += u["cache_escritura"]
     estado.llamadas.append(Llamada(herramienta=nombre, entrada=entrada, salida=salida))
     return json.dumps(salida, ensure_ascii=False, default=str), False
 

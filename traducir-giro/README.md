@@ -114,7 +114,6 @@ traducir-giro/
   pyproject.toml, uv.lock  dependencias con versión fija (PyTorch sin tarjeta gráfica)
   Makefile               comandos del subproyecto
   comun.py               rutas, registro de modelos (revisión e instrucciones) y texto por clase
-  datos/clases.json      catálogo de clases con sus palabras frecuentes (versionado; datos públicos de INEGI)
   bancos/ajuste.json     giros para afinar
   bancos/ciego.json      giros que no se miran hasta el final
   exportar_catalogo.py   lee semantic una vez, solo lectura
@@ -123,9 +122,8 @@ traducir-giro/
   buscar.py              término → clases más cercanas
   evaluar.py             corre los bancos y escribe resultados/
   validar_bancos.py      forma de los bancos y clases válidas; lo corre `make check` del repo
-  glosario.json          giros de la calle y sus clases; se mantiene a mano
-  traducir_giro.py       la herramienta completa: glosario, lugar, embeddings y Haiku
-  herramienta.py         definición para el ciclo de herramientas de la API de Claude
+  traducir_giro.py       puente a la herramienta, que vive en ../backend/analista/herramientas/ desde E03
+                         (con glosario_giro.json y clases_scian.json, el catálogo con sus palabras frecuentes)
   evaluar_herramienta.py mide la herramienta completa contra un banco
   cache_haiku.json       respuestas de Haiku ya vistas, para repetir la evaluación sin gastar
   bancos/usados/         bancos ciegos ya corridos (sus casos pasaron al de ajuste)
@@ -139,7 +137,7 @@ Se corren desde `traducir-giro/`.
 
 | Comando | Qué hace |
 |---|---|
-| `make catalogo` | Exporta `datos/clases.json` (solo lectura, necesita túnel) |
+| `make catalogo` | Exporta `../backend/analista/herramientas/clases_scian.json` (solo lectura, necesita túnel) |
 | `make validar` | Revisa los bancos contra el catálogo, sin base ni modelos |
 | `make modelos` | Lista los modelos y si están descargados |
 | `make descargar MODELO=qwen3` | Baja un modelo a `modelos/`. Para `gemma` hace falta `HF_TOKEN` en el `.env` |
@@ -238,6 +236,7 @@ Los umbrales son propuestas. Se confirman **antes** de correr el banco ciego y n
 **Dónde vive.** Aquí, en `traducir-giro/`, como implementación de referencia hasta H19. En H19 entra al backend junto con resolver lugar (`prototipos/03-resolver-lugar/`), las dos a la vez:
 
 - El código de la herramienta (`traducir_giro.py`, `herramienta.py`, `glosario.json`, `evaluar_herramienta.py` y los bancos) pasa al backend. La comparación de modelos (`evaluar.py`, `descargar.py`, `resultados/`) se queda aquí como registro.
+- **Hecho en E03 (14 dic 2026):** la herramienta (`traducir_giro.py`), el glosario (`glosario_giro.json`) y el catálogo (`clases_scian.json`) viven en `backend/analista/herramientas/`. `traducir_giro.py` de aquí es un puente que la importa con la caché de Haiku de este directorio. Los bancos, `evaluar_herramienta.py`, la descarga del modelo y los vectores se quedan aquí, como en el prototipo 3. Al mudarse se arregló un error de E01: la capa de lugar buscaba el glosario de lugares en su ruta vieja y lo ignoraba en silencio.
 - `sentence-transformers` y PyTorch sin tarjeta gráfica van en un grupo de dependencias aparte del backend, para que `make ci` no los instale.
 - Hasta entonces sigue la regla de independencia: el resto del repo no importa nada de aquí.
 

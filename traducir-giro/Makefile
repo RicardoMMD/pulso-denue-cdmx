@@ -7,7 +7,7 @@ VARIANTE ?= simple
 
 .PHONY: catalogo validar modelos descargar vectores ajuste ciego herramienta herramienta-ciego
 
-## catalogo: exporta las clases SCIAN a datos/clases.json (solo lectura, necesita túnel)
+## catalogo: exporta las clases SCIAN a ../backend/analista/herramientas/clases_scian.json (solo lectura, necesita túnel)
 catalogo:
 	@(exec 3<>/dev/tcp/127.0.0.1/55432) 2>/dev/null \
 	  || { echo "Túnel cerrado. Ábrelo con: ssh -f -N -L 55432:localhost:5433 vps"; exit 1; }

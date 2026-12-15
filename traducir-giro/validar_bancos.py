@@ -7,13 +7,15 @@ import json
 import sys
 from pathlib import Path
 
+from comun import RUTA_CATALOGO, RUTA_GLOSARIO
+
 RAIZ = Path(__file__).resolve().parent
 TIPOS = {"calle", "descripcion", "error_dedo", "no_es_giro"}
 MINIMO = {"ajuste": 60, "ciego": 50}
 
 
 def main():
-    catalogo = json.loads((RAIZ / "datos" / "clases.json").read_text(encoding="utf-8"))
+    catalogo = json.loads(RUTA_CATALOGO.read_text(encoding="utf-8"))
     validas = {c["clase_scian"] for c in catalogo["clases"]}
     errores, vistos = [], {}
     if len(validas) != len(catalogo["clases"]):
@@ -51,7 +53,7 @@ def main():
                 errores.append(f"{donde}: término repetido (ya está en {vistos[llave]})")
             vistos[llave] = donde
 
-    ruta = RAIZ / "glosario.json"
+    ruta = RUTA_GLOSARIO
     if ruta.exists():
         claves = set()
         for i, e in enumerate(json.loads(ruta.read_text(encoding="utf-8"))["entradas"], 1):

@@ -1,4 +1,4 @@
-"""Exporta el catálogo de clases SCIAN a datos/clases.json. Se corre una vez, con túnel.
+"""Exporta el catálogo de clases SCIAN a backend/analista/herramientas/clases_scian.json. Se corre una vez, con túnel.
 
 Solo lee, con el rol del Analista (`semantic`, solo lectura). Trae además las palabras más frecuentes
 de los nombres comerciales de cada clase, para no volver a necesitar la base al afinar.
@@ -13,7 +13,7 @@ from datetime import date
 
 import psycopg
 
-from comun import DATOS, normalizar
+from comun import RUTA_CATALOGO, normalizar
 
 VERSION = "SCIAN 2023"
 PALABRAS_POR_CLASE = 12
@@ -74,8 +74,7 @@ def main():
         "exportado": date.today().isoformat(),
         "clases": clases,
     }
-    DATOS.mkdir(exist_ok=True)
-    ruta = DATOS / "clases.json"
+    ruta = RUTA_CATALOGO
     ruta.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     con_palabras = sum(1 for c in clases if c["palabras_frecuentes"])
     print(f"escrito {ruta}: {len(clases)} clases, {con_palabras} con palabras frecuentes, "

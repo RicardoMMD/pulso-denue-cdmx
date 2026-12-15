@@ -87,14 +87,14 @@ referencias: tunel
 esquema-analista: tunel
 	@cd backend && $(ENV) && uv run --group analista python -m analista.esquema
 
-## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E01 CORRIDAS=1 CONTRA=E00 HERRAMIENTAS=consultar_datos,resolver_lugar). Llama a la API: cuesta.
+## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E03 CORRIDAS=1 CONTRA=E02 HERRAMIENTAS=consultar_datos,resolver_lugar,traducir_giro). Llama a la API: cuesta.
 CORRIDAS ?= 1
 eval-analista: tunel
-	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA)) $(if $(HERRAMIENTAS),--herramientas $(HERRAMIENTAS))
+	@cd backend && $(ENV) && uv run --group analista --group embeddings python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA)) $(if $(HERRAMIENTAS),--herramientas $(HERRAMIENTAS))
 
 ## eval-analista-ciego: el banco ciego, UNA vez por versión del Analista (EXP=E05). Se niega a repetirse.
 eval-analista-ciego: tunel
-	@cd backend && $(ENV) && uv run --group analista python -m evaluacion.correr $(EXP) --banco ciego
+	@cd backend && $(ENV) && uv run --group analista --group embeddings python -m evaluacion.correr $(EXP) --banco ciego
 
 ## eval-lugar: banco del prototipo 3 (reescribe resultados.md)
 eval-lugar: tunel

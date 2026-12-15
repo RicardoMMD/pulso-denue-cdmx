@@ -10,7 +10,7 @@ Actualizado el 22 nov 2026. Lee primero `README.md`: la sección "Resultados" re
 ## H10 cerrado (22 nov 2026)
 - La herramienta vive aquí hasta H19; entonces entra al backend junto con resolver lugar, con PyTorch en un grupo de dependencias aparte.
 - Vectores en archivo, no en pgvector (D3). Nada se escribe en la base.
-- Lo que sigue aquí: regenerar `datos/clases.json` y los vectores con la edición 11/2026 (H07); banco ciego de la versión corregida (H11).
+- Catálogo y vectores regenerados con la 11/2026 (H07, 13 dic 2026). La herramienta vive en el backend desde E03 (14 dic 2026); el catálogo está en `backend/analista/herramientas/clases_scian.json`. Pendiente: banco ciego de la versión corregida (H11).
 - Licencia de Gemma: se lee antes de publicar (H25). La RAM del VPS alcanza para el modelo.
 
 ## Correcciones ya aplicadas (después de medir)

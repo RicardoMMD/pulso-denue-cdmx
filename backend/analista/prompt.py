@@ -17,6 +17,8 @@ DESCRIPCION_HERRAMIENTAS = {
     "consultar_datos": "consultar_datos: ejecuta un SELECT sobre el esquema semantic (descrito abajo). Es tu única fuente de cifras.",
     "resolver_lugar": "resolver_lugar: convierte el lugar que nombra la persona en claves de semantic. Úsala antes de "
                       "consultar datos de un lugar.",
+    "traducir_giro": "traducir_giro: convierte el giro que nombra la persona (\"fonda\", \"tiendita\") en clases SCIAN. "
+                     "Úsala antes de consultar datos de un giro; no adivines códigos.",
 }
 
 _REGLAS = """Eres el Analista de Pulso DENUE CDMX, un portal sobre los establecimientos del Directorio Estadístico \

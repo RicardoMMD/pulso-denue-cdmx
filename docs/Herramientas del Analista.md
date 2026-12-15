@@ -36,7 +36,7 @@ El ciclo es siempre el mismo: clasifica la pregunta, resuelve el lugar y traduce
 - **Para qué sirve:** la base clasifica los giros con SCIAN, y la gente no habla así. Esta herramienta hace de intérprete.
 - **Cómo funciona:** primero busca en un glosario CDMX escrito a mano; si el texto es un lugar, responde que no es giro; si no, saca 10 clases candidatas por significado con EmbeddingGemma (modelo local) y Haiku elige entre ellas o dice que ninguna. Si no alcanza confianza, lo dice.
 - **Qué devuelve:** un estado (`resuelto`, `grupo`, `ambiguo`, `sin_resultado` o `no_es_giro`), las clases con código y nombre, la capa que resolvió, confianza y una nota.
-- **Dónde está:** `traducir-giro/` (`traducir_giro.py`, `herramienta.py`, `glosario.json`). Ahí se queda hasta H19, cuando entra al backend junto con resolver lugar.
+- **Dónde está:** `backend/analista/herramientas/` (`traducir_giro.py`, `glosario_giro.json`, `clases_scian.json`) desde E03 (14 dic 2026). En `traducir-giro/` quedan los bancos, los evaluadores, la descarga del modelo y los vectores; el modelo y los vectores no se versionan.
 - **Resultado:** 91 % de acierto en 66 giros de un banco ciego y 100 % de rechazo de lo que no es giro (H10, 15 nov 2026).
 - **Decidido (22 nov 2026):** modelo local (EmbeddingGemma), no Voyage AI. Los vectores de las clases van en archivo, no en pgvector: son 948 y caben en memoria.
 - **Falta (H19):** cómo carga el modelo el backend en el VPS (1.2 GB por proceso), catálogo de clases por edición y leer la licencia de Gemma antes de publicar.

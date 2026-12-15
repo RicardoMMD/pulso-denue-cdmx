@@ -17,10 +17,25 @@ analista = [
     "anthropic>=1",
     "psycopg[binary]>=3.2",
 ]
+# Capa de embeddings de traducir giro (E03). Aparte, para que make ci no baje PyTorch.
+embeddings = [
+    "numpy>=2.0",
+    "sentence-transformers>=6.3,<7",
+    "torch>=2.6",
+]
 
 [tool.uv]
 package = false
 default-groups = ["dev"]
+
+# PyTorch sin tarjeta gráfica (como en traducir-giro): el VPS no tiene, y así no se bajan las bibliotecas de CUDA.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

@@ -1,6 +1,6 @@
 # Herramienta completa: banco de ajuste
 
-Corrido el 2026-12-13 · 352 casos (272 giros, 80 que no lo son) · glosario, lugar, gemma (palabras) y claude-haiku-5-5 · generado por `evaluar_herramienta.py`, no se edita a mano.
+Corrido el 2026-12-14 · 352 casos (272 giros, 80 que no lo son) · glosario, lugar, gemma (palabras) y claude-haiku-5-5 · generado por `evaluar_herramienta.py`, no se edita a mano.
 
 Acierto: la herramienta devuelve al menos una clase aceptable. Limpio: además, todas las que devuelve lo son.
 
@@ -16,8 +16,8 @@ Acierto: la herramienta devuelve al menos una clase aceptable. Limpio: además, 
 | Capa | Casos | Aciertos |
 |---|---|---|
 | glosario | 169 | 169 |
-| lugar | 15 | 15 |
-| modelo | 168 | 161 |
+| lugar | 18 | 18 |
+| modelo | 165 | 158 |
 
 ## Fallos
 
