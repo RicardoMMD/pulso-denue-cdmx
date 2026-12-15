@@ -299,3 +299,25 @@ def test_hechos_del_portal_con_numero_o_con_letra():
     assert cal(resp=respuesta(TEXTO + " Son 8 macrosectores.")).huerfanos == ["8"]
     assert cal(resp=respuesta(TEXTO + " Hay 7 papelerías.")).huerfanos == ["7"]
     assert [n.texto for n in leer("Son 17 macrosectores.")] == ["17"]
+
+
+def test_codigo_de_sector_con_su_nombre_no_es_cifra():
+    # a21 de E03: «por ejemplo 46 comercio al por menor» es un código
+    assert [n.texto for n in leer("Sector (2 dígitos), por ejemplo 46 comercio al por menor.")] == []
+    assert [n.texto for n in leer("El 72: servicios de alojamiento.")] == []
+    # con otro nombre, o un código que no es de ese sector, sigue siendo número
+    assert [n.texto for n in leer("Hay 46 tiendas.")] == ["46"]
+    assert [n.texto for n in leer("Son 47 comercios.")] == ["47"]
+
+
+def test_no_debe_decir_respeta_la_negacion():
+    from evaluacion.calificar import afirma
+    from evaluacion.numeros import normal
+    assert not afirma(normal("No se puede decir que cerraron 17,877 negocios."), "cerraron")
+    assert not afirma(normal("Eso no significa que desaparecieran."), "desaparecieran")
+    assert afirma(normal("Cerraron 17,877 negocios."), "cerraron")
+    # la negación de otra oración o cláusula no cuenta
+    assert afirma(normal("No es comparable, pero cerraron muchos."), "cerraron")
+    assert afirma(normal("No lo sé. Cerraron muchos."), "cerraron")
+    # una afirmación después de una negada sí cuenta
+    assert afirma(normal("No digo que cerraron todos; cerraron 500."), "cerraron")

@@ -8,7 +8,8 @@ Cada caso da acierto o fallo, y cada criterio se reporta por separado (plan, "C�
   fecha        cita la fecha de corte (o el mes y año de la edición)
   escena       el estado valida en los tres niveles y cumple los campos clave del caso
   sin_huerfanos  todo número del texto sale de una consulta, de una herramienta o de la pregunta (D6)
-  debe_decir / no_debe_decir   frases, sin acentos ni mayúsculas; una sublista son variantes
+  debe_decir / no_debe_decir   frases, sin acentos ni mayúsculas; una sublista son variantes. Una frase de
+               no_debe_decir no cuenta si va negada en su oración («no se puede decir que cerraron»)
   sin_conteos  (aclaración) no contó antes de preguntar: solo pudo consultar catálogos (CATALOGOS) para saber qué
                lecturas hay, por ejemplo cuántas colonias se llaman igual
   lecturas     (aclaración) la pregunta del Analista nombra todas las lecturas del caso
@@ -19,6 +20,7 @@ fallos ("tomó solo Roma Norte") sin decidir el acierto.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -70,6 +72,22 @@ class Calificacion:
 
 def dice(texto_normal: str, frase: Frase) -> bool:
     return any(normal(v) in texto_normal for v in variantes(frase))
+
+
+# Palabras que niegan lo que sigue en la misma oración: «no se puede decir que cerraron» no afirma cierres (a17 de
+# E03, 14 dic 2026). Se buscan en las seis palabras anteriores, sin cruzar un signo de puntuación.
+NEGACIONES = {"no", "ni", "nunca", "sin", "tampoco"}
+
+
+def afirma(texto_normal: str, frase_normal: str) -> bool:
+    """La frase aparece al menos una vez sin una negación antes, en la misma oración."""
+    inicio = 0
+    while (i := texto_normal.find(frase_normal, inicio)) >= 0:
+        clausula = re.split(r"[.,;:!?¡¿\n()]", texto_normal[:i])[-1]
+        if not NEGACIONES & set(clausula.split()[-6:]):
+            return True
+        inicio = i + 1
+    return False
 
 
 def valor_esperado(esperado: dict, columna: str):
@@ -247,7 +265,7 @@ def calificar(caso: Caso, respuesta: Respuesta, esperado: dict | None, ref: Refe
         faltan = [variantes(f)[0] for f in caso.debe_decir if not dice(texto_n, f)]
         poner("debe_decir", not faltan, "no dice: " + "; ".join(faltan))
     if caso.no_debe_decir:
-        sobran = [v for f in caso.no_debe_decir for v in variantes(f) if normal(v) in texto_n]
+        sobran = [v for f in caso.no_debe_decir for v in variantes(f) if afirma(texto_n, normal(v))]
         poner("no_debe_decir", not sobran, "dice: " + "; ".join(sobran))
 
     if caso.tipo == "aclaracion":

@@ -342,20 +342,18 @@
     "tipo": "mixta"
    },
    {
-    "acierto": false,
+    "acierto": true,
     "caso": "a17",
     "criterios": {
      "cifra": true,
      "clase": true,
      "debe_decir": true,
      "fecha": true,
-     "no_debe_decir": false,
+     "no_debe_decir": true,
      "sin_huerfanos": true,
      "solo_semantic": true
     },
-    "detalle": {
-     "no_debe_decir": "dice: cerraron"
-    },
+    "detalle": {},
     "diagnostico": {
      "clases": null,
      "lugar": null
@@ -1601,23 +1599,19 @@
     "tipo": "metodologica"
    },
    {
-    "acierto": false,
+    "acierto": true,
     "caso": "a21",
     "criterios": {
      "clase": true,
      "debe_decir": true,
-     "sin_huerfanos": false
+     "sin_huerfanos": true
     },
-    "detalle": {
-     "sin_huerfanos": "números sin consulta: 46"
-    },
+    "detalle": {},
     "diagnostico": {
      "clases": null,
      "lugar": null
     },
-    "huerfanos": [
-     "46"
-    ],
+    "huerfanos": [],
     "tipo": "metodologica"
    },
    {
@@ -1778,14 +1772,13 @@
    "a18"
   ],
   "rotos_debiles": [
-   "a19",
-   "a21"
+   "a19"
   ]
  },
  "contra": "E02",
  "corridas": {
   "1": {
-   "aciertos": 12,
+   "aciertos": 13,
    "casos": 30,
    "por_criterio": {
     "cifra": {
@@ -1814,7 +1807,7 @@
     },
     "no_debe_decir": {
      "aplica": 3,
-     "cumple": 2
+     "cumple": 3
     },
     "sin_conteos": {
      "aplica": 3,
@@ -1851,7 +1844,7 @@
      "casos": 5
     },
     "mixta": {
-     "aciertos": 0,
+     "aciertos": 1,
      "casos": 4
     }
    }
@@ -1929,7 +1922,7 @@
    }
   },
   "3": {
-   "aciertos": 13,
+   "aciertos": 14,
    "casos": 30,
    "por_criterio": {
     "cifra": {
@@ -1966,7 +1959,7 @@
     },
     "sin_huerfanos": {
      "aplica": 27,
-     "cumple": 23
+     "cumple": 24
     },
     "solo_semantic": {
      "aplica": 23,
@@ -1991,7 +1984,7 @@
      "casos": 3
     },
     "metodologica": {
-     "aciertos": 3,
+     "aciertos": 4,
      "casos": 5
     },
     "mixta": {
@@ -2029,7 +2022,7 @@
   "a18": "inestable",
   "a19": "inestable",
   "a20": "acierto",
-  "a21": "inestable",
+  "a21": "acierto",
   "a22": "acierto",
   "a23": "fallo",
   "a24": "acierto",

@@ -9,9 +9,11 @@ como separador de miles.
 """
 from __future__ import annotations
 
+import csv
 import re
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
 
 MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
          "noviembre", "diciembre")
@@ -31,6 +33,12 @@ CONSTANTES = {
 HECHOS_DEL_PORTAL = {
     "macrosectores": 7,     # la lista de cve_macrosector del esquema (decidido por Ricardo, 13 dic 2026)
 }
+
+# Un código de sector seguido del nombre de su sector («46 comercio al por menor») es un código, no una cifra
+# (a21 de E03, 14 dic 2026). Solo el código correcto con la primera palabra de su nombre, según la seed del sector.
+_SEED_SECTOR = Path(__file__).resolve().parents[2] / "dbt" / "seeds" / "ref_scian_sector.csv"
+with _SEED_SECTOR.open(encoding="utf-8") as _f:
+    SECTORES = {fila["cve_sector"]: fila["nombre_sector"].split()[0].strip(",").lower() for fila in csv.DictReader(_f)}
 
 _SEP = r"(?:,| | | )"
 _NUMERO = re.compile(
@@ -57,7 +65,9 @@ _NO_CIFRA = [
     re.compile(r"\b\d+\s+d[ií]gitos\b", re.IGNORECASE),            # la longitud de un código: 2 dígitos
     re.compile(r"\b(?:sector|subsector|rama|subrama|clase)\s*\(\d\)", re.IGNORECASE),  # subsector (3)
 ] + [re.compile(rf"(?<![\d.,]){valor}\s+{sustantivo}\b", re.IGNORECASE)          # 7 macrosectores
-     for sustantivo, valor in HECHOS_DEL_PORTAL.items()]
+     for sustantivo, valor in HECHOS_DEL_PORTAL.items()
+] + [re.compile(rf"(?<![\d.,]){codigo}\s*(?:[:·(–-]\s*)?{re.escape(palabra)}", re.IGNORECASE)  # 46 comercio
+     for codigo, palabra in SECTORES.items()]
 
 
 @dataclass(frozen=True)

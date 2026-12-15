@@ -242,3 +242,17 @@ Gastado hasta aquí: US$1.73 de US$10.
     negocios» es la cautela correcta, pero `no_debe_decir` solo busca la palabra.
   - **D8 al pie de la letra no deja adoptar E03** (0 arreglados, 1 roto). Se propone adoptarlo, como E01: el roto y los
     débiles no usan la herramienta, y el beneficio esperado está en los criterios. Decide Ricardo.
+
+**Decisiones sobre E03 (14 dic 2026; Ricardo delegó: «continúa con lo que a ti te parezca»):**
+- **E03 se adopta.** Traducir giro queda en el Analista. D8 al pie de la letra no lo deja (0 arreglados, a18 roto), pero
+  el roto y el débil no usan la herramienta y fallan por cuentas a mano; ninguna cuantitativa puede pasar a acierto
+  antes de la escena. Mismo criterio que E01.
+- **Dos arreglos al calificador**, con prueba cada uno:
+  - Un código de sector seguido del nombre de su sector («46 comercio al por menor») no es cifra. Solo el código
+    correcto con la primera palabra de su nombre, según `dbt/seeds/ref_scian_sector.csv`.
+  - `no_debe_decir` respeta la negación: una frase no cuenta si en las seis palabras anteriores de su oración hay
+    «no», «ni», «nunca», «sin» o «tampoco» («no se puede decir que cerraron»).
+- **Recalificación:** solo cambian a17 (corrida 1) y a21 (corrida 3) de E03, que pasan a acierto. E00, E01 y E02
+  quedan igual. **E03: 13, 11 y 14 de 30.** Contra E02: roto a18 (2 de 3), roto débil a19; a21 deja de ser roto.
+- **Orden siguiente:** E04, construir escena, porque sin ella ninguna cuantitativa puede acertar y D8 no puede ver
+  casos arreglados. Después, un experimento para las cuentas a mano, que ya es el fallo más frecuente.
