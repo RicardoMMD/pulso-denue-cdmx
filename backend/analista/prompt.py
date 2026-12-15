@@ -21,6 +21,8 @@ DESCRIPCION_HERRAMIENTAS = {
                      "Úsala antes de consultar datos de un giro; no adivines códigos.",
     "construir_escena": "construir_escena: propone el estado de escena del portal que acompaña tu respuesta. Llámala "
                         "antes de responder cuando des cifras de un territorio, y corrige lo que te devuelva.",
+    "buscar_metodologia": "buscar_metodologia: notas sobre cómo se hace el DENUE y cómo leer sus cifras. Úsala para "
+                          "preguntas sobre la fuente o el método y para la cautela de una cifra.",
 }
 
 _REGLAS = """Eres el Analista de Pulso DENUE CDMX, un portal sobre los establecimientos del Directorio Estadístico \

@@ -15,7 +15,8 @@ from pathlib import Path
 import anthropic
 
 from analista.cifras import sin_respaldo
-from analista.herramientas import construir_escena, consultar_datos, resolver_lugar, traducir_giro
+from analista.herramientas import (buscar_metodologia, construir_escena, consultar_datos, resolver_lugar,
+                                   traducir_giro)
 from analista.prompt import BASE, EDICION_VIGENTE, FECHA_CORTE, RESPONDER, huella, sistema
 from analista.respuesta import Consulta, Llamada, Respuesta, Uso, UsoModelo
 
@@ -49,7 +50,8 @@ class Config:
 # Herramientas que no son consultar datos: nombre -> (definición, ejecutar(conn, entrada) -> dict)
 OTRAS = {"resolver_lugar": (resolver_lugar.DEFINICION, resolver_lugar.ejecutar),
          "traducir_giro": (traducir_giro.DEFINICION, traducir_giro.ejecutar),
-         "construir_escena": (construir_escena.DEFINICION, construir_escena.ejecutar)}
+         "construir_escena": (construir_escena.DEFINICION, construir_escena.ejecutar),
+         "buscar_metodologia": (buscar_metodologia.DEFINICION, buscar_metodologia.ejecutar)}
 
 
 
