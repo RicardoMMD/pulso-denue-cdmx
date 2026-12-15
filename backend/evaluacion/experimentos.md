@@ -356,3 +356,17 @@ Gastado hasta aquí: US$1.73 de US$10.
   - **a10 se vuelve inestable** (2 de 3): la cuenta del Mercado Sonora queda bien; falla una escena.
   - **Lo que queda:** a09 (territorio del ranking, E07), a23 (Censo Económico, E06) y la cautela de las mixtas.
 - **Decisión (14 dic 2026, por delegación de Ricardo): E05 se adopta.** Cumple D8 al pie de la letra.
+
+## E06 · 14 dic 2026 · + buscar metodología
+
+- **Hipótesis (escrita antes de correr):**
+  - **a23 (por qué no comparar mayo con noviembre de 2024) acierta:** la nota del cambio de fuente dice que la
+    11/2024 incorporó los Censos Económicos 2024 y pasó a SCIAN 2023. Falla en las tres corridas de E05 por no
+    mencionar el Censo Económico.
+  - **a20 (cada cuándo se actualiza) se sostiene o mejora:** la nota dice que INEGI publica en mayo y noviembre.
+  - **La cautela de las mixtas mejora** (a02, a16, a17): las notas de ediciones comparables y de altas y bajas.
+  - **Lo que no cambia:** cuantitativas, escena y cifras. Riesgo: una llamada más en preguntas con cifra si el
+    modelo busca metodología por cautela, lo que acerca al límite de 6 llamadas; y un costo algo mayor.
+- **Cambio:** se agrega la herramienta buscar metodología (`backend/analista/herramientas/buscar_metodologia.py`)
+  sobre `backend/analista/metodologia/notas.md` (diez notas con fuente, revisadas por Ricardo el 14 dic 2026), y su
+  línea en el prompt. Lo demás como E05 (con la revisión de cifras). Se compara contra E05.
