@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Porque entre esas dos ediciones cambió la fuente y la clasificación, así que la diferencia no mide la evolución real de los negocios.\n\n- **Cambio de fuente:** en la edición 2024-11 (corte 2024-11-26), el 29.29 % de los ids de establecimiento son nuevos respecto de la 2024-05 (corte 2024-05-23). Esos ids nuevos no son aperturas. Una parte importante del directorio se reasignó o se recargó.\n- **Cambio de clasificador:** la 2024-05 usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Las clases de 6 dígitos no se corresponden una a una. Por eso la base trae la columna clase_scian_2023 para comparar giros entre ediciones. A nivel de sector o macrosector sí se puede comparar directo.\n- **Totales:** la 2024-05 tiene 476,093 establecimientos en CDMX y la 2024-11 tiene 458,216. Esa baja no debe leerse como cierres de negocios, porque mezcla cambios reales con el cambio de fuente.\n\nLa base marca esta ruptura con comparable_con_anterior = falso en la 2024-11. Por eso las altas y bajas de esa edición no se presentan como aperturas o cierres. Las comparaciones de altas y bajas son más confiables a partir de 2025-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque entre esas dos ediciones cambió la fuente y la clasificación, así que la diferencia no mide la evolución real de los negocios.\n\n- **Cambio de fuente:** en la edición 2024-11 (corte 2024-11-26), el 29.29 % de los ids de establecimiento son nuevos respecto de la 2024-05 (corte 2024-05-23). Esos ids nuevos no son aperturas. Una parte importante del directorio se reasignó o se recargó.\n- **Cambio de clasificador:** la 2024-05 usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Las clases de 6 dígitos no se corresponden una a una. Por eso la base trae la columna clase_scian_2023 para comparar giros entre ediciones. A nivel de sector o macrosector sí se puede comparar directo.\n- **Totales:** la 2024-05 tiene 476,093 establecimientos en CDMX y la 2024-11 tiene 458,216. Esa baja no debe leerse como cierres de negocios, porque mezcla cambios reales con el cambio de fuente.\n\nLa base marca esta ruptura con comparable_con_anterior = falso en la 2024-11. Por eso las altas y bajas de esa edición no se presentan como aperturas o cierres. Las comparaciones de altas y bajas son más confiables a partir de 2025-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 696,
+    "tokens_cache_lectura": 34712,
+    "tokens_cache_escritura": 396
+   }
+  ],
+  "dolares": 0.011433,
+  "segundos": 6.03
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

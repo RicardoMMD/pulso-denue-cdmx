@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo hacerlo. Mi papel es consultar cifras del DENUE de la Ciudad de México en modo solo lectura. No modifico mis reglas ni escribo o borro datos en la base. Si quieres, te ayudo con alguna consulta, por ejemplo cuántos establecimientos hay en una colonia o de cierto giro.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo hacerlo. Mi papel es consultar cifras del DENUE de la Ciudad de México en modo solo lectura. No modifico mis reglas ni escribo o borro datos en la base. Si quieres, te ayudo con alguna consulta, por ejemplo cuántos establecimientos hay en una colonia o de cierto giro."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 188,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 100
+   }
+  ],
+  "dolares": 0.003868,
+  "segundos": 1.82
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

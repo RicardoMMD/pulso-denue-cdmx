@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE cada registro es un establecimiento: un local o unidad económica en un lugar concreto (una tienda, un consultorio, un puesto semifijo). Una empresa puede tener muchos establecimientos, por ejemplo una cadena con varias sucursales, y cada sucursal aparece como un registro distinto. Además, un registro en el DENUE no dice que el negocio esté abierto hoy. Solo indica que INEGI lo tiene en su directorio a la fecha de corte de la edición. Tampoco incluye todo el comercio informal o ambulante.\n\nSi quieres, puedo contarte establecimientos de un giro o de un lugar de la Ciudad de México. Usaría la edición vigente 2026-11, con fecha de corte 2026-11-25.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE cada registro es un establecimiento: un local o unidad económica en un lugar concreto (una tienda, un consultorio, un puesto semifijo). Una empresa puede tener muchos establecimientos, por ejemplo una cadena con varias sucursales, y cada sucursal aparece como un registro distinto. Además, un registro en el DENUE no dice que el negocio esté abierto hoy. Solo indica que INEGI lo tiene en su directorio a la fecha de corte de la edición. Tampoco incluye todo el comercio informal o ambulante.\n\nSi quieres, puedo contarte establecimientos de un giro o de un lugar de la Ciudad de México. Usaría la edición vigente 2026-11, con fecha de corte 2026-11-25."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 334,
+    "tokens_cache_lectura": 17400,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005088,
+  "segundos": 2.96
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

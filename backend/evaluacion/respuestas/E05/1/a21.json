@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de América del Norte para clasificar las actividades económicas de los establecimientos. Sirve para que un negocio (por ejemplo, una fonda o una tienda de abarrotes) quede ubicado en una categoría comparable.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos)\n- Subsector (3 dígitos)\n- Rama (4 dígitos)\n- Subrama (5 dígitos)\n- Clase (6 dígitos), el nivel más detallado que se usa en el DENUE.\n\nEn este portal, las ediciones desde 2024-11 usan SCIAN 2023, y la de 2024-05 usa SCIAN 2018. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. Además, agrupamos los sectores en siete macrosectores (comercio, alimentos y hospedaje, servicios personales, etc.) para verlos de forma más sencilla.\n\nSi me dices un giro o un lugar, te cuento cuántos establecimientos hay.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de América del Norte para clasificar las actividades económicas de los establecimientos. Sirve para que un negocio (por ejemplo, una fonda o una tienda de abarrotes) quede ubicado en una categoría comparable.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos)\n- Subsector (3 dígitos)\n- Rama (4 dígitos)\n- Subrama (5 dígitos)\n- Clase (6 dígitos), el nivel más detallado que se usa en el DENUE.\n\nEn este portal, las ediciones desde 2024-11 usan SCIAN 2023, y la de 2024-05 usa SCIAN 2018. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. Además, agrupamos los sectores en siete macrosectores (comercio, alimentos y hospedaje, servicios personales, etc.) para verlos de forma más sencilla.\n\nSi me dices un giro o un lugar, te cuento cuántos establecimientos hay."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 473,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 84
+   }
+  ],
+  "dolares": 0.006679,
+  "segundos": 3.41
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

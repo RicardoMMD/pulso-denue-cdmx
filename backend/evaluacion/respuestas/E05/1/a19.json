@@ -1,0 +1,69 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable. Incluye los puestos semifijos, que se instalan y retiran, como los de tianguis o los puestos en la calle. En la edición 2026-11 (corte 2026-11-25) hay 20,557 establecimientos semifijos, frente a 443,181 fijos.\n\nEl comercio ambulante, que se desplaza sin lugar fijo, no está bien cubierto. Tampoco lo cubre el Censo Económico. Los semifijos son un subregistro de esa actividad, no un conteo completo. Para dimensionar el empleo informal conviene usar la ENOE del INEGI.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1",
+   "parametros": {},
+   "columnas": [
+    "tipo_unidad",
+    "count"
+   ],
+   "filas": [
+    [
+     "Fijo",
+     443181
+    ],
+    [
+     "Semifijo",
+     20557
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 305
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable. Incluye los puestos semifijos, que se instalan y retiran, como los de tianguis o los puestos en la calle. En la edición 2026-11 (corte 2026-11-25) hay 20,557 establecimientos semifijos, frente a 443,181 fijos.\n\nEl comercio ambulante, que se desplaza sin lugar fijo, no está bien cubierto. Tampoco lo cubre el Censo Económico. Los semifijos son un subregistro de esa actividad, no un conteo completo. Para dimensionar el empleo informal conviene usar la ENOE del INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 383,
+    "tokens_cache_lectura": 34704,
+    "tokens_cache_escritura": 237
+   }
+  ],
+  "dolares": 0.007905,
+  "segundos": 5.61
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

@@ -327,3 +327,32 @@ Gastado hasta aquí: US$1.73 de US$10.
   y los dos la usan. Con `revisar_cifras`, el ciclo revisa el texto de responder con `sin_respaldo` y, si hay números
   sueltos, lo devuelve una vez con el mensaje de calcularlos en SQL o quitarlos. Prompt y herramientas, como E04.
   Se compara contra E04.
+- **Versión:** commit `f690c6a`, `claude-sonnet-5-5`, mismas herramientas que E04 más `revisar_cifras`. Tres corridas.
+  La primera se cortó a la mitad porque se acabó el crédito de la API; se completó con el mismo commit al recargar.
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E04 |
+  |---|---|---|---|---|
+  | cuantitativa | 12/13 | 11/13 | 11/13 | 11, 10, 11 |
+  | metodologica | 4/5 | 4/5 | 4/5 | 4, 4, 4 |
+  | mixta | 1/4 | 2/4 | 1/4 | 0, 2, 1 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 2/3 | 3/3 | 3, 3, 3 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **25/30** | **24/30** | **24/30** | 23, 24, 24 |
+
+  Por criterio: **sin huérfanos 27/27 en las tres corridas** (E04: 24, 25, 23) · cifra 17, 16 y 16 de 17 · escena 13/15.
+  La revisión devolvió 10 de 90 respuestas; en todas, la respuesta final quedó con sus cifras respaldadas.
+  **Caso por caso (D8):** arreglados ninguno; rotos ninguno; roto débil a03. Inestables: a01, a02, a03, a10, a16,
+  a17 y a18. **Costo:** US$0.49 por corrida. **Gastado hasta aquí: unos US$6.50 de US$15** (con las pruebas cortas).
+- **Lectura:**
+  - **La hipótesis se cumple:** ningún número sin respaldo en 90 respuestas. Cuando la revisión devuelve una
+    respuesta, el modelo casi siempre vuelve a consultar con la cuenta en el SQL (a01: «425, 67 y 492» pasan a una
+    consulta con `sum(count(*)) over ()`), y a veces quita el número.
+  - **El riesgo de quitar cifras útiles no se ve:** el criterio cifra baja en a18, pero ahí el modelo da el total de
+    la alcaldía (67,715) y no la cifra en el alcance del Censo (67,210), con o sin revisión (en la corrida 3 la
+    revisión no actuó, y en E04 ya pasaba).
+  - **a03 (roto débil)** es una aclaración que no nombra «toda la red»: no tiene números, la revisión no la toca.
+  - **a10 se vuelve inestable** (2 de 3): la cuenta del Mercado Sonora queda bien; falla una escena.
+  - **Lo que queda:** a09 (territorio del ranking, E07), a23 (Censo Económico, E06) y la cautela de las mixtas.
+- **Decisión (14 dic 2026, por delegación de Ricardo): E05 se adopta.** Cumple D8 al pie de la letra.

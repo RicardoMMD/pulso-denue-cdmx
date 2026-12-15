@@ -1,0 +1,58 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro? Hay papelerías en todas las zonas de la ciudad, y la cifra cambia según el caso. Puedo contarlas de estas maneras:\n- Alrededor de una estación concreta, por ejemplo Balderas, Copilco o Pino Suárez.\n- A lo largo de una línea, por ejemplo la Línea 3.\n- En toda la red, es decir, las que tienen alguna estación a 800 m o menos.\n\nDime cuál prefieres. Si quieres una distancia distinta, también puedo usar 300, 500 u 800 m. Usaré la edición 2026-11, con fecha de corte 2026-11-25.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro? Hay papelerías en todas las zonas de la ciudad, y la cifra cambia según el caso. Puedo contarlas de estas maneras:\n- Alrededor de una estación concreta, por ejemplo Balderas, Copilco o Pino Suárez.\n- A lo largo de una línea, por ejemplo la Línea 3.\n- En toda la red, es decir, las que tienen alguna estación a 800 m o menos.\n\nDime cuál prefieres. Si quieres una distancia distinta, también puedo usar 300, 500 u 800 m. Usaré la edición 2026-11, con fecha de corte 2026-11-25."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 502,
+    "tokens_cache_lectura": 34701,
+    "tokens_cache_escritura": 309
+   }
+  ],
+  "dolares": 0.009275,
+  "segundos": 7.79
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

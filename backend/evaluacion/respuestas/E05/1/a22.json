@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas cuenta una vez por cada sucursal) y, a la inversa, una persona con un puesto o un negocio en casa también aparece como establecimiento aunque no sea una empresa formal.\n\nOtras cosas que conviene saber:\n- Un \"micronegocio\" en este portal es un establecimiento con 0 a 10 personas ocupadas.\n- Los semifijos (puestos que se instalan y retiran) también cuentan como establecimientos.\n- La razón social, cuando existe, es un dato aparte y puede repetirse en varios establecimientos.\n\nPor eso, contar establecimientos no es lo mismo que contar empresas ni empleadores. Si quieres, puedo darte cifras de establecimientos de un lugar o giro de la edición vigente (2026-11, fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas cuenta una vez por cada sucursal) y, a la inversa, una persona con un puesto o un negocio en casa también aparece como establecimiento aunque no sea una empresa formal.\n\nOtras cosas que conviene saber:\n- Un \"micronegocio\" en este portal es un establecimiento con 0 a 10 personas ocupadas.\n- Los semifijos (puestos que se instalan y retiran) también cuentan como establecimientos.\n- La razón social, cuando existe, es un dato aparte y puede repetirse en varios establecimientos.\n\nPor eso, contar establecimientos no es lo mismo que contar empresas ni empleadores. Si quieres, puedo darte cifras de establecimientos de un lugar o giro de la edición vigente (2026-11, fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 430,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 95
+   }
+  ],
+  "dolares": 0.006276,
+  "segundos": 3.77
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

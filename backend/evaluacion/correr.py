@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--revisar-cifras", action="store_true",
                    help="revisa que cada número de la respuesta salga de una consulta antes de entregarla (E05)")
     p.add_argument("--herramientas", default=",".join(Config.herramientas),
-                   help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar,traducir_giro,construir_escena)")
+                   help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar,traducir_giro,construir_escena,buscar_metodologia)")
     args = p.parse_args(argv)
 
     nombre = args.experimento if args.banco == "ajuste" else f"ciego-{args.experimento}"
