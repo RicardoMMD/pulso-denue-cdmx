@@ -1,6 +1,6 @@
 # Esquema de semantic
 
-Edición vigente: 2026-05 (fecha de corte 2026-05-20, SCIAN 2023). Ediciones disponibles: 2024-05, 2024-11, 2025-05, 2026-05.
+Edición vigente: 2026-11 (fecha de corte 2026-11-25, SCIAN 2023). Ediciones disponibles: 2024-05, 2024-11, 2025-05, 2026-05, 2026-11.
 
 ## Reglas de uso
 Capa semantic: única superficie del Analista (rol pulso_analista, solo lectura, 8 s por consulta) y fuente de las

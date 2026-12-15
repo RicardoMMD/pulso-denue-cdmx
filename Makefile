@@ -10,7 +10,7 @@ DBT_ARGS := --project-dir ../dbt --profiles-dir ../dbt
 PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py backend/evaluacion/*.py backend/analista/*.py backend/analista/herramientas/*.py traducir-giro/*.py
 # Lo que genera backend/contracts/generar.py: no se edita a mano.
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
-EDICION  ?= 2026-05
+EDICION  ?= 2026-11
 
 .PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar esperado esperado-al-dia esquema-analista eval-analista eval-analista-ciego
 

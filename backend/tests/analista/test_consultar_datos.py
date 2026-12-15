@@ -38,5 +38,5 @@ def test_para_el_modelo():
 
 
 def test_prompt_estable():
-    assert EDICION_VIGENTE == "2026-05" and FECHA_CORTE == "2026-05-20"
+    assert EDICION_VIGENTE == "2026-11" and FECHA_CORTE == "2026-11-25"   # sale de esquema_semantic.md
     assert "semantic.establecimiento" in SISTEMA and len(huella()) == 10
