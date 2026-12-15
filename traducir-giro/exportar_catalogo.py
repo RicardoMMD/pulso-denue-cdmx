@@ -55,7 +55,9 @@ def main():
     for c in clases:
         n = totales.get(c["clase_scian"], 0)
         elegidas = []
-        for palabra, veces in por_clase[c["clase_scian"]].most_common():
+        # Empates por orden alfabético: most_common() los deja en orden de inserción, que viene de un set y cambia
+        # en cada ejecución (semilla de hash de Python). Sin esto, el catálogo y los vectores no se reproducen.
+        for palabra, veces in sorted(por_clase[c["clase_scian"]].items(), key=lambda kv: (-kv[1], kv[0])):
             if veces < MIN_ESTABLECIMIENTOS or veces / n < MIN_PARTE:
                 break
             if (veces / n) / (ciudad[palabra] / total_ciudad) >= MIN_VECES:
