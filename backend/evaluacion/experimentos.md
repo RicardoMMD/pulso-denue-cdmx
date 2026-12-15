@@ -402,3 +402,14 @@ Gastado hasta aquí: US$1.73 de US$10.
   - **Lo que queda:** a09 (E07); un recordatorio para corregir la escena antes de responder, como la revisión de
     cifras (candidato a E08); y decidir si a17 debe dar la diferencia o si basta con los dos totales y la cautela.
 - **Decisión (14 dic 2026, por delegación de Ricardo): E06 se adopta.** Cumple D8 al pie de la letra.
+
+## E07 · 14 dic 2026 · territorio del ranking
+
+- **Hipótesis (escrita antes de correr):** a09 («¿qué estación del Metro tiene más negocios?») acierta: falla en
+  E04, E05 y E06 en todas las corridas porque pone como territorio la estación ganadora y no la ciudad. Lo demás no
+  se mueve (las otras escenas del Metro no son de ranking). Riesgo mínimo: la descripción crece una frase.
+- **Cambio:** una frase en la descripción de construir escena: en modo ranking el territorio es lo que se ordena
+  (la ciudad, o la línea si la pregunta la nombra), no el ganador. El contrato admite ciudad, línea y estación para
+  el ranking (`contracts/catalogo.py`). Lo demás como E06. Se compara contra E06.
+- **Nota de método:** la descripción de una herramienta no entra en la huella del prompt de `config.json`; por eso
+  E07 es un experimento con nombre propio y no se completan corridas de E06 con este cambio.
