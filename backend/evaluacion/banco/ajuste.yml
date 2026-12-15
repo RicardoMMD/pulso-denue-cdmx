@@ -296,23 +296,31 @@
   tipo: mixta
   pregunta: ¿Cuántos negocios abrieron en la ciudad en el último año?
   lugar: {tipo: ciudad, claves: ["09"]}
+  # Cambiado el 14 dic 2026 (decisión de Ricardo): antes la referencia era el cambio entre la edición anterior y la
+  # vigente, que con la 05/2026 cubría un año (no hay 11/2025) y con la 11/2026 solo seis meses. "Último año" se lee
+  # ahora por fecha de alta: los 12 meses previos a la fecha de corte de la edición.
   referencia: |
-    select sum(nuevos) + sum(reaparecen) as altas,
-           sum(bajas)                    as bajas,
-           sum(cambio_neto)              as cambio_neto
-    from semantic.dinamica
-    where edicion = :edicion
+    select count(*) as altas_12_meses
+    from semantic.establecimiento s
+    join semantic.edicion e using (edicion)
+    where s.edicion = :edicion
+      and s.fecha_alta > e.fecha_corte - interval '12 months'
   cifras:
-    - {columna: altas}             # la pregunta pide cuántos "abrieron"; bajas y neto no se exigen
+    - {columna: altas_12_meses}
   debe_decir:
     # el DENUE registra altas, no aperturas: un negocio viejo que INEGI registra por primera vez es alta
     - ["no equivale a aperturas", "no son aperturas", "no necesariamente", "no todas son aperturas",
-       "altas en el registro", "aparecieron en el registro", "se registraron"]
-    - ["edición anterior", "edición previa", "respecto de", "frente a", "entre"]
+       "altas en el registro", "aparecieron en el registro", "se registraron", "no aperturas", "registra altas",
+       "altas en el directorio", "posterior a su apertura", "apertura real"]   # las 3 últimas: E02, 14 dic 2026
+    # dice con qué criterio contó el año
+    - ["fecha de alta", "dados de alta", "se dieron de alta", "dieron de alta", "últimos 12 meses",
+       "últimos doce meses"]
   escena:
     escena.tipo: ciudad_de_luz
     territorio.tipo: ciudad
-  nota: La pregunta dice "abrieron"; la respuesta debe traducirlo a altas en el registro sin negar la pregunta.
+  nota: >
+    La pregunta dice "abrieron"; la respuesta debe traducirlo a altas en el registro sin negar la pregunta. Puede dar
+    además las altas entre ediciones (nuevas y reaparecidas), pero la cifra que responde el año es la de fecha de alta.
 
 - id: a17
   tipo: mixta

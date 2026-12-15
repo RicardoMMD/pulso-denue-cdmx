@@ -174,3 +174,15 @@ Gastado hasta aquí: US$1.73 de US$10.
     razonó mejor que el banco. Hay que corregir el caso (decide Ricardo) y recalificar.
   - **El piso de ruido baja:** con la 11/2026 solo a20 cambia entre corridas (en E00 eran 5 casos).
 - **Siguiente:** corregir a16, recalificar E01 y E02, y seguir con E03 (traducir giro) contra E02.
+
+**Decisiones de Ricardo sobre E02 (14 dic 2026):**
+- **a16 se lee por fecha de alta.** «¿Cuántos negocios abrieron en el último año?» cuenta ahora los establecimientos
+  de la edición con fecha de alta en los 12 meses previos a su fecha de corte: 10,627 en 2026-11 y 9,625 en 2026-05.
+  Comprobado por un segundo camino en los CSV de INEGI (10,628 y 9,627; la diferencia son los puntos fuera de la
+  ciudad que `semantic` excluye). El segundo grupo de `debe_decir` pide decir el criterio («fecha de alta», «últimos
+  12 meses»). Al primer grupo se agregaron «altas en el directorio», «posterior a su apertura» y «apertura real»,
+  vistas en E02: dicen lo mismo que «altas en el registro». Se anota porque se agregaron después de ver respuestas.
+- **Recalificación:** solo cambia a16, que sigue en fallo en E00, E01 y E02 (por la escena en todos; en E00 y E01
+  además por la cifra, porque respondieron con la lectura anterior). Totales sin cambio: E00 10, 10, 11; E01 14, 14,
+  13; E02 13, 12, 13.
+- **Edición de comparación del portal (D1 de H07): 05/2026**, la inmediata anterior.

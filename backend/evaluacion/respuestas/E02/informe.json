@@ -323,17 +323,15 @@
     "acierto": false,
     "caso": "a16",
     "criterios": {
-     "cifra": false,
+     "cifra": true,
      "clase": true,
-     "debe_decir": false,
+     "debe_decir": true,
      "escena": false,
      "fecha": true,
      "sin_huerfanos": true,
      "solo_semantic": true
     },
     "detalle": {
-     "cifra": "no aparece altas=1019",
-     "debe_decir": "no dice: no equivale a aperturas",
      "escena": "no hay estado de escena"
     },
     "diagnostico": {
@@ -902,17 +900,15 @@
     "acierto": false,
     "caso": "a16",
     "criterios": {
-     "cifra": false,
+     "cifra": true,
      "clase": true,
-     "debe_decir": false,
+     "debe_decir": true,
      "escena": false,
      "fecha": true,
      "sin_huerfanos": true,
      "solo_semantic": true
     },
     "detalle": {
-     "cifra": "no aparece altas=1019",
-     "debe_decir": "no dice: no equivale a aperturas",
      "escena": "no hay estado de escena"
     },
     "diagnostico": {
@@ -1487,17 +1483,15 @@
     "acierto": false,
     "caso": "a16",
     "criterios": {
-     "cifra": false,
+     "cifra": true,
      "clase": true,
-     "debe_decir": false,
+     "debe_decir": true,
      "escena": false,
      "fecha": true,
      "sin_huerfanos": true,
      "solo_semantic": true
     },
     "detalle": {
-     "cifra": "no aparece altas=1019",
-     "debe_decir": "no dice: no equivale a aperturas",
      "escena": "no hay estado de escena"
     },
     "diagnostico": {
@@ -1768,7 +1762,7 @@
    "por_criterio": {
     "cifra": {
      "aplica": 17,
-     "cumple": 15
+     "cumple": 16
     },
     "clase": {
      "aplica": 30,
@@ -1776,7 +1770,7 @@
     },
     "debe_decir": {
      "aplica": 11,
-     "cumple": 8
+     "cumple": 9
     },
     "escena": {
      "aplica": 15,
@@ -1840,7 +1834,7 @@
    "por_criterio": {
     "cifra": {
      "aplica": 17,
-     "cumple": 15
+     "cumple": 16
     },
     "clase": {
      "aplica": 30,
@@ -1848,7 +1842,7 @@
     },
     "debe_decir": {
      "aplica": 11,
-     "cumple": 7
+     "cumple": 8
     },
     "escena": {
      "aplica": 15,
@@ -1912,7 +1906,7 @@
    "por_criterio": {
     "cifra": {
      "aplica": 17,
-     "cumple": 15
+     "cumple": 16
     },
     "clase": {
      "aplica": 30,
@@ -1920,7 +1914,7 @@
     },
     "debe_decir": {
      "aplica": 11,
-     "cumple": 7
+     "cumple": 8
     },
     "escena": {
      "aplica": 15,

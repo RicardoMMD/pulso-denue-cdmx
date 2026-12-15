@@ -89,7 +89,7 @@ INEGI publica la edición el 25 nov 2026. Es la primera recarga real: prueba el 
   - Regenerados: referencias del contrato, esquema del prompt, cifras esperadas del banco y catálogo y vectores de traducir giro. `make verify` en verde.
   - De paso: `colonia_gemela` de 67 a 5 minutos, catálogo de traducir giro reproducible y cada experimento del Analista calificado con su propia edición.
   - Repaso: `laboratorio/ediciones.html`. Detalle en la síntesis, "Resultado de la carga 11/2026".
-  - **Por decidir (Ricardo):** edición anterior para comparar en el portal. Propuesta: 05/2026, la inmediata anterior (no hay 11/2025).
+  - **Decidido (14 dic 2026):** el portal compara la 11/2026 con la 05/2026, la inmediata anterior (no hay 11/2025).
 
 ## Fase 4 · Definición
 
@@ -224,7 +224,7 @@ Ciclo de uso de herramientas de la API de Claude: Haiku clasifica, resuelve luga
 
 | Decisión | Cuándo se toma | Hito que la necesita |
 | --- | --- | --- |
-| Edición anterior para comparar en el portal | Tras H07 | H13, H22 |
+| ~~Edición anterior para comparar en el portal~~ Decidido: 05/2026 (14 dic 2026) | Tras H07 | H13, H22 |
 | Paleta, tipografía y tratamiento de luz | H08 | H15 |
 | Guion completo de las dos historias | H12 y H27 | H21 |
 | Proveedor de embeddings (Voyage AI o modelo local) | H10 | H19 |

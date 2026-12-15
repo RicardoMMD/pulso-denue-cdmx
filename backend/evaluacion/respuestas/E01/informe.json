@@ -324,7 +324,7 @@
     "acierto": false,
     "caso": "a16",
     "criterios": {
-     "cifra": true,
+     "cifra": false,
      "clase": true,
      "debe_decir": false,
      "escena": false,
@@ -333,7 +333,8 @@
      "solo_semantic": true
     },
     "detalle": {
-     "debe_decir": "no dice: no equivale a aperturas",
+     "cifra": "no aparece altas_12_meses=9625",
+     "debe_decir": "no dice: fecha de alta",
      "escena": "no hay estado de escena",
      "sin_huerfanos": "números sin consulta: 9,538"
     },
@@ -904,15 +905,17 @@
     "acierto": false,
     "caso": "a16",
     "criterios": {
-     "cifra": true,
+     "cifra": false,
      "clase": true,
-     "debe_decir": true,
+     "debe_decir": false,
      "escena": false,
      "fecha": true,
      "sin_huerfanos": false,
      "solo_semantic": true
     },
     "detalle": {
+     "cifra": "no aparece altas_12_meses=9625",
+     "debe_decir": "no dice: fecha de alta",
      "escena": "no hay estado de escena",
      "sin_huerfanos": "números sin consulta: 9,538"
     },
@@ -1765,7 +1768,7 @@
    "por_criterio": {
     "cifra": {
      "aplica": 17,
-     "cumple": 16
+     "cumple": 15
     },
     "clase": {
      "aplica": 30,
@@ -1837,7 +1840,7 @@
    "por_criterio": {
     "cifra": {
      "aplica": 17,
-     "cumple": 16
+     "cumple": 15
     },
     "clase": {
      "aplica": 30,
@@ -1845,7 +1848,7 @@
     },
     "debe_decir": {
      "aplica": 11,
-     "cumple": 10
+     "cumple": 9
     },
     "escena": {
      "aplica": 15,

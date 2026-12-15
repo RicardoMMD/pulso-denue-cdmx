@@ -16,7 +16,7 @@
   "a13": {"edicion": "2026-11", "columnas": ["pct"], "filas": [[51.4]]},
   "a14": {"edicion": "2026-11", "columnas": ["cafeterias"], "filas": [[95]]},
   "a15": {"edicion": "2026-11", "columnas": ["micronegocios"], "filas": [[60963]]},
-  "a16": {"edicion": "2026-11", "columnas": ["altas", "bajas", "cambio_neto"], "filas": [[1019, 10, 1009]]},
+  "a16": {"edicion": "2026-11", "columnas": ["altas_12_meses"], "filas": [[10627]]},
   "a17": {"edicion": "2024-11", "columnas": ["cambio_neto", "comparable"], "filas": [[-17877, false]]},
   "a18": {"edicion": "2026-11", "columnas": ["denue", "censo", "razon"], "filas": [[67210, 63215, 1.06]]},
   "c01": {"edicion": "2026-11", "columnas": ["tlapalerias"], "filas": [[382]]},
