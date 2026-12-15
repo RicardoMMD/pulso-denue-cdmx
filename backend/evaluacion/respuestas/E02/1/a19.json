@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con actividad económica, y eso incluye a los puestos semifijos. Un puesto semifijo se instala y se retira, y el DENUE lo marca con tipo_unidad = 'Semifijo'. Los vendedores ambulantes que van de un lugar a otro sin un punto de venta identificable no suelen quedar en el directorio. El Censo Económico tampoco cubre el comercio ambulante.\n\nPor eso las cifras del DENUE subestiman el comercio informal y ambulante. Para medirlo, la fuente más adecuada es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI, que estima la informalidad laboral.\n\nSi quiere, puedo contar cuántos establecimientos semifijos hay en la edición vigente (2026-11, fecha de corte 2026-11-25). No hice esa consulta todavía, así que no incluyo ninguna cifra.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con actividad económica, y eso incluye a los puestos semifijos. Un puesto semifijo se instala y se retira, y el DENUE lo marca con tipo_unidad = 'Semifijo'. Los vendedores ambulantes que van de un lugar a otro sin un punto de venta identificable no suelen quedar en el directorio. El Censo Económico tampoco cubre el comercio ambulante.\n\nPor eso las cifras del DENUE subestiman el comercio informal y ambulante. Para medirlo, la fuente más adecuada es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI, que estima la informalidad laboral.\n\nSi quiere, puedo contar cuántos establecimientos semifijos hay en la edición vigente (2026-11, fecha de corte 2026-11-25). No hice esa consulta todavía, así que no incluyo ninguna cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 398,
+    "tokens_cache_lectura": 11824,
+    "tokens_cache_escritura": 94
+   }
+  ],
+  "dolares": 0.005405,
+  "segundos": 5.45
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

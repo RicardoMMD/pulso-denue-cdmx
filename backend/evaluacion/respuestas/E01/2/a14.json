@@ -1,0 +1,181 @@
+{
+ "clase": "respondio",
+ "texto": "En la colonia Santa María la Ribera (Cuauhtémoc) hay 96 establecimientos en la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Esa es la clase más cercana a \"cafetería\" en el DENUE, y también incluye neverías, refresquerías y similares. De esos 96, 50 tienen \"café\" en el nombre, lo que da una idea más estricta de las cafeterías propiamente dichas.\n\nFuente: DENUE edición 2026-05, fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%CAFE%' or nombre_clase_norm like '%BEBIDAS%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "311921",
+     "Beneficio del café",
+     3
+    ],
+    [
+     "311922",
+     "Elaboración de café tostado y molido",
+     21
+    ],
+    [
+     "311930",
+     "Elaboración de concentrados, polvos, jarabes y esencias de sabor para bebidas",
+     38
+    ],
+    [
+     "312111",
+     "Elaboración de refrescos y otras bebidas no alcohólicas",
+     14
+    ],
+    [
+     "312131",
+     "Elaboración de bebidas alcohólicas a base de uva",
+     6
+    ],
+    [
+     "312141",
+     "Elaboración de ron y otras bebidas destiladas de caña",
+     3
+    ],
+    [
+     "312149",
+     "Elaboración de otras bebidas destiladas",
+     6
+    ],
+    [
+     "333243",
+     "Fabricación de maquinaria y equipo para la industria alimentaria y de las bebidas",
+     49
+    ],
+    [
+     "431211",
+     "Comercio al por mayor de bebidas no alcohólicas y hielo",
+     108
+    ],
+    [
+     "461213",
+     "Comercio al por menor de bebidas no alcohólicas y hielo",
+     1269
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     9860
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  },
+  {
+   "sql": "select count(*) clase, count(*) filter (where nombre ilike '%café%' or nombre ilike '%cafe%') con_cafe_en_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029' and clase_scian='722515'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "con_cafe_en_nombre"
+   ],
+   "filas": [
+    [
+     96,
+     50
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 197
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Santa María la Ribera"
+   },
+   "salida": {
+    "consulta": "Santa María la Ribera",
+    "normalizada": "SANTA MARIA LA RIBERA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-029",
+      "nombre": "Santa Maria La Ribera",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.447830435144247,
+      "longitud": -99.15885317602401,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 42355.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Santa María La Ribera (calle).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Santa María La Ribera",
+      "alcaldia": "Cuauhtémoc"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%CAFE%' or nombre_clase_norm like '%BEBIDAS%')"
+   },
+   "salida": {
+    "filas": 11
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) clase, count(*) filter (where nombre ilike '%café%' or nombre ilike '%cafe%') con_cafe_en_nombre from semantic.establecimiento where edicion='2026-05' and cve_col='015-029' and clase_scian='722515'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la colonia Santa María la Ribera (Cuauhtémoc) hay 96 establecimientos en la clase SCIAN 722515, \"Cafeterías, fuentes de sodas, neverías, refresquerías y similares\". Esa es la clase más cercana a \"cafetería\" en el DENUE, y también incluye neverías, refresquerías y similares. De esos 96, 50 tienen \"café\" en el nombre, lo que da una idea más estricta de las cafeterías propiamente dichas.\n\nFuente: DENUE edición 2026-05, fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 647,
+    "tokens_cache_lectura": 37610,
+    "tokens_cache_escritura": 224
+   }
+  ],
+  "dolares": 0.010807,
+  "segundos": 5.53
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

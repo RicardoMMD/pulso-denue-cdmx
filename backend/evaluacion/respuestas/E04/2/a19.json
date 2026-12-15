@@ -1,0 +1,69 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con ubicación identificable. No cubre el comercio ambulante propiamente dicho, el que no tiene un lugar fijo. Sí incluye unidades \"semifijas\", como puestos que se instalan y se retiran. En la edición 2026-11 (fecha de corte 2026-11-25) hay 20,557 establecimientos semifijos y 443,181 fijos en la Ciudad de México. Los semifijos son una aproximación parcial al comercio en vía pública. Los ambulantes que se mueven sin puesto o sin domicilio de referencia no aparecen, y tampoco los informales que nunca se registraron. Los Censos Económicos tampoco cubren el comercio ambulante. Para medir el trabajo informal, puedes consultar la ENOE de INEGI.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1",
+   "parametros": {},
+   "columnas": [
+    "tipo_unidad",
+    "count"
+   ],
+   "filas": [
+    [
+     "Fijo",
+     443181
+    ],
+    [
+     "Semifijo",
+     20557
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 263
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con ubicación identificable. No cubre el comercio ambulante propiamente dicho, el que no tiene un lugar fijo. Sí incluye unidades \"semifijas\", como puestos que se instalan y se retiran. En la edición 2026-11 (fecha de corte 2026-11-25) hay 20,557 establecimientos semifijos y 443,181 fijos en la Ciudad de México. Los semifijos son una aproximación parcial al comercio en vía pública. Los ambulantes que se mueven sin puesto o sin domicilio de referencia no aparecen, y tampoco los informales que nunca se registraron. Los Censos Económicos tampoco cubren el comercio ambulante. Para medir el trabajo informal, puedes consultar la ENOE de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 439,
+    "tokens_cache_lectura": 34798,
+    "tokens_cache_escritura": 143
+   }
+  ],
+  "dolares": 0.008239,
+  "segundos": 5.4
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

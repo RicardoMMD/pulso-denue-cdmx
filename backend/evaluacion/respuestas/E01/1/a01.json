@@ -1,0 +1,200 @@
+{
+ "clase": "respondio",
+ "texto": "En la Roma (Roma Norte y Roma Sur) hay 15 establecimientos con \"fonda\" en el nombre, según el DENUE, edición 2026-05 (fecha de corte 2026-05-20).\n\nEl DENUE no tiene una categoría propia para \"fonda\". Por eso conté los nombres comerciales que incluyen esa palabra. Si lo que buscas es el giro más parecido, \"restaurantes con servicio de preparación de alimentos a la carta o de comida corrida\", son 419 establecimientos en las mismas colonias. Esa cifra incluye muchos restaurantes que no son fondas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and (nombre_clase ilike '%restaurantes con servicio%' or nombre_clase ilike '%comida corrida%' or nombre_clase ilike '%fonda%' or nombre ilike '%fonda%') group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [
+    [
+     "464113",
+     "Comercio al por menor de productos naturistas, medicamentos homeopáticos y de complementos alimenticios",
+     1
+    ],
+    [
+     "337120",
+     "Fabricación de muebles, excepto cocinas integrales, muebles modulares de baño y muebles de oficina y estantería",
+     1
+    ],
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas",
+     10295
+    ],
+    [
+     "722412",
+     "Bares, cantinas y similares",
+     1
+    ],
+    [
+     "722517",
+     "Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",
+     3822
+    ],
+    [
+     "463310",
+     "Comercio al por menor de calzado",
+     1
+    ],
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+     7781
+    ],
+    [
+     "722513",
+     "Restaurantes con servicio de preparación de antojitos",
+     9550
+    ],
+    [
+     "722518",
+     "Restaurantes que preparan otro tipo de alimentos para llevar",
+     185
+    ],
+    [
+     "621211",
+     "Consultorios dentales del sector privado",
+     1
+    ],
+    [
+     "813120",
+     "Asociaciones y organizaciones laborales y sindicales",
+     1
+    ],
+    [
+     "311812",
+     "Panificación tradicional",
+     1
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     6
+    ],
+    [
+     "722512",
+     "Restaurantes con servicio de preparación de pescados y mariscos",
+     1731
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 8042
+  },
+  {
+   "sql": "select count(*) filter (where nombre ilike '%fonda%') por_nombre, count(*) filter (where clase_scian='722511') comida_corrida_carta from semantic.establecimiento where edicion='2026-05' and cve_col in ('015-024','015-025')",
+   "parametros": {},
+   "columnas": [
+    "por_nombre",
+    "comida_corrida_carta"
+   ],
+   "filas": [
+    [
+     15,
+     419
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 201
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "la Roma"
+   },
+   "salida": {
+    "consulta": "la Roma",
+    "normalizada": "ROMA",
+    "estado": "grupo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-024",
+      "nombre": "Roma Norte",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.418175870204546,
+      "longitud": -99.16465760943362,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 25611.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "015-025",
+      "nombre": "Roma Sur",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.405599005859017,
+      "longitud": -99.16195326932791,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 18750.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": "La Roma abarca las colonias Roma Norte y Roma Sur."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and (nombre_clase ilike '%restaurantes con servicio%' or nombre_clase ilike '%comida corrida%' or nombre_clase ilike '%fonda%' or nombre ilike '%fonda%') group by 1,2"
+   },
+   "salida": {
+    "filas": 14
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where nombre ilike '%fonda%') por_nombre, count(*) filter (where clase_scian='722511') comida_corrida_carta from semantic.establecimiento where edicion='2026-05' and cve_col in ('015-024','015-025')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la Roma (Roma Norte y Roma Sur) hay 15 establecimientos con \"fonda\" en el nombre, según el DENUE, edición 2026-05 (fecha de corte 2026-05-20).\n\nEl DENUE no tiene una categoría propia para \"fonda\". Por eso conté los nombres comerciales que incluyen esa palabra. Si lo que buscas es el giro más parecido, \"restaurantes con servicio de preparación de alimentos a la carta o de comida corrida\", son 419 establecimientos en las mismas colonias. Esa cifra incluye muchos restaurantes que no son fondas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 720,
+    "tokens_cache_lectura": 24920,
+    "tokens_cache_escritura": 13277
+   }
+  ],
+  "dolares": 0.042901,
+  "segundos": 18.64
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

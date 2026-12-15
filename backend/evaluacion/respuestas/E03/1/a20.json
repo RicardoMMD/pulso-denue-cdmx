@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "Según las ediciones cargadas en este portal, el DENUE se publica más o menos cada seis meses, hacia mayo y noviembre. Las fechas de corte son:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026. Es la edición vigente.\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Ahí hay un salto de un año, así que el ritmo semestral no es perfecto. Además, la edición 2024-11 cambió de fuente y pasó a SCIAN 2023, por lo que no es comparable con la de 2024-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Según las ediciones cargadas en este portal, el DENUE se publica más o menos cada seis meses, hacia mayo y noviembre. Las fechas de corte son:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026. Es la edición vigente.\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Ahí hay un salto de un año, así que el ritmo semestral no es perfecto. Además, la edición 2024-11 cambió de fuente y pasó a SCIAN 2023, por lo que no es comparable con la de 2024-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 506,
+    "tokens_cache_lectura": 24745,
+    "tokens_cache_escritura": 383
+   }
+  ],
+  "dolares": 0.008504,
+  "segundos": 4.03
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

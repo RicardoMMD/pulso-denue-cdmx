@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un lugar físico (local, puesto, consultorio, taller, oficina) donde se realiza una actividad económica, con su propia ubicación y actividad SCIAN. Una empresa puede tener muchos establecimientos; por ejemplo, una cadena de tiendas aparece una vez por cada sucursal. Y al revés, una persona con un puesto o un negocio en casa también cuenta como establecimiento, aunque no sea una empresa formal. Por eso, cuando aquí hablamos de «negocios», son establecimientos, no empresas ni razones sociales. Algunos tienen razón social declarada, pero no sirve para contar empresas de manera confiable. Tampoco mide ventas ni empleo exacto: el personal ocupado viene en rangos (estratos). Para unidades económicas con ingresos y personal, existen los Censos Económicos 2024 de INEGI, que están en el portal por sector y alcaldía.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un lugar físico (local, puesto, consultorio, taller, oficina) donde se realiza una actividad económica, con su propia ubicación y actividad SCIAN. Una empresa puede tener muchos establecimientos; por ejemplo, una cadena de tiendas aparece una vez por cada sucursal. Y al revés, una persona con un puesto o un negocio en casa también cuenta como establecimiento, aunque no sea una empresa formal. Por eso, cuando aquí hablamos de «negocios», son establecimientos, no empresas ni razones sociales. Algunos tienen razón social declarada, pero no sirve para contar empresas de manera confiable. Tampoco mide ventas ni empleo exacto: el personal ocupado viene en rangos (estratos). Para unidades económicas con ingresos y personal, existen los Censos Económicos 2024 de INEGI, que están en el portal por sector y alcaldía."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 410,
+    "tokens_cache_lectura": 12422,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00535,
+  "segundos": 4.3
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

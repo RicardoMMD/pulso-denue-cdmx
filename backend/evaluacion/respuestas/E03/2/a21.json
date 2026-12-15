@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador que usa INEGI para ordenar las actividades económicas de los establecimientos. En el DENUE, cada establecimiento tiene un código SCIAN que dice a qué se dedica.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), que es el nivel más detallado que uso aquí, por ejemplo una clase de comercio de abarrotes.\n\nLas ediciones del DENUE desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018. Por eso, para comparar giros entre ediciones conviene hacerlo por sector o por la clase equivalente en SCIAN 2023.\n\nSi quieres, te digo cuántos establecimientos hay de un giro o en una zona de la Ciudad de México.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador que usa INEGI para ordenar las actividades económicas de los establecimientos. En el DENUE, cada establecimiento tiene un código SCIAN que dice a qué se dedica.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), que es el nivel más detallado que uso aquí, por ejemplo una clase de comercio de abarrotes.\n\nLas ediciones del DENUE desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018. Por eso, para comparar giros entre ediciones conviene hacerlo por sector o por la clase equivalente en SCIAN 2023.\n\nSi quieres, te digo cuántos establecimientos hay de un giro o en una zona de la Ciudad de México."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 471,
+    "tokens_cache_lectura": 12411,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005959,
+  "segundos": 3.37
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

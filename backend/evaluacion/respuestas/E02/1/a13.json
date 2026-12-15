@@ -1,0 +1,71 @@
+{
+ "clase": "respondio",
+ "texto": "En Benito Juárez, 51.4 % de los negocios declara página web o correo electrónico. Son 12,508 de 24,328 establecimientos. Los datos son de la edición 2026-11 del DENUE, con fecha de corte 2026-11-25. La cifra mide lo que el negocio declaró al DENUE, no su presencia digital real.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select territorio, establecimientos, con_presencia_digital, pct_presencia_digital, (select fecha_corte from semantic.edicion where edicion='2026-11') fc from semantic.resumen_territorio where edicion='2026-11' and nivel='alcaldia' and territorio ilike '%Benito%'",
+   "parametros": {},
+   "columnas": [
+    "territorio",
+    "establecimientos",
+    "con_presencia_digital",
+    "pct_presencia_digital",
+    "fc"
+   ],
+   "filas": [
+    [
+     "Benito Juárez",
+     24328,
+     12508,
+     0.5141,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 119
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select territorio, establecimientos, con_presencia_digital, pct_presencia_digital, (select fecha_corte from semantic.edicion where edicion='2026-11') fc from semantic.resumen_territorio where edicion='2026-11' and nivel='alcaldia' and territorio ilike '%Benito%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Benito Juárez, 51.4 % de los negocios declara página web o correo electrónico. Son 12,508 de 24,328 establecimientos. Los datos son de la edición 2026-11 del DENUE, con fecha de corte 2026-11-25. La cifra mide lo que el negocio declaró al DENUE, no su presencia digital real."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 343,
+    "tokens_cache_lectura": 23751,
+    "tokens_cache_escritura": 349
+   }
+  ],
+  "dolares": 0.00669,
+  "segundos": 4.59
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

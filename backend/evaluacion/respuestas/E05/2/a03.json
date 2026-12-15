@@ -1,0 +1,36 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, \"cerca del metro Balderas\" o \"cerca del metro Chilpancingo\". También puedo contar las papelerías que están a 800 m o menos de alguna estación en toda la ciudad, o las de una línea completa (por ejemplo, la Línea 3). Dime cuál de esas opciones prefieres y, si quieres, el radio (300, 500 u 800 m). Uso la edición vigente 2026-11 (fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, \"cerca del metro Balderas\" o \"cerca del metro Chilpancingo\". También puedo contar las papelerías que están a 800 m o menos de alguna estación en toda la ciudad, o las de una línea completa (por ejemplo, la Línea 3). Dime cuál de esas opciones prefieres y, si quieres, el radio (300, 500 u 800 m). Uso la edición vigente 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 290,
+    "tokens_cache_lectura": 17396,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004648,
+  "segundos": 2.39
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

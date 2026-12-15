@@ -1,0 +1,68 @@
+{
+ "clase": "respondio",
+ "texto": "No. La unidad del DENUE es el establecimiento, no la empresa. Un establecimiento es un lugar físico donde se desarrolla una actividad económica. Una empresa con matriz y tres sucursales aparece como cuatro registros distintos. Y una misma razón social puede aparecer en muchos registros.\n\nOtras cosas que conviene saber:\n- El DENUE es un directorio de establecimientos con ubicación, no un censo. Sus conteos se parecen a los de los Censos Económicos 2024, pero no son iguales: el DENUE suele registrar algo más.\n- Por eso, si preguntas «¿cuántos negocios hay?», la cifra cuenta establecimientos, no empresas.\n- Cada edición tiene una fecha de corte. La vigente es 2026-11, con corte al 2026-11-25. Fuente: INEGI, DENUE.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "establecimiento unidad económica vs empresa DENUE"
+   },
+   "salida": {
+    "consulta": "establecimiento unidad económica vs empresa DENUE",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 6.697
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 3.513
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 2.211
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. La unidad del DENUE es el establecimiento, no la empresa. Un establecimiento es un lugar físico donde se desarrolla una actividad económica. Una empresa con matriz y tres sucursales aparece como cuatro registros distintos. Y una misma razón social puede aparecer en muchos registros.\n\nOtras cosas que conviene saber:\n- El DENUE es un directorio de establecimientos con ubicación, no un censo. Sus conteos se parecen a los de los Censos Económicos 2024, pero no son iguales: el DENUE suele registrar algo más.\n- Por eso, si preguntas «¿cuántos negocios hay?», la cifra cuenta establecimientos, no empresas.\n- Cada edición tiene una fecha de corte. La vigente es 2026-11, con corte al 2026-11-25. Fuente: INEGI, DENUE."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 438,
+    "tokens_cache_lectura": 36694,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.008061,
+  "segundos": 3.76
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,84 @@
+{
+ "clase": "respondio",
+ "texto": "Entre la edición 2025-05 (corte 2025-05-22) y la vigente 2026-05 (corte 2026-05-20) del DENUE, aparecieron 7,446 establecimientos nuevos en la Ciudad de México. Además, 2,092 reaparecieron: faltaban en alguna edición y volvieron con el mismo id. Juntos suman 9,538 altas. En el mismo periodo salieron 7,571 establecimientos, así que el cambio neto es de +1,967.\n\nEstas cifras son altas en el directorio, no aperturas exactas. El DENUE puede registrar un negocio meses después de que abrió, y una baja puede ser un negocio que cerró o uno que dejó de registrarse.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where d.edicion in ('2026-05','2025-05') group by 1,2,3",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "neto"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     7446,
+     2092,
+     7571,
+     1967
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     10257,
+     496,
+     8207,
+     2546
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 136
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where d.edicion in ('2026-05','2025-05') group by 1,2,3"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Entre la edición 2025-05 (corte 2025-05-22) y la vigente 2026-05 (corte 2026-05-20) del DENUE, aparecieron 7,446 establecimientos nuevos en la Ciudad de México. Además, 2,092 reaparecieron: faltaban en alguna edición y volvieron con el mismo id. Juntos suman 9,538 altas. En el mismo periodo salieron 7,571 establecimientos, así que el cambio neto es de +1,967.\n\nEstas cifras son altas en el directorio, no aperturas exactas. El DENUE puede registrar un negocio meses después de que abrió, y una baja puede ser un negocio que cerró o uno que dejó de registrarse."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 650,
+    "tokens_cache_lectura": 23732,
+    "tokens_cache_escritura": 488
+   }
+  ],
+  "dolares": 0.010105,
+  "segundos": 6.93
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

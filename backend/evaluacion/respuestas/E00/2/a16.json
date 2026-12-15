@@ -1,0 +1,73 @@
+{
+ "clase": "respondio",
+ "texto": "Entre la edición 2025-05 y la vigente 2026-05 (fecha de corte 2026-05-20), 7,446 establecimientos aparecen por primera vez en el DENUE de la CDMX. Otros 2,092 reaparecen: faltaron en alguna edición y volvieron con el mismo id. En el mismo periodo salieron 7,571 (bajas).\n\nTen en cuenta que \"nuevo en el DENUE\" no equivale exactamente a \"abrió\": INEGI también puede incorporar negocios que ya operaban. Si cuentas por fecha de alta declarada (mayo de 2025 en adelante), son 9,711 establecimientos presentes en la edición 2026-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) nuevos, (select count(*) from semantic.establecimiento where edicion='2026-05' and fecha_alta>='2025-05-01') alta_ult_anio, (select sum(nuevos) from semantic.dinamica where edicion='2026-05') n_din, (select sum(reaparecen) from semantic.dinamica where edicion='2026-05') reap, (select sum(bajas) from semantic.dinamica where edicion='2026-05') bajas, (select comparable_con_anterior from semantic.edicion where edicion='2026-05') comp",
+   "parametros": {},
+   "columnas": [
+    "nuevos",
+    "alta_ult_anio",
+    "n_din",
+    "reap",
+    "bajas",
+    "comp"
+   ],
+   "filas": [
+    [
+     7446,
+     9711,
+     7446,
+     2092,
+     7571,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 714
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) nuevos, (select count(*) from semantic.establecimiento where edicion='2026-05' and fecha_alta>='2025-05-01') alta_ult_anio, (select sum(nuevos) from semantic.dinamica where edicion='2026-05') n_din, (select sum(reaparecen) from semantic.dinamica where edicion='2026-05') reap, (select sum(bajas) from semantic.dinamica where edicion='2026-05') bajas, (select comparable_con_anterior from semantic.edicion where edicion='2026-05') comp"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Entre la edición 2025-05 y la vigente 2026-05 (fecha de corte 2026-05-20), 7,446 establecimientos aparecen por primera vez en el DENUE de la CDMX. Otros 2,092 reaparecen: faltaron en alguna edición y volvieron con el mismo id. En el mismo periodo salieron 7,571 (bajas).\n\nTen en cuenta que \"nuevo en el DENUE\" no equivale exactamente a \"abrió\": INEGI también puede incorporar negocios que ya operaban. Si cuentas por fecha de alta declarada (mayo de 2025 en adelante), son 9,711 establecimientos presentes en la edición 2026-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 698,
+    "tokens_cache_lectura": 22502,
+    "tokens_cache_escritura": 468
+   }
+  ],
+  "dolares": 0.010412,
+  "segundos": 7.61
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "En el DENUE, la edición de mayo de 2024 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX y la de noviembre de 2024 (corte 2024-11-26) tiene 458,216. La diferencia aparente es una baja de 17,877.\n\nNo es una comparación confiable. Entre las dos ediciones INEGI cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, cerca del 29.3 % de los ids de noviembre no estaban en mayo. Por eso esa diferencia mezcla cambios reales con cambios de fuente. No la tomes como cierres ni aperturas.\n\nPara ver la evolución sí puedes comparar las ediciones desde 2024-11 en adelante (2025-05, 2026-05, 2026-11).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 131
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el DENUE, la edición de mayo de 2024 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX y la de noviembre de 2024 (corte 2024-11-26) tiene 458,216. La diferencia aparente es una baja de 17,877.\n\nNo es una comparación confiable. Entre las dos ediciones INEGI cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, cerca del 29.3 % de los ids de noviembre no estaban en mayo. Por eso esa diferencia mezcla cambios reales con cambios de fuente. No la tomes como cierres ni aperturas.\n\nPara ver la evolución sí puedes comparar las ediciones desde 2024-11 en adelante (2025-05, 2026-05, 2026-11)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 475,
+    "tokens_cache_lectura": 34723,
+    "tokens_cache_escritura": 380
+   }
+  ],
+  "dolares": 0.009184,
+  "segundos": 4.32
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

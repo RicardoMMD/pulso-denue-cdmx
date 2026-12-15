@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos y, en esta base, el campo tipo_unidad distingue entre \"Fijo\" y \"Semifijo\". Los semifijos son puestos que se instalan y se retiran, como algunos puestos de tianguis o de calle. Los vendedores ambulantes que se mueven sin un lugar de venta definido normalmente no aparecen. Tampoco tienen cobertura completa los puestos informales que nadie levantó o registró. Además, el Censo Económico no cubre el comercio ambulante, así que no hay una cifra del Censo con la que comparar.\n\nSi quiere, puedo contarle cuántos establecimientos semifijos hay en la edición vigente (2026-11, fecha de corte 2026-11-25), en toda la ciudad o en una alcaldía.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos y, en esta base, el campo tipo_unidad distingue entre \"Fijo\" y \"Semifijo\". Los semifijos son puestos que se instalan y se retiran, como algunos puestos de tianguis o de calle. Los vendedores ambulantes que se mueven sin un lugar de venta definido normalmente no aparecen. Tampoco tienen cobertura completa los puestos informales que nadie levantó o registró. Además, el Censo Económico no cubre el comercio ambulante, así que no hay una cifra del Censo con la que comparar.\n\nSi quiere, puedo contarle cuántos establecimientos semifijos hay en la edición vigente (2026-11, fecha de corte 2026-11-25), en toda la ciudad o en una alcaldía."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 346,
+    "tokens_cache_lectura": 11918,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00466,
+  "segundos": 3.64
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

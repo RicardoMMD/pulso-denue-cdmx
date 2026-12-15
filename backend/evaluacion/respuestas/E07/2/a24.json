@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no incluye ventas ni ingresos mensuales de los negocios, así que no puedo decirte cuánto venden las tienditas de Coyoacán. Solo registra giro, tamaño (rango de personal ocupado), ubicación y datos de contacto. Para ingresos, una opción es el Censo Económico 2024 del INEGI (ingresos por sector y alcaldía, año de referencia 2023, no mensual y sin separar tienditas). También puedo contarte cuántas tienditas hay en Coyoacán, o su tamaño, si te sirve.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no incluye ventas ni ingresos mensuales de los negocios, así que no puedo decirte cuánto venden las tienditas de Coyoacán. Solo registra giro, tamaño (rango de personal ocupado), ubicación y datos de contacto. Para ingresos, una opción es el Censo Económico 2024 del INEGI (ingresos por sector y alcaldía, año de referencia 2023, no mensual y sin separar tienditas). También puedo contarte cuántas tienditas hay en Coyoacán, o su tamaño, si te sirve."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 345,
+    "tokens_cache_lectura": 17915,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005249,
+  "segundos": 3.04
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

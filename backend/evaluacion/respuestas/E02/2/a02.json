@@ -1,0 +1,134 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, creció, pero muy poco. En la alcaldía Iztapalapa, el comercio pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la edición 2026-11 (corte 2026-11-25). Son 60 más.\n\nEl cambio se compone de 27 establecimientos nuevos, 33 que reaparecen y ninguna baja. Los 46,955 que ya estaban siguen en el directorio.\n\n¿Es confiable comparar? Sí. La edición 2026-11 está marcada como comparable con la anterior, porque no hubo cambio de fuente ni de clasificador. Solo el 0.22 % de los ids son nuevos. Una advertencia: el DENUE es un directorio y no un conteo de aperturas y cierres. Esos 60 de diferencia reflejan lo que INEGI registró entre ediciones, y el cambio es pequeño. Además, 2026-11 casi no tiene bajas, lo que puede indicar que no se depuraron cierres. La edición 2024-11 sí cambió de fuente, así que no se compara con la 2024-05.\n\nTomé \"Iztapalapa\" como la alcaldía, no como la estación del Metro ni como la calle.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, e.proporcion_ids_nuevos, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') as total_comercio from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_municipio='007' and d.cve_macrosector='comercio' where e.edicion in ('2026-05','2026-11') order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto",
+    "total_comercio"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     0.0209,
+     46440,
+     424,
+     91,
+     48,
+     467,
+     46955
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     0.0022,
+     46955,
+     27,
+     33,
+     0,
+     60,
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 3576
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, e.proporcion_ids_nuevos, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') as total_comercio from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_municipio='007' and d.cve_macrosector='comercio' where e.edicion in ('2026-05','2026-11') order by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, creció, pero muy poco. En la alcaldía Iztapalapa, el comercio pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la edición 2026-11 (corte 2026-11-25). Son 60 más.\n\nEl cambio se compone de 27 establecimientos nuevos, 33 que reaparecen y ninguna baja. Los 46,955 que ya estaban siguen en el directorio.\n\n¿Es confiable comparar? Sí. La edición 2026-11 está marcada como comparable con la anterior, porque no hubo cambio de fuente ni de clasificador. Solo el 0.22 % de los ids son nuevos. Una advertencia: el DENUE es un directorio y no un conteo de aperturas y cierres. Esos 60 de diferencia reflejan lo que INEGI registró entre ediciones, y el cambio es pequeño. Además, 2026-11 casi no tiene bajas, lo que puede indicar que no se depuraron cierres. La edición 2024-11 sí cambió de fuente, así que no se compara con la 2024-05.\n\nTomé \"Iztapalapa\" como la alcaldía, no como la estación del Metro ni como la calle."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 827,
+    "tokens_cache_lectura": 23864,
+    "tokens_cache_escritura": 883
+   }
+  ],
+  "dolares": 0.012876,
+  "segundos": 9.98
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

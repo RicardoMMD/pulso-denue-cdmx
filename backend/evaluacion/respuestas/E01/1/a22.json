@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su dirección y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece como una fila por sucursal. Tampoco es lo mismo que una persona o un negocio informal sin registro: el DENUE incluye muchos micronegocios y puestos semifijos, pero no cubre todo el comercio ambulante.\n\nPor eso, cuando aquí cuento \"negocios\", son establecimientos y no empresas. Si necesitas contar empresas, el DENUE no lo permite de forma directa. La razón social ayuda a identificar el dueño, pero no siempre se declara. Para unidades económicas por sector, puedes consultar los Censos Económicos 2024 de INEGI.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su dirección y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece como una fila por sucursal. Tampoco es lo mismo que una persona o un negocio informal sin registro: el DENUE incluye muchos micronegocios y puestos semifijos, pero no cubre todo el comercio ambulante.\n\nPor eso, cuando aquí cuento \"negocios\", son establecimientos y no empresas. Si necesitas contar empresas, el DENUE no lo permite de forma directa. La razón social ayuda a identificar el dueño, pero no siempre se declara. Para unidades económicas por sector, puedes consultar los Censos Económicos 2024 de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 370,
+    "tokens_cache_lectura": 11818,
+    "tokens_cache_escritura": 95
+   }
+  ],
+  "dolares": 0.005127,
+  "segundos": 4.38
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

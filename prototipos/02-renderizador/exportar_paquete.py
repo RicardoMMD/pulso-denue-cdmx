@@ -6,7 +6,11 @@ Salida en public/datos/:
   meta.json    n, minx, miny, edición, fecha de corte, macrosectores, alcaldías
   fondo.json   alcaldías simplificadas (anillos en metros locales) para el fondo propio
 
-Uso (túnel abierto y .env cargado):  uv run --project ../../pipeline python exportar_paquete.py [edición]
+  solo.bin     (con una edición para comparar) n × Uint8: 1 si el id_denue no está en esa edición (altas o bajas)
+
+Uso (túnel abierto y .env cargado):
+  uv run --project ../../pipeline python exportar_paquete.py [edición] [carpeta] [edición para comparar]
+La carpeta por omisión es public/datos/ (la del prototipo); el laboratorio de ediciones usa otras.
 """
 import json, os, sys
 from pathlib import Path
@@ -14,7 +18,8 @@ import numpy as np
 import psycopg
 
 ED = sys.argv[1] if len(sys.argv) > 1 else "2026-05"
-OUT = Path(__file__).parent / "public" / "datos"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).parent / "public" / "datos"
+OTRA = sys.argv[3] if len(sys.argv) > 3 else None
 OUT.mkdir(parents=True, exist_ok=True)
 
 c = psycopg.connect(host=os.environ["PGHOST"], port=os.environ["PGPORT"], dbname=os.environ["PGDATABASE"],
@@ -41,6 +46,17 @@ with open(OUT / "puntos.bin", "wb") as f:
     for a in (qx, qy, macro, estrato, alc):
         f.write(a.tobytes())
 
+if OTRA:   # mismo orden que los puntos (id_denue)
+    solo = c.execute("""
+        select (o.id_denue is null)::int
+        from core.fact_establecimiento f
+        left join (select id_denue from core.fact_establecimiento
+                   where sk_edicion = (select sk_edicion from core.dim_edicion where edicion = %s)) o using (id_denue)
+        where f.sk_edicion = %s
+        order by f.id_denue""", (OTRA, ed[0])).fetchall()
+    assert len(solo) == n
+    np.array([r[0] for r in solo], dtype=np.uint8).tofile(OUT / "solo.bin")
+
 # origen local: UTM absoluto = local + origen (se deduce de un punto)
 ox, oy = c.execute("""
     select st_x(st_transform(geom::geometry, 32614)) - x_m, st_y(st_transform(geom::geometry, 32614)) - y_m
@@ -57,7 +73,7 @@ for sk, nombre in alcs:
     fondo.append({"id": sk, "nombre": nombre, "anillos": rings})
 (OUT / "fondo.json").write_text(json.dumps(fondo, separators=(",", ":")))
 (OUT / "meta.json").write_text(json.dumps({
-    "n": n, "minx": minx, "miny": miny, "w": int(qx.max()), "h": int(qy.max()), "edicion": ED,
+    "n": n, "minx": minx, "miny": miny, "w": int(qx.max()), "h": int(qy.max()), "edicion": ED, "comparada_con": OTRA,
     "fecha_corte": str(ed[1]), "macrosectores": [{"id": i, "nombre": nm} for i, nm in macros],
     "alcaldias": [{"id": i, "nombre": nm} for i, nm in alcs]}, ensure_ascii=False))
 print(n, "puntos;", (OUT / "puntos.bin").stat().st_size, "bytes;", "origen", ox, oy)

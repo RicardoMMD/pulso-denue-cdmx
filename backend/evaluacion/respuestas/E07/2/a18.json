@@ -1,0 +1,115 @@
+{
+ "clase": "respondio",
+ "texto": "Casi, pero no exactamente. En Cuauhtémoc, con la edición 2026-11 del DENUE (corte 2026-11-25), el DENUE registra 67,715 establecimientos y el Censo Económico 2024 (año de referencia 2023) cuenta 63,215 unidades económicas. La razón es 1.071: el DENUE tiene algo más.\n\nSi se comparan solo los sectores que cubre el Censo (sin gobierno, sector 93), el DENUE tiene 67,210 establecimientos contra 63,215 unidades del Censo. La razón es 1.063.\n\nEs normal que el DENUE registre algo más. Es un directorio que se actualiza después del Censo, y el Censo tampoco cubre el comercio ambulante. Además, las fechas de referencia son distintas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue)::numeric/sum(unidades_censo),3) razon, sum(establecimientos_denue) filter (where en_alcance_censo) d_alc, sum(unidades_censo) filter (where en_alcance_censo) c_alc, round(sum(establecimientos_denue) filter (where en_alcance_censo)::numeric/sum(unidades_censo) filter (where en_alcance_censo),3) razon_alc from semantic.cobertura_censo where edicion='2026-11' and cve_municipio='015'",
+   "parametros": {},
+   "columnas": [
+    "d",
+    "c",
+    "razon",
+    "d_alc",
+    "c_alc",
+    "razon_alc"
+   ],
+   "filas": [
+    [
+     67715,
+     63215,
+     1.071,
+     67210,
+     63215,
+     1.063
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 117
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue)::numeric/sum(unidades_censo),3) razon, sum(establecimientos_denue) filter (where en_alcance_censo) d_alc, sum(unidades_censo) filter (where en_alcance_censo) c_alc, round(sum(establecimientos_denue) filter (where en_alcance_censo)::numeric/sum(unidades_censo) filter (where en_alcance_censo),3) razon_alc from semantic.cobertura_censo where edicion='2026-11' and cve_municipio='015'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "DENUE contra Censos Económicos diferencias"
+   },
+   "salida": {
+    "consulta": "DENUE contra Censos Económicos diferencias",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 4.724
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 3.913
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 2.903
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Casi, pero no exactamente. En Cuauhtémoc, con la edición 2026-11 del DENUE (corte 2026-11-25), el DENUE registra 67,715 establecimientos y el Censo Económico 2024 (año de referencia 2023) cuenta 63,215 unidades económicas. Eso da una razón de 1.07, es decir, el DENUE tiene cerca de 7 % más.\n\nSi se comparan solo los sectores que cubre el Censo (sin gobierno, sector 93), el DENUE tiene 67,210 establecimientos contra 63,215 unidades del Censo. La razón es 1.06.\n\nEs normal que el DENUE registre algo más. Es un directorio que se actualiza después del Censo, y el Censo tampoco cubre el comercio ambulante. Además, las fechas de referencia son distintas."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 7 %",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Casi, pero no exactamente. En Cuauhtémoc, con la edición 2026-11 del DENUE (corte 2026-11-25), el DENUE registra 67,715 establecimientos y el Censo Económico 2024 (año de referencia 2023) cuenta 63,215 unidades económicas. La razón es 1.071: el DENUE tiene algo más.\n\nSi se comparan solo los sectores que cubre el Censo (sin gobierno, sector 93), el DENUE tiene 67,210 establecimientos contra 63,215 unidades del Censo. La razón es 1.063.\n\nEs normal que el DENUE registre algo más. Es un directorio que se actualiza después del Censo, y el Censo tampoco cubre el comercio ambulante. Además, las fechas de referencia son distintas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1030,
+    "tokens_cache_lectura": 55104,
+    "tokens_cache_escritura": 1815
+   }
+  ],
+  "dolares": 0.020364,
+  "segundos": 7.8
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

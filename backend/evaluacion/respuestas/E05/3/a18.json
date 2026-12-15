@@ -1,0 +1,267 @@
+{
+ "clase": "respondio",
+ "texto": "Casi, pero no es idéntico. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,715 establecimientos. El Censo Económico 2024 (año de referencia 2023) cuenta 63,215 unidades. Esa cifra del DENUE incluye 505 de gobierno, que el Censo no cubre. Sin ellos, el DENUE queda alrededor de 6 % por encima del Censo (razón 1.06).\n\nPor sector, la coincidencia es muy cercana en los grandes giros:\n- Comercio al por menor: 34,326 en el DENUE y 33,377 en el Censo (razón 1.03).\n- Alojamiento y alimentos: 8,707 y 8,340 (1.04).\n- Otros servicios: 7,339 y 6,942 (1.06).\n- Manufacturas: 4,034 y 3,891 (1.04).\n\nDonde más se separan:\n- Servicios financieros: 628 y 276 (2.3 veces).\n- Transportes y correos: 522 y 228 (2.3 veces).\n- Servicios educativos: 914 y 547 (1.7 veces).\n- Información en medios: 312 y 188 (1.7 veces).\n\nEl DENUE suele registrar algo más que el Censo. Las fechas de levantamiento son distintas y los criterios de cobertura también, así que las diferencias no son errores por sí mismas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select cve_sector, nombre_sector, establecimientos_denue, unidades_censo, razon, diferencia, en_alcance_censo from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%' order by establecimientos_denue desc",
+   "parametros": {},
+   "columnas": [
+    "cve_sector",
+    "nombre_sector",
+    "establecimientos_denue",
+    "unidades_censo",
+    "razon",
+    "diferencia",
+    "en_alcance_censo"
+   ],
+   "filas": [
+    [
+     "46",
+     "Comercio al por menor",
+     34326,
+     33377,
+     1.028,
+     949,
+     true
+    ],
+    [
+     "72",
+     "Servicios de alojamiento temporal y de preparación de alimentos y bebidas",
+     8707,
+     8340,
+     1.044,
+     367,
+     true
+    ],
+    [
+     "81",
+     "Otros servicios excepto actividades gubernamentales",
+     7339,
+     6942,
+     1.057,
+     397,
+     true
+    ],
+    [
+     "31-33",
+     "Industrias manufactureras",
+     4034,
+     3891,
+     1.037,
+     143,
+     true
+    ],
+    [
+     "43",
+     "Comercio al por mayor",
+     2943,
+     2614,
+     1.126,
+     329,
+     true
+    ],
+    [
+     "62",
+     "Servicios de salud y de asistencia social",
+     2729,
+     2509,
+     1.088,
+     220,
+     true
+    ],
+    [
+     "54",
+     "Servicios profesionales, científicos y técnicos",
+     2297,
+     2156,
+     1.065,
+     141,
+     true
+    ],
+    [
+     "61",
+     "Servicios educativos",
+     914,
+     547,
+     1.671,
+     367,
+     true
+    ],
+    [
+     "56",
+     "Servicios de apoyo a los negocios y manejo de residuos, y servicios de remediación",
+     766,
+     717,
+     1.068,
+     49,
+     true
+    ],
+    [
+     "71",
+     "Servicios de esparcimiento culturales y deportivos, y otros servicios recreativos",
+     690,
+     554,
+     1.245,
+     136,
+     true
+    ],
+    [
+     "53",
+     "Servicios inmobiliarios y de alquiler de bienes muebles e intangibles",
+     683,
+     643,
+     1.062,
+     40,
+     true
+    ],
+    [
+     "52",
+     "Servicios financieros y de seguros",
+     628,
+     276,
+     2.275,
+     352,
+     true
+    ],
+    [
+     "48-49",
+     "Transportes, correos y almacenamiento",
+     522,
+     228,
+     2.289,
+     294,
+     true
+    ],
+    [
+     "93",
+     "Actividades legislativas, gubernamentales, de impartición de justicia y de organismos internacionales y extraterritoriales",
+     505,
+     null,
+     null,
+     null,
+     false
+    ],
+    [
+     "51",
+     "Información en medios masivos",
+     312,
+     188,
+     1.66,
+     124,
+     true
+    ],
+    [
+     "23",
+     "Construcción",
+     229,
+     187,
+     1.225,
+     42,
+     true
+    ],
+    [
+     "22",
+     "Generación, transmisión y distribución de energía eléctrica, suministro de agua y de gas natural por ductos al consumidor final",
+     57,
+     18,
+     3.167,
+     39,
+     true
+    ],
+    [
+     "55",
+     "Corporativos",
+     30,
+     27,
+     1.111,
+     3,
+     true
+    ],
+    [
+     "21",
+     "Minería",
+     4,
+     1,
+     4,
+     3,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  },
+  {
+   "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue) filter (where en_alcance_censo)/sum(unidades_censo),3) r from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%'",
+   "parametros": {},
+   "columnas": [
+    "d",
+    "c",
+    "r"
+   ],
+   "filas": [
+    [
+     67715,
+     63215,
+     1.063
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select cve_sector, nombre_sector, establecimientos_denue, unidades_censo, razon, diferencia, en_alcance_censo from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%' order by establecimientos_denue desc"
+   },
+   "salida": {
+    "filas": 19
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue) filter (where en_alcance_censo)/sum(unidades_censo),3) r from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Casi, pero no es idéntico. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,715 establecimientos. El Censo Económico 2024 (año de referencia 2023) cuenta 63,215 unidades. Esa cifra del DENUE incluye 505 de gobierno, que el Censo no cubre. Sin ellos, el DENUE queda alrededor de 6 % por encima del Censo (razón 1.06).\n\nPor sector, la coincidencia es muy cercana en los grandes giros:\n- Comercio al por menor: 34,326 en el DENUE y 33,377 en el Censo (razón 1.03).\n- Alojamiento y alimentos: 8,707 y 8,340 (1.04).\n- Otros servicios: 7,339 y 6,942 (1.06).\n- Manufacturas: 4,034 y 3,891 (1.04).\n\nDonde más se separan:\n- Servicios financieros: 628 y 276 (2.3 veces).\n- Transportes y correos: 522 y 228 (2.3 veces).\n- Servicios educativos: 914 y 547 (1.7 veces).\n- Información en medios: 312 y 188 (1.7 veces).\n\nEl DENUE suele registrar algo más que el Censo. Las fechas de levantamiento son distintas y los criterios de cobertura también, así que las diferencias no son errores por sí mismas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 869,
+    "tokens_cache_lectura": 54195,
+    "tokens_cache_escritura": 208
+   }
+  ],
+  "dolares": 0.014646,
+  "segundos": 6.69
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

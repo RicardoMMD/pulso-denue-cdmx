@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Porque entre esas dos ediciones cambió la fuente de los datos, y la diferencia mezcla cambios reales con cambios de origen. Según la tabla de ediciones:\n\n- **Mayo 2024** (corte 2024-05-23): 476,093 establecimientos, clasificados con SCIAN 2018.\n- **Noviembre 2024** (corte 2024-11-26): 458,216 establecimientos, clasificados con SCIAN 2023.\n- En noviembre, cerca del 29.3 % de los ids son nuevos respecto de mayo. La base marca esta edición como no comparable con la anterior.\n\nConsecuencias:\n1. La caída aparente de 476,093 a 458,216 no se puede leer como cierres. Tampoco se pueden leer como aperturas los ids nuevos.\n2. Las clases SCIAN 2018 y 2023 no coinciden una a una. Para comparar giros hay que usar la clase equivalente en SCIAN 2023, que a veces es nula porque una clase 2018 se reparte entre varias 2023.\n3. A nivel de sector o macrosector sí se puede comparar directamente, con cautela.\n\nPara medir la dinámica conviene comparar ediciones a partir de noviembre de 2024 (2025-05, 2026-05, 2026-11).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque entre esas dos ediciones cambió la fuente de los datos, y la diferencia mezcla cambios reales con cambios de origen. Según la tabla de ediciones:\n\n- **Mayo 2024** (corte 2024-05-23): 476,093 establecimientos, clasificados con SCIAN 2018.\n- **Noviembre 2024** (corte 2024-11-26): 458,216 establecimientos, clasificados con SCIAN 2023.\n- En noviembre, cerca del 29.3 % de los ids son nuevos respecto de mayo. La base marca esta edición como no comparable con la anterior.\n\nConsecuencias:\n1. La caída aparente de 476,093 a 458,216 no se puede leer como cierres. Tampoco se pueden leer como aperturas los ids nuevos.\n2. Las clases SCIAN 2018 y 2023 no coinciden una a una. Para comparar giros hay que usar la clase equivalente en SCIAN 2023, que a veces es nula porque una clase 2018 se reparte entre varias 2023.\n3. A nivel de sector o macrosector sí se puede comparar directamente, con cautela.\n\nPara medir la dinámica conviene comparar ediciones a partir de noviembre de 2024 (2025-05, 2026-05, 2026-11)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 663,
+    "tokens_cache_lectura": 24144,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009056,
+  "segundos": 5.35
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,190 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25) hay 39,012 tiendas de abarrotes, ultramarinos y misceláneas en la Ciudad de México. Es la clase SCIAN 461110, la que mejor corresponde a las \"tienditas de la esquina\". Es una aproximación: el DENUE no distingue qué tan de barrio es cada tienda.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "seleccion": {
+   "scian": [
+    "461110"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Tienditas de la esquina en la ciudad",
+   "texto": "Establecimientos de la ciudad, con las tiendas de abarrotes y miscelaneas resaltadas.",
+   "nota_cautela": "Es una aproximacion: el DENUE agrupa abarrotes, ultramarinos y miscelaneas en una sola clase.",
+   "principal": {
+    "medida": "establecimientos",
+    "fila": "total"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='461110'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     39012
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 302
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "tienditas de la esquina"
+   },
+   "salida": {
+    "consulta": "tienditas de la esquina",
+    "clases": [
+     {
+      "clase": "461110",
+      "nombre": "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+      "establecimientos": 39012
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "modelo",
+    "confianza": "media",
+    "nota": "Buscas tiendas de abarrotes de barrio, que casi siempre se llaman tienda, miscelánea o abarrotes."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='461110'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "461110"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Tienditas de la esquina en la ciudad",
+     "texto": "Tiendas de abarrotes y misceláneas registradas en el DENUE: {principal}.",
+     "nota_cautela": "Es una aproximación: el DENUE agrupa abarrotes, ultramarinos y misceláneas en una sola clase.",
+     "principal": {
+      "medida": "establecimientos_seleccion",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "461110"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Tienditas de la esquina en la ciudad",
+     "texto": "Establecimientos de la ciudad, con las tiendas de abarrotes y miscelaneas resaltadas.",
+     "nota_cautela": "Es una aproximacion: el DENUE agrupa abarrotes, ultramarinos y miscelaneas en una sola clase.",
+     "principal": {
+      "medida": "establecimientos",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25) hay 39,012 tiendas de abarrotes, ultramarinos y misceláneas en la Ciudad de México. Es la clase SCIAN 461110, la que mejor corresponde a las \"tienditas de la esquina\". Es una aproximación: el DENUE no distingue qué tan de barrio es cada tienda."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1070,
+    "tokens_cache_lectura": 72673,
+    "tokens_cache_escritura": 1349
+   },
+   {
+    "modelo": "claude-haiku-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 729,
+    "tokens_salida": 72,
+    "tokens_cache_lectura": 978,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.021478,
+  "segundos": 14.33
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

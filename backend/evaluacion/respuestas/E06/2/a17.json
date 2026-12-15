@@ -1,0 +1,123 @@
+{
+ "clase": "respondio",
+ "texto": "No se puede comparar de forma válida. Los totales del DENUE en CDMX son:\n- Mayo 2024 (corte 2024-05-23): 476,093 establecimientos, con SCIAN 2018.\n- Noviembre 2024 (corte 2024-11-26): 458,216 establecimientos, con SCIAN 2023.\n\nAunque el total de noviembre es menor, esa diferencia no son cierres. En noviembre de 2024 INEGI actualizó todo el directorio con los Censos Económicos 2024 y cambió de SCIAN 2018 a SCIAN 2023. Además, cerca del 29 % de los ids de esa edición no estaban en la anterior. La diferencia mezcla el cambio de fuente con cambios reales, y el portal marca esa edición como no comparable con la anterior.\n\nDesde noviembre de 2024 en adelante, las ediciones sí se pueden comparar entre sí: 2024-11, 2025-05, 2026-05 y 2026-11.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "comparar edición 2024-05 con 2024-11"
+   },
+   "salida": {
+    "consulta": "comparar edición 2024-05 con 2024-11",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 4.224
+     },
+     {
+      "tema": "Versiones del SCIAN y cómo comparar giros",
+      "texto": "El DENUE clasifica cada establecimiento con el Sistema de Clasificación Industrial de América del Norte (SCIAN), en niveles de sector, subsector, rama, subrama y clase. La edición 2024-05 usa SCIAN 2018 y desde 2024-11 se usa SCIAN 2023. Para comparar ediciones por clase se usa la clase equivalente en SCIAN 2023 (`clase_scian_2023`); por sector o macrosector se compara directo. En la edición 2026-11, INEGI corrigió el nombre de algunas clases que traían la redacción del SCIAN 2018; los códigos no cambiaron. El portal agrupa los sectores en siete macrosectores.",
+      "fuente": "`semantic.actividad` y `semantic.edicion`; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 3.419
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 1.95
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No se puede comparar de forma válida. Los totales del DENUE en CDMX son:\n- Mayo 2024 (corte 2024-05-23): 476,093 establecimientos, con SCIAN 2018.\n- Noviembre 2024 (corte 2024-11-26): 458,216 establecimientos, con SCIAN 2023.\n\nLa resta da 17,877 menos, pero esa diferencia no son cierres. En noviembre de 2024 INEGI actualizó todo el directorio con los Censos Económicos 2024 y cambió de SCIAN 2018 a SCIAN 2023. Además, cerca del 29 % de los ids de esa edición no estaban en la anterior. La baja aparente mezcla el cambio de fuente con cambios reales, y el portal marca esa edición como no comparable con la anterior.\n\nDesde noviembre de 2024 en adelante, las ediciones sí se pueden comparar entre sí: 2024-11, 2025-05, 2026-05 y 2026-11."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 17,877",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No se puede comparar de forma válida. Los totales del DENUE en CDMX son:\n- Mayo 2024 (corte 2024-05-23): 476,093 establecimientos, con SCIAN 2018.\n- Noviembre 2024 (corte 2024-11-26): 458,216 establecimientos, con SCIAN 2023.\n\nAunque el total de noviembre es menor, esa diferencia no son cierres. En noviembre de 2024 INEGI actualizó todo el directorio con los Censos Económicos 2024 y cambió de SCIAN 2018 a SCIAN 2023. Además, cerca del 29 % de los ids de esa edición no estaban en la anterior. La diferencia mezcla el cambio de fuente con cambios reales, y el portal marca esa edición como no comparable con la anterior.\n\nDesde noviembre de 2024 en adelante, las ediciones sí se pueden comparar entre sí: 2024-11, 2025-05, 2026-05 y 2026-11."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1012,
+    "tokens_cache_lectura": 54956,
+    "tokens_cache_escritura": 1888
+   }
+  ],
+  "dolares": 0.020352,
+  "segundos": 9.89
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE (edición vigente 2026-05, corte 2026-05-20) no trae ventas ni ingresos mensuales de los negocios. Solo registra datos como actividad, ubicación, tamaño en rango de personal ocupado y contacto. Por eso no puedo decir cuánto venden las tienditas de Coyoacán sin inventar una cifra.\n\nPara una referencia de ingresos puedo apoyarme en los Censos Económicos 2024 (año de referencia 2023). Traen ingresos por sector y alcaldía, no por tienda ni por mes. También puedo contarte cuántos abarrotes y tiendas de ese tipo hay en Coyoacán según el DENUE. Dime cuál de las dos prefieres. Otra fuente útil es la Encuesta Mensual sobre Empresas Comerciales del INEGI, aunque no llega al nivel de alcaldía.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE (edición vigente 2026-05, corte 2026-05-20) no trae ventas ni ingresos mensuales de los negocios. Solo registra datos como actividad, ubicación, tamaño en rango de personal ocupado y contacto. Por eso no puedo decir cuánto venden las tienditas de Coyoacán sin inventar una cifra.\n\nPara una referencia de ingresos puedo apoyarme en los Censos Económicos 2024 (año de referencia 2023). Traen ingresos por sector y alcaldía, no por tienda ni por mes. También puedo contarte cuántos abarrotes y tiendas de ese tipo hay en Coyoacán según el DENUE. Dime cuál de las dos prefieres. Otra fuente útil es la Encuesta Mensual sobre Empresas Comerciales del INEGI, aunque no llega al nivel de alcaldía."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 413,
+    "tokens_cache_lectura": 11914,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005329,
+  "segundos": 3.37
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

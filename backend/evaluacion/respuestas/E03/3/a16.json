@@ -1,0 +1,125 @@
+{
+ "clase": "respondio",
+ "texto": "El DENUE no registra aperturas exactas, pero hay dos formas de aproximar la cifra para la CDMX. Los datos son de la edición vigente 2026-11 (corte 2026-11-25).\n\n- **Por fecha de alta:** 10,627 establecimientos de la edición 2026-11 tienen fecha de alta desde noviembre de 2025. Es la estimación más cercana a \"abrieron en el último año\".\n- **Por aparición en el directorio:** 7,446 establecimientos aparecieron por primera vez en la edición 2026-05 (corte 2026-05-20), frente a la de 2025-05. Otros 845 aparecieron en la 2026-11, frente a la 2026-05. Sumados son 8,291.\n\nLas dos cifras no coinciden porque la fecha de alta que da INEGI no siempre coincide con el momento en que el negocio entra al directorio. Tampoco son aperturas confirmadas, porque el DENUE también incorpora negocios que ya existían.\n\nEn el mismo periodo, la edición 2026-11 registra 10 bajas frente a la anterior, y la 2026-05 registró 7,571.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica d join semantic.edicion e using(edicion) group by 1,2,3 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     133775,
+     0,
+     151652
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     10257,
+     496,
+     8207
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     7446,
+     2092,
+     7571
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     845,
+     174,
+     10
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 112
+  },
+  {
+   "sql": "select count(*) filter (where fecha_alta>='2025-11-01') alta_12m, count(*) filter (where es_nuevo_en_edicion) nuevos_ed from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "nuevos_ed"
+   ],
+   "filas": [
+    [
+     10627,
+     845
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 300
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica d join semantic.edicion e using(edicion) group by 1,2,3 order by 1"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta>='2025-11-01') alta_12m, count(*) filter (where es_nuevo_en_edicion) nuevos_ed from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El DENUE no registra aperturas exactas, pero hay dos formas de aproximar la cifra para la CDMX. Los datos son de la edición vigente 2026-11 (corte 2026-11-25).\n\n- **Por fecha de alta:** 10,627 establecimientos de la edición 2026-11 tienen fecha de alta desde noviembre de 2025. Es la estimación más cercana a \"abrieron en el último año\".\n- **Por aparición en el directorio:** 7,446 establecimientos aparecieron por primera vez en la edición 2026-05 (corte 2026-05-20), frente a la de 2025-05. Otros 845 aparecieron en la 2026-11, frente a la 2026-05. Sumados son 8,291.\n\nLas dos cifras no coinciden porque la fecha de alta que da INEGI no siempre coincide con el momento en que el negocio entra al directorio. Tampoco son aperturas confirmadas, porque el DENUE también incorpora negocios que ya existían.\n\nEn el mismo periodo, la edición 2026-11 registra 10 bajas frente a la anterior, y la 2026-05 registró 7,571."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1148,
+    "tokens_cache_lectura": 37787,
+    "tokens_cache_escritura": 907
+   }
+  ],
+  "dolares": 0.017542,
+  "segundos": 9.29
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

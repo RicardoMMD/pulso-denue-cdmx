@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con actividad económica, ya sean fijos o semifijos. Los semifijos son puestos que se instalan y se retiran, como los de tianguis o los puestos en la calle. En cambio, no cubre bien el comercio ambulante, que es el que se mueve sin un lugar establecido. Tampoco lo cubre el Censo Económico. Por eso las cifras del portal subestiman a quienes venden sin local ni puesto identificable.\n\nSi quieres, puedo contar los establecimientos semifijos de una alcaldía o colonia en la edición vigente (2026-11, corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con actividad económica, ya sean fijos o semifijos. Los semifijos son puestos que se instalan y se retiran, como los de tianguis o los puestos en la calle. En cambio, no cubre bien el comercio ambulante, que es el que se mueve sin un lugar establecido. Tampoco lo cubre el Censo Económico. Por eso las cifras del portal subestiman a quienes venden sin local ni puesto identificable.\n\nSi quieres, puedo contar los establecimientos semifijos de una alcaldía o colonia en la edición vigente (2026-11, corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 292,
+    "tokens_cache_lectura": 17399,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004668,
+  "segundos": 3.12
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

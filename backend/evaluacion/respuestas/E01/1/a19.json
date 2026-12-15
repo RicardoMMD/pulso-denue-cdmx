@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra unidades económicas con ubicación identificable. Incluye los puestos \"semifijos\" (se instalan y retiran, como los de tianguis o mercados sobre ruedas), y en la base aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se desplaza sin lugar fijo no queda captado de forma completa. De hecho, el Censo Económico 2024 tampoco cubre el comercio ambulante. Por eso el DENUE no sirve para saber cuántos vendedores ambulantes hay en la Ciudad de México. Si quieres, puedo contarte cuántos establecimientos semifijos hay en la edición vigente (2026-05, fecha de corte 2026-05-20). Para estimar el comercio informal, otra fuente es la ENOE de INEGI.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra unidades económicas con ubicación identificable. Incluye los puestos \"semifijos\" (se instalan y retiran, como los de tianguis o mercados sobre ruedas), y en la base aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se desplaza sin lugar fijo no queda captado de forma completa. De hecho, el Censo Económico 2024 tampoco cubre el comercio ambulante. Por eso el DENUE no sirve para saber cuántos vendedores ambulantes hay en la Ciudad de México. Si quieres, puedo contarte cuántos establecimientos semifijos hay en la edición vigente (2026-05, fecha de corte 2026-05-20). Para estimar el comercio informal, otra fuente es la ENOE de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 362,
+    "tokens_cache_lectura": 11818,
+    "tokens_cache_escritura": 94
+   }
+  ],
+  "dolares": 0.005045,
+  "segundos": 3.75
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

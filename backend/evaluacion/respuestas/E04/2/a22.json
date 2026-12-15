@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio fijo o semifijo donde se realiza una actividad económica, con su domicilio y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos, como una cadena de tiendas con una fila por sucursal. Y un mismo domicilio puede tener varios establecimientos si hay actividades distintas.\n\nPor eso, al contar filas del DENUE se cuentan establecimientos, no empresas ni razones sociales. Tampoco son lo mismo que \"negocios formales\": el DENUE incluye micronegocios, puestos semifijos y otros, y no mide ventas ni empleo exacto (solo el personal ocupado en rangos).\n\nSi quieres, puedo contarte los establecimientos de un lugar o giro. Las cifras vienen de la edición vigente 2026-11 (fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio fijo o semifijo donde se realiza una actividad económica, con su domicilio y su actividad (clase SCIAN). Una empresa puede tener muchos establecimientos, como una cadena de tiendas con una fila por sucursal. Y un mismo domicilio puede tener varios establecimientos si hay actividades distintas.\n\nPor eso, al contar filas del DENUE se cuentan establecimientos, no empresas ni razones sociales. Tampoco son lo mismo que \"negocios formales\": el DENUE incluye micronegocios, puestos semifijos y otros, y no mide ventas ni empleo exacto (solo el personal ocupado en rangos).\n\nSi quieres, puedo contarte los establecimientos de un lugar o giro. Las cifras vienen de la edición vigente 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 387,
+    "tokens_cache_lectura": 17400,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005618,
+  "segundos": 3.11
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

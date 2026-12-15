@@ -1,0 +1,68 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE (INEGI) la unidad es el establecimiento, no la empresa. Un establecimiento es un local o sitio donde se realiza una actividad económica. Una empresa con matriz y cinco sucursales aparece como seis registros distintos. Por eso contar «negocios» en el DENUE es contar establecimientos, no empresas.\n\nTres cosas más a tener en cuenta:\n- El DENUE es un directorio con ubicación, no un censo. Sus cifras se parecen a las de los Censos Económicos, pero no son iguales, y el DENUE suele registrar algo más.\n- Cada registro puede traer nombre comercial y razón social. Dos establecimientos con la misma razón social pueden pertenecer a la misma empresa.\n- Cada edición tiene su fecha de corte. La vigente es 2026-11, con corte al 25 de noviembre de 2026.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "establecimiento vs empresa unidad económica DENUE"
+   },
+   "salida": {
+    "consulta": "establecimiento vs empresa unidad económica DENUE",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 6.697
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 3.513
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 2.211
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE (INEGI) la unidad es el establecimiento, no la empresa. Un establecimiento es un local o sitio donde se realiza una actividad económica. Una empresa con matriz y cinco sucursales aparece como seis registros distintos. Por eso contar «negocios» en el DENUE es contar establecimientos, no empresas.\n\nTres cosas más a tener en cuenta:\n- El DENUE es un directorio con ubicación, no un censo. Sus cifras se parecen a las de los Censos Económicos, pero no son iguales, y el DENUE suele registrar algo más.\n- Cada registro puede traer nombre comercial y razón social. Dos establecimientos con la misma razón social pueden pertenecer a la misma empresa.\n- Cada edición tiene su fecha de corte. La vigente es 2026-11, con corte al 25 de noviembre de 2026."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 445,
+    "tokens_cache_lectura": 36568,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.008119,
+  "segundos": 3.85
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

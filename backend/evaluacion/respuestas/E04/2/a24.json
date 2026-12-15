@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no trae ventas ni ingresos de los negocios. Solo registra giro, ubicación, rango de personal ocupado y datos de contacto, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán.\n\nSí puedo darte otras cifras de la edición vigente (2026-11, corte al 25 de noviembre de 2026). Por ejemplo, cuántas tienditas hay en Coyoacán, en qué colonias se concentran o qué tamaño tienen.\n\nPara ingresos, puedes consultar los Censos Económicos 2024 de INEGI (año de referencia 2023). Publican ingresos por sector y alcaldía, pero no separan las tienditas como giro propio. Otra opción es la Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI, que es nacional y por estados, no por alcaldía.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no trae ventas ni ingresos de los negocios. Solo registra giro, ubicación, rango de personal ocupado y datos de contacto, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán.\n\nSí puedo darte otras cifras de la edición vigente (2026-11, corte al 25 de noviembre de 2026). Por ejemplo, cuántas tienditas hay en Coyoacán, en qué colonias se concentran o qué tamaño tienen.\n\nPara ingresos, puedes consultar los Censos Económicos 2024 de INEGI (año de referencia 2023). Publican ingresos por sector y alcaldía, pero no separan las tienditas como giro propio. Otra opción es la Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI, que es nacional y por estados, no por alcaldía."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 8,
+    "tokens_salida": 825,
+    "tokens_cache_lectura": 34802,
+    "tokens_cache_escritura": 462
+   }
+  ],
+  "dolares": 0.012901,
+  "segundos": 6.13
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

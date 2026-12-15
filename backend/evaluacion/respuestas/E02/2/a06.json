@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "El DENUE no tiene la categoría \"tienda de la esquina\", así que usé la clase SCIAN más cercana: «Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas» (461110). En la edición 2026-11 (fecha de corte 2026-11-25) hay 39,012 establecimientos de esa clase en la Ciudad de México. Incluye todos los abarrotes y misceláneas registrados, estén o no en una esquina. Los puestos ambulantes o sin registro en el DENUE no entran en la cifra.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select c.clase_scian, c.nombre_clase, c.establecimientos from semantic.conteo_clase c where edicion='2026-11' and nivel='ciudad' and (nombre_clase ilike '%abarrotes%' or nombre_clase ilike '%misceláneas%' or nombre_clase ilike '%tienda%') order by 3 desc",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "461110",
+     "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+     39012
+    ],
+    [
+     "465915",
+     "Comercio al por menor en tiendas de artesanías",
+     1639
+    ],
+    [
+     "431110",
+     "Comercio al por mayor de abarrotes",
+     417
+    ],
+    [
+     "462210",
+     "Comercio al por menor en tiendas departamentales",
+     250
+    ],
+    [
+     "467116",
+     "Comercio al por menor de materiales para la construcción en tiendas de autoservicio especializadas",
+     19
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 182
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select c.clase_scian, c.nombre_clase, c.establecimientos from semantic.conteo_clase c where edicion='2026-11' and nivel='ciudad' and (nombre_clase ilike '%abarrotes%' or nombre_clase ilike '%misceláneas%' or nombre_clase ilike '%tienda%') order by 3 desc"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El DENUE no tiene la categoría \"tienda de la esquina\", así que usé la clase SCIAN más cercana: «Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas» (461110). En la edición 2026-11 (fecha de corte 2026-11-25) hay 39,012 establecimientos de esa clase en la Ciudad de México. Incluye todos los abarrotes y misceláneas registrados, estén o no en una esquina. Los puestos ambulantes o sin registro en el DENUE no entran en la cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 500,
+    "tokens_cache_lectura": 23844,
+    "tokens_cache_escritura": 447
+   }
+  ],
+  "dolares": 0.008514,
+  "segundos": 3.86
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,58 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, Balderas, Pino Suárez o Insurgentes. También puedo contar las papelerías que están a 800 m o menos de cualquier estación (el DENUE solo registra la estación más cercana dentro de ese radio), o hacer el conteo por línea. Dime cuál prefieres y uso la edición vigente (2026-11, corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, Balderas, Pino Suárez o Insurgentes. También puedo contar las papelerías que están a 800 m o menos de cualquier estación (el DENUE solo registra la estación más cercana dentro de ese radio), o hacer el conteo por línea. Dime cuál prefieres y uso la edición vigente (2026-11, corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 376,
+    "tokens_cache_lectura": 24836,
+    "tokens_cache_escritura": 202
+   }
+  ],
+  "dolares": 0.006761,
+  "segundos": 3.46
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de América del Norte para clasificar las actividades económicas de los establecimientos. El DENUE lo usa para asignar a cada negocio su giro.\n\nSe organiza en niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), por ejemplo una clase para tiendas de abarrotes o para restaurantes.\n\nEn este portal las ediciones desde 2024-11 usan SCIAN 2023, incluida la vigente 2026-11 (fecha de corte 2026-11-25). La edición 2024-05 usa SCIAN 2018, así que para comparar giros entre ediciones se usa la clase equivalente en SCIAN 2023. Además, el portal agrupa los sectores en siete macrosectores (comercio, alimentos y hospedaje, servicios personales, etc.) para facilitar la lectura.\n\nSi quieres, dime un giro (por ejemplo \"fonda\" o \"tiendita\") y te digo a qué clase SCIAN corresponde y cuántos establecimientos hay.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de América del Norte para clasificar las actividades económicas de los establecimientos. El DENUE lo usa para asignar a cada negocio su giro.\n\nSe organiza en niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), por ejemplo una clase para tiendas de abarrotes o para restaurantes.\n\nEn este portal las ediciones desde 2024-11 usan SCIAN 2023, incluida la vigente 2026-11 (fecha de corte 2026-11-25). La edición 2024-05 usa SCIAN 2018, así que para comparar giros entre ediciones se usa la clase equivalente en SCIAN 2023. Además, el portal agrupa los sectores en siete macrosectores (comercio, alimentos y hospedaje, servicios personales, etc.) para facilitar la lectura.\n\nSi quieres, dime un giro (por ejemplo \"fonda\" o \"tiendita\") y te digo a qué clase SCIAN corresponde y cuántos establecimientos hay."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 524,
+    "tokens_cache_lectura": 17389,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006987,
+  "segundos": 3.3
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

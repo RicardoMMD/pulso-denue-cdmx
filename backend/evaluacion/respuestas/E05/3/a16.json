@@ -1,0 +1,116 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026, de un total de 463,738.\n\nCómo leer la cifra:\n- Es la fecha de alta que registra INEGI. No es la fecha exacta de apertura, y algunos negocios se dan de alta en el directorio meses después de abrir.\n- Cuenta solo los negocios que siguen en el directorio. Los que abrieron y ya cerraron en ese lapso no aparecen.\n- Otra forma de medirlo es por ediciones. 7,445 aparecieron por primera vez en la edición 2026-05 y siguen en la de 2026-11. Otros 845 aparecen por primera vez en la edición 2026-11.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Negocios con alta reciente en la ciudad",
+   "texto": "De {principal} establecimientos en la ciudad, una parte con alta en el último año.",
+   "nota_cautela": "El alta en el DENUE no equivale a la apertura real del negocio.",
+   "principal": {
+    "medida": "establecimientos",
+    "fila": "total"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta>=date '2025-12-01') as alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) as nuevos_ed, (select count(*) from semantic.establecimiento where edicion='2026-11' and edicion_alta='2026-05') as nuevos_prev, (select count(*) from semantic.establecimiento where edicion='2026-11') as total",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "nuevos_ed",
+    "nuevos_prev",
+    "total"
+   ],
+   "filas": [
+    [
+     10627,
+     845,
+     7445,
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 567
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta>=date '2025-12-01') as alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) as nuevos_ed, (select count(*) from semantic.establecimiento where edicion='2026-11' and edicion_alta='2026-05') as nuevos_prev, (select count(*) from semantic.establecimiento where edicion='2026-11') as total"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Negocios con alta reciente en la ciudad",
+     "texto": "De {principal} establecimientos en la ciudad, una parte con alta en el último año.",
+     "nota_cautela": "El alta en el DENUE no equivale a la apertura real del negocio.",
+     "principal": {
+      "medida": "establecimientos",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026, de un total de 463,738.\n\nCómo leer la cifra:\n- Es la fecha de alta que registra INEGI. No es la fecha exacta de apertura, y algunos negocios se dan de alta en el directorio meses después de abrir.\n- Cuenta solo los negocios que siguen en el directorio. Los que abrieron y ya cerraron en ese lapso no aparecen.\n- Otra forma de medirlo es por ediciones. 7,445 aparecieron por primera vez en la edición 2026-05 y siguen en la de 2026-11. Otros 845 aparecen por primera vez en la edición 2026-11."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1219,
+    "tokens_cache_lectura": 52654,
+    "tokens_cache_escritura": 960
+   }
+  ],
+  "dolares": 0.019871,
+  "segundos": 9.64
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

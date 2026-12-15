@@ -7,6 +7,12 @@
   "nota": "Buscas tiendas que venden juguetes al público; aquí tienes el giro de comercio al por menor de juguetes.",
   "texto": "donde venden juguetes para niños"
  },
+ "00c41c839431860b485c2370": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "No logro identificar una actividad económica en tu texto. ¿Qué tipo de negocio buscas?",
+  "texto": "no sé"
+ },
  "01043140c65030d440f5f5aa": {
   "clases": [
    "238320"
@@ -24,6 +30,14 @@
   "nota": "Busco lugares que instalan o venden vidrios y ventanas de aluminio. Incluyo los trabajos de acabados y la venta al por menor de vidrios.",
   "texto": "donde ponen vidrios y ventanas de aluminio"
  },
+ "01678ce83ed9016936ceb161": {
+  "clases": [
+   "465212"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas jugueterías; se trata del comercio al por menor de juguetes.",
+  "texto": "jugeteria"
+ },
  "0168943b50658192837aa109": {
   "clases": [
    "238210"
@@ -31,6 +45,15 @@
   "estado": "resuelto",
   "nota": "Para instalar luz en una casa, busca instalaciones eléctricas en construcciones.",
   "texto": "quién me instala la luz en la casa"
+ },
+ "020dbcf8ec1bb999d457c491": {
+  "clases": [
+   "464111",
+   "464112"
+  ],
+  "estado": "grupo",
+  "nota": "Para comprar medicina sin receta, lo más común son las farmacias, con o sin minisúper. Te muestro ambos tipos.",
+  "texto": "donde compro medicina sin receta"
  },
  "040720d36f44da5520784500": {
   "clases": [],
@@ -49,6 +72,12 @@
   "estado": "no_es_giro",
   "nota": "Tu texto describe el clima y no nombra una actividad económica. Escribe el giro que buscas, por ejemplo lavado de autos o tienda de abarrotes.",
   "texto": "está lloviendo"
+ },
+ "0602f1776c1d23981c05d920": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje no nombra un giro o actividad económica. Dime qué tipo de negocio buscas, por ejemplo una gestoría, un comedor o un centro de capacitación.",
+  "texto": "¿me puedes ayudar?"
  },
  "07c15abe9c4d9e070e240f06": {
   "clases": [],
@@ -70,6 +99,20 @@
   "nota": "«Hace diez minutos» es una referencia de tiempo, no nombra un giro. Dime qué tipo de negocio buscas.",
   "texto": "hace diez minutos"
  },
+ "08d4e8a5698a07d2892997ce": {
+  "clases": [
+   "466312"
+  ],
+  "estado": "resuelto",
+  "nota": "Para comprar flores lo más probable es una florería; aquí tienes los negocios de plantas y flores naturales.",
+  "texto": "donde compro flores para regalar"
+ },
+ "0955092ad22b7721e4b3538d": {
+  "clases": [],
+  "estado": "sin_resultado",
+  "nota": "Entendí que buscas un taller mecánico, pero ninguna de las clases candidatas corresponde a reparación de automóviles. Las opciones disponibles son de maquinaria industrial, agropecuaria o fabricación, así que conviene buscar con otro término, como taller de autos o mecánica automotriz.",
+  "texto": "talller mecanico"
+ },
  "096af8cadf13ed75239ec0d8": {
   "clases": [
    "722515"
@@ -86,6 +129,23 @@
   "nota": "«Gasolinera» corresponde al comercio al por menor de gasolina y diésel.",
   "texto": "gasolinera"
  },
+ "09cd6b5798703661c206b477": {
+  "clases": [
+   "467111"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas ferreterías; la clase 467111 agrupa las ferreterías y tlapalerías de la ciudad.",
+  "texto": "feretería"
+ },
+ "0d1906e06de71003a48f7568": {
+  "clases": [
+   "621211",
+   "621212"
+  ],
+  "estado": "grupo",
+  "nota": "Buscas consultorios dentales, tanto del sector privado como del público.",
+  "texto": "donde me atienden los dientes"
+ },
  "0d878864ef98b7764e4f5990": {
   "clases": [
    "811493"
@@ -93,6 +153,15 @@
   "estado": "resuelto",
   "nota": "Buscas talleres que reparen o den mantenimiento a bicicletas; te muestro esa clase de negocios.",
   "texto": "donde componen bicicletas"
+ },
+ "0db1f06394a645641fd8df22": {
+  "clases": [
+   "492110",
+   "492210"
+  ],
+  "estado": "grupo",
+  "nota": "Enviar una encomienda a otra ciudad corresponde a servicios de paquetería foránea y, si también interesa el envío dentro de la ciudad, a paquetería local.",
+  "texto": "donde mando una encomienda a otra ciudad"
  },
  "0ef89d22e26ab4ceb31c7450": {
   "clases": [],
@@ -140,6 +209,12 @@
   "nota": "Busco negocios que alquilan sillas y mesas para eventos; la clase de alquiler de mesas, sillas y similares es la que corresponde.",
   "texto": "lugar que rente sillas y mesas para una fiesta"
  },
+ "102a4aee2341bd109cadbcf4": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Carísimo» es un adjetivo sobre precio, no nombra una actividad económica. Dime qué giro buscas, por ejemplo una tienda o un servicio.",
+  "texto": "carísimo"
+ },
  "1067938566d9de9c2d1eab95": {
   "clases": [
    "812110"
@@ -159,6 +234,14 @@
   "estado": "no_es_giro",
   "nota": "«barato» es un adjetivo y no nombra un giro; dime qué tipo de negocio buscas, por ejemplo ropa, abarrotes o refaccionaria.",
   "texto": "barato"
+ },
+ "113621ba6946fc30abeaf283": {
+  "clases": [
+   "611631"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas escuelas de inglés; te muestro los negocios de idiomas del sector privado.",
+  "texto": "donde aprender inglés en las tardes"
  },
  "116a9cc9a7b21e52bf111fbd": {
   "clases": [
@@ -185,6 +268,14 @@
   "nota": "Buscas tiendas de herramientas para el hogar; las ferreterías y tlapalerías son el giro que las vende.",
   "texto": "donde compro herramientas para la casa"
  },
+ "125cce54f2ba9f8a4a94be24": {
+  "clases": [
+   "523122"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas dónde cambiar dólares; los centros cambiarios son el giro que lo ofrece.",
+  "texto": "donde cambio dólares"
+ },
  "1262031e51a894fc5f936c21": {
   "clases": [
    "561431"
@@ -200,6 +291,12 @@
   "estado": "resuelto",
   "nota": "Buscas tiendas que venden pintura para paredes al público; esa es la venta al por menor de pintura.",
   "texto": "donde venden pintura para paredes"
+ },
+ "12c90aae6933270cd770fff9": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje no nombra un giro o actividad económica. ¿Qué tipo de negocio buscas?",
+  "texto": "ayuda por favor"
  },
  "12dda985814333208b8c3ee1": {
   "clases": [
@@ -258,11 +355,37 @@
   "nota": "Buscas despachos que llevan la contabilidad; te muestro servicios de contabilidad y otros servicios relacionados con la contabilidad.",
   "texto": "donde me llevan la contabilidad"
  },
+ "1a2d95052cc1b3e7561c181b": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«A la vuelta» indica una ubicación, no una actividad económica. Escribe el giro que buscas, por ejemplo tiendas de abarrotes o tacos.",
+  "texto": "a la vuelta"
+ },
  "1a359d28cb43c5ed8c419871": {
   "clases": [],
   "estado": "no_es_giro",
   "nota": "Tu mensaje expresa una necesidad, pero no nombra una actividad económica. Dime qué tipo de negocio o servicio buscas, por ejemplo orientación social, alimentos comunitarios o grupos de apoyo.",
   "texto": "necesito ayuda"
+ },
+ "1b7600c1a3135739c9cc2039": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«de nada» es una frase de cortesía y no nombra una actividad económica. Escribe el giro o negocio que buscas.",
+  "texto": "de nada"
+ },
+ "1b848921641c2359f6e8c36c": {
+  "clases": [
+   "561730"
+  ],
+  "estado": "resuelto",
+  "nota": "Poda de árboles y arreglo de jardines corresponden a servicios de instalación y mantenimiento de áreas verdes.",
+  "texto": "quien poda árboles y arregla jardines"
+ },
+ "1c2edbbe24a79eb2dfcfaf91": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "El Zócalo es un lugar, no una actividad económica. Dime qué tipo de negocio buscas en esa zona.",
+  "texto": "el Zócalo"
  },
  "1c789bbd7e21166a73fc99e6": {
   "clases": [
@@ -295,6 +418,23 @@
   "estado": "grupo",
   "nota": "Buscas un lugar para entrenar con pesas; los gimnasios y centros de acondicionamiento físico, públicos y privados, son la opción más cercana a eso.",
   "texto": "lugar para hacer ejercicio con pesas"
+ },
+ "1daadb687744c6bc0c5273f7": {
+  "clases": [
+   "621341",
+   "621342"
+  ],
+  "estado": "grupo",
+  "nota": "Terapia del lenguaje para niños se encuentra en consultorios de terapia de lenguaje, tanto del sector privado como del público.",
+  "texto": "terapia para un niño que no habla bien"
+ },
+ "1dda6621bb6a260387c67689": {
+  "clases": [
+   "315225"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas talleres de confección de ropa a la medida, así que te muestro los negocios de sastrería y costura sobre medida.",
+  "texto": "donde hacen ropa a la medida"
  },
  "1e2fc3771adac7e68e5458ca": {
   "clases": [
@@ -329,6 +469,22 @@
   "nota": "Para vacunar a tu perro puedes ir a una veterinaria privada o a una clínica veterinaria pública; te muestro ambas opciones.",
   "texto": "donde llevo a vacunar al perro"
  },
+ "1fceab38e7edb344d9b58aea": {
+  "clases": [
+   "561431"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas lugares de fotocopiado e impresiones para el público; te muestro los servicios de fotocopiado, fax y afines.",
+  "texto": "donde hacen copias e impresiones"
+ },
+ "213ad74b27c5fd495ff5ba85": {
+  "clases": [
+   "238320"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas a alguien que pinte tu casa; te muestro los negocios de trabajos de pintura en paredes.",
+  "texto": "donde me pintan la casa"
+ },
  "21a7216bd8d8fdc2b2ee9c71": {
   "clases": [
    "561432"
@@ -345,6 +501,12 @@
   "nota": "Una salchichonería es un comercio al por menor de embutidos, así que la clase 461150 corresponde a este giro.",
   "texto": "salchichonería"
  },
+ "23029c07e41eb24288f1bd71": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Gracias por tu mensaje. Dime qué giro o negocio buscas y te ayudo a encontrarlo.",
+  "texto": "gracias"
+ },
  "237c0bcc97c4b2157925f88f": {
   "clases": [
    "611111",
@@ -354,6 +516,12 @@
   "nota": "«Kínder» puede referirse a escuelas de preescolar privadas o a guarderías públicas; por eso incluí ambas clases juntas.",
   "texto": "kínder"
  },
+ "23bdc8722dee25cbfd461312": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto indica un lugar, no un giro. Dime qué tipo de negocio buscas en esa esquina, por ejemplo tienda, puesto de tacos o periódicos.",
+  "texto": "en la esquina"
+ },
  "246239a9d8a43f20842294d5": {
   "clases": [
    "812210"
@@ -361,6 +529,18 @@
   "estado": "resuelto",
   "nota": "Buscas lavanderías o tintorerías, donde lavan y planchan la ropa por ti.",
   "texto": "donde me llevan la ropa a lavar"
+ },
+ "24c31b49eb030e14422ba8b6": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Escribiste una ubicación, no una actividad económica. Dime qué tipo de negocio buscas en Avenida Reforma, por ejemplo una tienda, un restaurante o una farmacia.",
+  "texto": "sobre avenida reforma"
+ },
+ "24eb6b14ce93353876315555": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«El fin de semana» es una expresión de tiempo, no nombra un giro o actividad económica. ¿Qué tipo de negocio buscas?",
+  "texto": "el fin de semana"
  },
  "2502ed998afe126da363f88d": {
   "clases": [
@@ -393,6 +573,14 @@
   "nota": "Buscas lugares donde velan a un difunto: eso corresponde a los servicios funerarios.",
   "texto": "donde velan a un difunto"
  },
+ "285409e2894a709d5bc3391e": {
+  "clases": [
+   "492110"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas servicios de mensajería y paquetería foránea, es decir, envíos a otros estados.",
+  "texto": "donde mandan paquetes a otro estado"
+ },
  "295ec0a4d712d53af3f71a2c": {
   "clases": [
    "812120",
@@ -409,6 +597,12 @@
   "estado": "resuelto",
   "nota": "Buscas lugares donde reparan calzado; te muestro esa clase de negocios.",
   "texto": "donde arreglan zapatos"
+ },
+ "2afd3e4bd18ad7d1c23ac419": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Muy barato» es un comentario sobre precio, no nombra un giro. Dime qué tipo de negocio buscas.",
+  "texto": "muy barato"
  },
  "2b07e56463ccf21715ca7a5f": {
   "clases": [],
@@ -468,6 +662,34 @@
   "nota": "«buenas tardes» es un saludo, no un giro. Escribe el tipo de negocio que buscas, por ejemplo tienda, farmacia o taller.",
   "texto": "buenas tardes"
  },
+ "2d65d72691a8309aa1caf2ba": {
+  "clases": [
+   "812310"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar donde se vela a un difunto, que corresponde a los servicios funerarios.",
+  "texto": "donde velan a un difunto"
+ },
+ "2dc781cb7c7fe146aeca11d9": {
+  "clases": [
+   "811430"
+  ],
+  "estado": "resuelto",
+  "nota": "Busco talleres de reparación de calzado, que es lo que pediste.",
+  "texto": "donde arreglan zapatos"
+ },
+ "2e4d97f45cdbc8959e315758": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«mañana» es una palabra de tiempo, no nombra una actividad económica. Escribe el giro que buscas, por ejemplo tienda de abarrotes o taller mecánico.",
+  "texto": "mañana"
+ },
+ "2e763d84bea6b2c752ecd1ef": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Tráfico pesado» describe un tipo de vehículos o tránsito, no una actividad económica concreta. ¿Buscas servicios de grúa, transporte de carga o administración de carreteras?",
+  "texto": "tráfico pesado"
+ },
  "2e851a459ef1c581619ffeb4": {
   "clases": [],
   "estado": "no_es_giro",
@@ -482,6 +704,12 @@
   "estado": "grupo",
   "nota": "Para análisis de sangre hay laboratorios médicos privados y públicos; te muestro ambos grupos.",
   "texto": "donde me hacen análisis de sangre"
+ },
+ "2f171180bb1e24b7b0c8c080": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«sábado» es un día de la semana, no un giro o actividad económica. ¿Qué tipo de negocio buscas?",
+  "texto": "sábado"
  },
  "2f39309e88c13a8dc8679ebd": {
   "clases": [],
@@ -508,6 +736,12 @@
   "estado": "resuelto",
   "nota": "Para instalar luz en tu casa necesitas un servicio de instalaciones eléctricas, que es lo que ofrecen estos negocios.",
   "texto": "quién me instala la luz en la casa"
+ },
+ "30128765432dcd21c91232f3": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Ese texto nombra un lugar emblemático de la Ciudad de México, no una actividad económica. Si buscas negocios de un giro concreto, escríbelo, por ejemplo restaurante o farmacia.",
+  "texto": "el ángel de la independencia"
  },
  "312014c77077c2778dd41da8": {
   "clases": [
@@ -537,6 +771,20 @@
   "estado": "no_es_giro",
   "nota": "«bonito» es un adjetivo, no nombra una actividad económica. Dime qué tipo de negocio buscas.",
   "texto": "bonito"
+ },
+ "328830c14ac2b3a289b9db43": {
+  "clases": [
+   "722519"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas lugares para desayunar tamales y atole; los negocios de esta clase son los que mejor encajan con ese tipo de servicio.",
+  "texto": "donde desayunar tamales y atole"
+ },
+ "329ea5c4072a05947f82557b": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Gracias a ti. Dime qué giro o negocio buscas para poder ayudarte.",
+  "texto": "gracias por todo"
  },
  "32c9456560c8b56c4f5de695": {
   "clases": [
@@ -575,6 +823,17 @@
   "nota": "El giro hotel abarca hoteles con y sin otros servicios integrados; se cuentan ambas clases juntas.",
   "texto": "hotel"
  },
+ "34d4ac276776844824c64b42": {
+  "clases": [
+   "623311",
+   "624121",
+   "623312",
+   "624122"
+  ],
+  "estado": "grupo",
+  "nota": "Hay varios tipos de lugares para el cuidado de personas mayores: residencias y centros de día, del sector privado y público. Puedo contarlos juntos o por separado.",
+  "texto": "donde cuidan a personas mayores"
+ },
  "351df066281d8339e62ae650": {
   "clases": [
    "624411",
@@ -592,11 +851,23 @@
   "nota": "Para comprar flores naturales, busca floristerías o tiendas de plantas y flores; aquí tienes ese giro.",
   "texto": "donde compro flores para regalar"
  },
+ "359f792cce92d38b79c17fae": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Esa frase no describe una actividad económica; dime qué tipo de negocio buscas, por ejemplo una florería o un salón de belleza.",
+  "texto": "lo más bonito del mundo"
+ },
  "367c9ee13114eeb5da96011c": {
   "clases": [],
   "estado": "no_es_giro",
   "nota": "«Por aquí» es una referencia de lugar, no un giro de negocio. Dime qué tipo de negocio buscas.",
   "texto": "por aquí"
+ },
+ "36c2b32ba2a450e0f401129c": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«grande» es un adjetivo y no nombra una actividad económica; indica qué giro buscas para poder ayudarte.",
+  "texto": "grande"
  },
  "36dd4cce8747d741b6046a7a": {
   "clases": [
@@ -643,6 +914,14 @@
   "nota": "Para hacerse análisis de sangre, los laboratorios médicos y de diagnóstico son el giro que buscas, tanto del sector privado como del público.",
   "texto": "donde me hacen análisis de sangre"
  },
+ "3ac9b222daa189cb66d53f34": {
+  "clases": [
+   "461150"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas que venden crema y queso; la clase de comercio al por menor de lácteos y embutidos (cremerías) lo cubre.",
+  "texto": "donde venden crema y queso"
+ },
  "3b6e75955687c1423b04cc16": {
   "clases": [],
   "estado": "no_es_giro",
@@ -654,6 +933,15 @@
   "estado": "no_es_giro",
   "nota": "Tu frase es una pregunta sobre la hora, no nombra un giro o negocio. Escribe el tipo de negocio que buscas, por ejemplo relojería.",
   "texto": "¿qué hora es?"
+ },
+ "3c79f3b2ecfe71752bb8166a": {
+  "clases": [
+   "713943",
+   "713944"
+  ],
+  "estado": "grupo",
+  "nota": "Un lugar para hacer ejercicio con pesas es un gimnasio; incluyo los del sector privado y los del público.",
+  "texto": "lugar para hacer ejercicio con pesas"
  },
  "3d214575894fddd6376f5d3a": {
   "clases": [
@@ -752,6 +1040,20 @@
   "nota": "Buscas una peluquería, pero ninguna de las clases candidatas corresponde a salones de belleza o peluquerías.",
   "texto": "peluqeria"
  },
+ "447b1ead73511dfe20e92b04": {
+  "clases": [],
+  "estado": "sin_resultado",
+  "nota": "Creo que quisiste escribir «fonda», pero ninguna de las clases candidatas corresponde a fondas o restaurantes. Intenta con otro término, como «restaurante» o «comida corrida».",
+  "texto": "fonsa"
+ },
+ "449e0bba390bbd8232f00a90": {
+  "clases": [
+   "466212"
+  ],
+  "estado": "resuelto",
+  "nota": "Encontré la clase de comercio al por menor de teléfonos y aparatos de comunicación, que incluye celulares y sus accesorios.",
+  "texto": "donde venden celulares y accesorios"
+ },
  "4542d6d14f950c4f05308b4b": {
   "clases": [
    "811219"
@@ -767,6 +1069,14 @@
   "estado": "resuelto",
   "nota": "Busco pollerías de menudeo, donde se vende pollo fresco por kilo al público.",
   "texto": "donde venden pollo fresco por kilo"
+ },
+ "45fb9cdaae8f26e98224670a": {
+  "clases": [
+   "522452"
+  ],
+  "estado": "resuelto",
+  "nota": "Empeñar una cadena de oro corresponde a las casas de empeño.",
+  "texto": "quiero empeñar una cadena de oro"
  },
  "47eaae152df2a7878a805f20": {
   "clases": [
@@ -817,6 +1127,12 @@
   "nota": "«Lejísimos» es un adjetivo y no nombra una actividad económica; ¿qué giro de negocio estás buscando?",
   "texto": "lejísimos"
  },
+ "4cbc3b8f66626fb34b21f535": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Más o menos» es una expresión suelta y no nombra ninguna actividad económica. Escribe el giro que buscas, por ejemplo tienda de abarrotes o farmacia.",
+  "texto": "más o menos"
+ },
  "4cd91713e0ad45c65bcfdf3e": {
   "clases": [],
   "estado": "no_es_giro",
@@ -855,6 +1171,14 @@
   "nota": "Son los talleres mecánicos y los lugares de cambio de aceite para autos; aquí se agrupan la reparación mecánica y la venta de aceites lubricantes.",
   "texto": "donde cambian el aceite del carro"
  },
+ "51adab688d6a2b5d16d1da1f": {
+  "clases": [
+   "541110"
+  ],
+  "estado": "resuelto",
+  "nota": "Para un divorcio lo indicado es un bufete jurídico, es decir, un despacho de abogados especializado.",
+  "texto": "necesito un abogado para un divorcio"
+ },
  "51b993bd38d43ceb5e4568a9": {
   "clases": [
    "722518"
@@ -877,6 +1201,14 @@
   "nota": "Tu texto es un comentario sobre precio y no nombra un giro; dime qué tipo de negocio buscas.",
   "texto": "muy caro"
  },
+ "551cbc8edeb551f7f3c6759c": {
+  "clases": [
+   "811192"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar donde lavan el carro: esa es la clase de lavado de automóviles.",
+  "texto": "donde me lavan el carro"
+ },
  "55d0480fa6cd999e5190e420": {
   "clases": [
    "611631"
@@ -891,6 +1223,14 @@
   "nota": "Talachería es un taller de reparación, y ninguna de las clases candidatas corresponde a ese giro.",
   "texto": "talachería"
  },
+ "5886da02ed132911249337df": {
+  "clases": [
+   "531113"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar para rentar un salón para fiesta infantil; te muestro los negocios de alquiler de salones para fiestas.",
+  "texto": "donde renta salón para una fiesta infantil"
+ },
  "588afaef8ae3c87dfa45a7a6": {
   "clases": [
    "484210",
@@ -899,6 +1239,30 @@
   "estado": "grupo",
   "nota": "Para cambiarte de casa lo más práctico es contratar un servicio de mudanzas; si prefieres manejar tú mismo, puedes rentar un camión de carga sin chofer.",
   "texto": "necesito un camión para cambiarme de casa"
+ },
+ "58b034a83eadc9a990f86d75": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Buena onda» es una expresión de saludo o un adjetivo, no nombra una actividad económica. Escribe el giro que buscas, por ejemplo restaurante, boliche o taller.",
+  "texto": "buena onda"
+ },
+ "5a6cc4c16e60e4354b211d46": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje es una despedida, no un giro de negocio. Escribe la actividad que buscas, por ejemplo una tienda o un servicio.",
+  "texto": "nos vemos luego"
+ },
+ "5ae4bf12af8cc8abd4516c30": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Adiós» es un saludo de despedida, no un giro o actividad económica. Escribe el tipo de negocio que buscas.",
+  "texto": "adiós"
+ },
+ "5b10d3d52796895914a31168": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu frase describe el clima, pero no nombra un giro o actividad económica. Si buscas negocios de aire acondicionado o refrigeración, escríbelo así.",
+  "texto": "hace mucho calor"
  },
  "5b81fc5fbe4e0c4070956cbf": {
   "clases": [
@@ -909,6 +1273,39 @@
   "nota": "Buscas talleres que pintan y reparan la carrocería de autos; te muestro hojalatería y pintura junto con reparación de carrocería.",
   "texto": "donde pintan y arreglan la carrocería"
  },
+ "5dcc9d9dbd5a7f91158d8c6b": {
+  "clases": [
+   "624411",
+   "624412"
+  ],
+  "estado": "grupo",
+  "nota": "Busco guarderías para bebés; las del sector privado y las del público forman este giro.",
+  "texto": "guardería para bebés"
+ },
+ "5e98f7c2728ac6f1f507137b": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto es un saludo, no un giro de negocio. Dime qué tipo de negocio buscas, por ejemplo una farmacia o un hotel.",
+  "texto": "buenas tardes"
+ },
+ "5ee4f19e487bc96e6a550f31": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Buenos días» es un saludo, no nombra una actividad económica. Dime qué tipo de negocio buscas.",
+  "texto": "buenos días"
+ },
+ "5f01f09f7c610c635377a1f8": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Bosque de Chapultepec» es un lugar, no una actividad económica. Escribe el giro que buscas, por ejemplo parques de diversiones o jardines botánicos.",
+  "texto": "Bosque de Chapultepec"
+ },
+ "5f0a22599bc838aef95f119e": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto indica un momento del día, no una actividad económica. Dime qué tipo de negocio buscas.",
+  "texto": "ayer en la tarde"
+ },
  "611a3b663e0cd5eeb371bae9": {
   "clases": [
    "463113",
@@ -917,6 +1314,12 @@
   "estado": "grupo",
   "nota": "Buscas tiendas que venden hilos y botones, normalmente de mercería; también incluí comercios de telas por si la mercería está junto a ellos.",
   "texto": "donde venden hilos y botones"
+ },
+ "617367de9faa9d4a5d81da3c": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje es un saludo y no nombra una actividad económica. Dime qué tipo de negocio buscas, por ejemplo una tienda, un restaurante o un taller.",
+  "texto": "hola"
  },
  "61823a34a1f3911df1738606": {
   "clases": [],
@@ -941,6 +1344,20 @@
   "estado": "no_es_giro",
   "nota": "Ese texto es una despedida y no nombra una actividad económica; escribe el giro que buscas, por ejemplo una tienda o un servicio.",
   "texto": "nos vemos luego"
+ },
+ "62eff2ea70f82319d409133f": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Rumbo al centro» es una dirección, no un giro de negocio. Dime qué tipo de negocio buscas en el centro.",
+  "texto": "rumbo al centro"
+ },
+ "63fdaf4b1e12c93e756cf4a8": {
+  "clases": [
+   "311812"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas panaderías que vendan pan dulce para llevar; la clase de panificación tradicional agrupa esos negocios.",
+  "texto": "donde venden pan dulce para llevar"
  },
  "642ffd745f8d9ab5545995d4": {
   "clases": [
@@ -972,6 +1389,14 @@
   "nota": "No identifico una actividad económica en el texto; ¿qué tipo de negocio buscas?",
   "texto": "xyz qwk"
  },
+ "653c185e5c9f055b55d15432": {
+  "clases": [
+   "812110"
+  ],
+  "estado": "resuelto",
+  "nota": "Los cortes de pelo se hacen en peluquerías y salones de belleza; aquí tienes ese giro.",
+  "texto": "donde hacen cortes de pelo para niños"
+ },
  "654a47d96aede8fede8ba73b": {
   "clases": [
    "466410"
@@ -994,6 +1419,14 @@
   "nota": "«Sin tráfico» describe una situación de la vía, no un giro de negocio. ¿Buscas algún tipo de transporte o servicio en particular?",
   "texto": "sin tráfico"
  },
+ "65e5b7e958d115f6410689e8": {
+  "clases": [
+   "812110"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas peluquerías; tomé «peluqeria» como «peluquería» y elegí salones de belleza y peluquerías.",
+  "texto": "peluqeria"
+ },
  "6674a8bd56acb31d9c31a3a9": {
   "clases": [
    "238320"
@@ -1015,6 +1448,18 @@
   "estado": "no_es_giro",
   "nota": "«mañana» es una palabra de tiempo, no nombra una actividad económica. ¿Podrías decirme qué tipo de negocio buscas?",
   "texto": "mañana"
+ },
+ "675d08a82dab9aaa9865775c": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "No veo una actividad económica en tu texto. Dime qué tipo de negocio buscas, por ejemplo una tienda, un taller o un restaurante.",
+  "texto": "enfrente de mi casa"
+ },
+ "67a035bfc56352d932a70549": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«ahorita» es una expresión de tiempo, no nombra una actividad económica. Dime qué tipo de negocio buscas.",
+  "texto": "ahorita"
  },
  "67dd177d8b8a4f8a94362e1c": {
   "clases": [
@@ -1048,6 +1493,17 @@
   "nota": "Encontré la clase de agencias de viajes que corresponde a lo que buscas.",
   "texto": "agencia de viajes"
  },
+ "698f295cc0b63b05cdfc40b2": {
+  "clases": [
+   "485114",
+   "485115",
+   "485113",
+   "485111"
+  ],
+  "estado": "grupo",
+  "nota": "«Cerca del metro» puede referirse a varios tipos de transporte colectivo; te muestro las clases de metro, Metrobús, trolebús/tren ligero y autobuses.",
+  "texto": "cerca del metro"
+ },
  "6b21f7879f40281dec7ceddf": {
   "clases": [
    "468212"
@@ -1065,6 +1521,14 @@
   "nota": "Buscas tiendas que vendan refrescos y botanas; te muestro los negocios de bebidas no alcohólicas y de botanas al menor.",
   "texto": "donde venden refrescos y botanas"
  },
+ "6be17bc82d07bcb5b3c9c74a": {
+  "clases": [
+   "466111"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas de muebles para el hogar, donde puedes comprar camas y sillones.",
+  "texto": "donde compro una cama o un sillón"
+ },
  "6c5b0a77b34a9eb1b703d625": {
   "clases": [],
   "estado": "no_es_giro",
@@ -1078,6 +1542,15 @@
   "estado": "resuelto",
   "nota": "Las copias de llaves se hacen en cerrajerías, así que mostraré esa clase.",
   "texto": "donde sacan copias de llaves"
+ },
+ "6d66baebfc2e4c8bd6b415cf": {
+  "clases": [
+   "722518",
+   "722511"
+  ],
+  "estado": "grupo",
+  "nota": "Comida corrida barata se sirve en fondas y restaurantes de comida corrida; incluyo ambas clases para que veas esos negocios.",
+  "texto": "donde compro comida corrida barata"
  },
  "6d8a78a9d931a5dff0eca8d8": {
   "clases": [
@@ -1104,6 +1577,14 @@
   "estado": "grupo",
   "nota": "Buscas tiendas que venden peces y peceras: la pescadería o mariscos para pescado, la tienda de mascotas con acuario para peceras y criaderos de peces para ornato.",
   "texto": "donde venden peces y peceras"
+ },
+ "6f62341468bcf30756ef9374": {
+  "clases": [
+   "722514"
+  ],
+  "estado": "resuelto",
+  "nota": "Creo que buscas taquerías o tortillerías de tacos; por eso elegí los restaurantes de tacos y tortas.",
+  "texto": "tacso"
  },
  "6f8d5abe40fa4d0418576648": {
   "clases": [],
@@ -1170,6 +1651,14 @@
   "estado": "resuelto",
   "nota": "«Materias primas» corresponde al comercio al por mayor de otras materias primas para otras industrias.",
   "texto": "materias primas"
+ },
+ "7339f790c9e6e34fe884a2d9": {
+  "clases": [
+   "722412"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar para tomar cerveza con amigos, así que el giro corresponde a bares, cantinas y similares.",
+  "texto": "lugar para tomar cerveza con amigos"
  },
  "772ecadc4d15ffeb76823e2c": {
   "clases": [
@@ -1241,6 +1730,12 @@
   "nota": "Hay varias lecturas posibles: ¿buscas negocios cerca de una estación de metro, de trolebús o de Metrobús? Dime cuál te interesa para afinar la búsqueda.",
   "texto": "a dos cuadras del metro"
  },
+ "79b87f3323b91af69545c105": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«sin tráfico» no nombra un giro o actividad económica; escribe el tipo de negocio que buscas, por ejemplo, transporte o servicios de carreteras.",
+  "texto": "sin tráfico"
+ },
  "7a19eb2deccb387abb283a46": {
   "clases": [
    "463111"
@@ -1249,6 +1744,15 @@
   "nota": "Busqué tiendas que venden telas al menudeo, por metro; la clase 463111 corresponde a eso.",
   "texto": "donde venden tela por metro"
  },
+ "7a5e2fd72c02f80428657d03": {
+  "clases": [
+   "532281",
+   "463214"
+  ],
+  "estado": "grupo",
+  "nota": "Hay dos tipos de negocio para vestidos de fiesta: los que los rentan (alquiler de prendas) y los que los venden (comercio de vestidos). Elige el que buscas.",
+  "texto": "donde rentan vestidos de fiesta"
+ },
  "7aefaf81ee0335ccd1a78317": {
   "clases": [
    "812110"
@@ -1256,6 +1760,37 @@
   "estado": "resuelto",
   "nota": "Buscas un lugar donde cortan el cabello, y para niños. Esa actividad corresponde a peluquerías y salones de belleza.",
   "texto": "donde hacen cortes de pelo para niños"
+ },
+ "7c50b2a121f7087857dba6fc": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "No encontré una actividad económica en tu texto. Describe el giro que buscas, por ejemplo tienda, taller o restaurante.",
+  "texto": "muy caro"
+ },
+ "7cf94532d8d69e410f4a102a": {
+  "clases": [
+   "611621"
+  ],
+  "estado": "resuelto",
+  "nota": "Busco clases de guitarra para niños; la clase más cercana es la de escuelas de arte del sector privado.",
+  "texto": "clases de guitarra para niños"
+ },
+ "7d2bf651c7d05f07c3c6b0f5": {
+  "clases": [
+   "722515"
+  ],
+  "estado": "resuelto",
+  "nota": "Para tomar café, la clase que mejor corresponde son las cafeterías y similares.",
+  "texto": "un lugar para tomar un café"
+ },
+ "7de62c1da008988dbfd3023f": {
+  "clases": [
+   "624411",
+   "624412"
+  ],
+  "estado": "grupo",
+  "nota": "Buscas guarderías, tanto privadas como públicas, donde dejar a tu hijo mientras trabajas.",
+  "texto": "donde dejo a mi hijo mientras trabajo"
  },
  "7e336e43652c0b42855f402f": {
   "clases": [],
@@ -1291,6 +1826,14 @@
   "nota": "Buscas un servicio de control de plagas para fumigar tu casa contra cucarachas.",
   "texto": "quien me fumiga la casa contra cucarachas"
  },
+ "80bccf9646346258abc902f3": {
+  "clases": [
+   "812210"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas lavanderías y tintorerías, donde lavan y planchan la ropa.",
+  "texto": "donde lavan y planchan ropa"
+ },
  "819a3c889e384b3295a468c7": {
   "clases": [
    "238221"
@@ -1298,6 +1841,28 @@
   "estado": "resuelto",
   "nota": "Para arreglar fugas de agua lo más común son los negocios de instalaciones hidrosanitarias, es decir, plomería.",
   "texto": "donde arreglan fugas de agua"
+ },
+ "81db981d5483a2b270ed47ca": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu pregunta es sobre la hora, no sobre un giro de negocio. Dime qué tipo de negocio buscas, por ejemplo una relojería.",
+  "texto": "¿qué hora es?"
+ },
+ "8273a490cdbeab202367325b": {
+  "clases": [
+   "811211"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas talleres que reparan consolas de videojuegos; esa actividad corresponde a la reparación de equipo electrónico de uso doméstico.",
+  "texto": "donde arreglan consolas de videojuegos"
+ },
+ "829a9df20ca6d7a09342fc4c": {
+  "clases": [
+   "465212"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas que vendan juguetes al público, y eso corresponde al comercio al por menor de juguetes.",
+  "texto": "donde venden juguetes para niños"
  },
  "82d467159e55221b41de89ea": {
   "clases": [
@@ -1327,11 +1892,27 @@
   "nota": "Tu texto describe el clima, pero no menciona un giro o negocio concreto. ¿Qué tipo de negocio buscas?",
   "texto": "hace mucho calor"
  },
+ "83c36d13775f4008a07ad0bc": {
+  "clases": [
+   "484210"
+  ],
+  "estado": "resuelto",
+  "nota": "Para cambiarte de casa lo que buscas es un servicio de mudanzas, que incluye el camión con chofer y el personal para cargar.",
+  "texto": "necesito un camión para cambiarme de casa"
+ },
  "83c6e35cb7f57939cd510000": {
   "clases": [],
   "estado": "no_es_giro",
   "nota": "Tu mensaje es una pregunta sobre la hora, no nombra un giro de negocio. Dime qué tipo de negocio buscas, por ejemplo relojería o joyería.",
   "texto": "¿qué hora es?"
+ },
+ "83cc6c46e7c4be240ebf0e7e": {
+  "clases": [
+   "463111"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas de telas al por menor, donde se venden por metro.",
+  "texto": "donde venden tela por metro"
  },
  "848261a9026fbaccebbfc49a": {
   "clases": [
@@ -1347,6 +1928,12 @@
   "nota": "«A la vuelta» indica una ubicación, no una actividad económica. Dime qué tipo de negocio buscas.",
   "texto": "a la vuelta"
  },
+ "85a08264068885a488a934a3": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Gracias por escribir. Dime qué giro o tipo de negocio buscas en la Ciudad de México para ayudarte.",
+  "texto": "muchas gracias"
+ },
  "866d69d669c2a9429ed29075": {
   "clases": [
    "812990"
@@ -1354,6 +1941,14 @@
   "estado": "resuelto",
   "nota": "Los tatuajes suelen agruparse en Otros servicios personales, así que esa es la clase que mejor corresponde a lo que buscas.",
   "texto": "donde me hacen un tatuaje"
+ },
+ "86840621060975070828c999": {
+  "clases": [
+   "466312"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas que venden flores naturales; esa es la clase que corresponde.",
+  "texto": "donde venden flores para regalar"
  },
  "868505be5cccdff12db5c3ee": {
   "clases": [],
@@ -1393,6 +1988,22 @@
   "nota": "Tapicería puede referirse a muebles del hogar o a vestiduras de automóviles; ambas clases de servicio se incluyen juntas.",
   "texto": "tapicería"
  },
+ "898c5b777a0c0ffcccb20be0": {
+  "clases": [
+   "465313"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas el comercio de venta al público de periódicos y revistas, así que te muestro los puestos y tiendas de ese giro.",
+  "texto": "donde venden periódicos y revistas"
+ },
+ "8a5b13cc3861a3408c28488c": {
+  "clases": [
+   "722514"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas lugares donde preparan tacos al pastor; te muestro los restaurantes de tacos y tortas.",
+  "texto": "donde comer tacos al pastor"
+ },
  "8aaf78c85977706d42464994": {
   "clases": [],
   "estado": "no_es_giro",
@@ -1430,11 +2041,29 @@
   "nota": "Buscas lugares que venden jugos y licuados; los encontré en cafeterías y refresquerías, y en tiendas de bebidas no alcohólicas.",
   "texto": "donde venden jugos y licuados"
  },
+ "8f50479b5aeda5279331d89f": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje pregunta por un precio, pero no indica qué giro o negocio buscas. Dime qué tipo de negocio te interesa.",
+  "texto": "¿cuánto cuesta?"
+ },
+ "8f808e0b1b47fc3e129beebe": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Pasado mañana» es una expresión de tiempo, no una actividad económica; escribe el giro que buscas, como tienda, farmacia o taller.",
+  "texto": "pasado mañana"
+ },
  "8fb5f96158637cbe329f9c29": {
   "clases": [],
   "estado": "no_es_giro",
   "nota": "La Narvarte es una colonia de la Ciudad de México, no una actividad económica. Escribe el giro que buscas, por ejemplo tiendas, farmacias o paleterías, y te ayudo a encontrarlos.",
   "texto": "la narvarte"
+ },
+ "8fc0de5903fa0b8f28fe5ff8": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Hace diez minutos» es una expresión de tiempo, no nombra una actividad económica. ¿Qué tipo de negocio buscas?",
+  "texto": "hace diez minutos"
  },
  "9132d4ec305b26287163372f": {
   "clases": [
@@ -1457,6 +2086,14 @@
   "estado": "resuelto",
   "nota": "Bosque de Chapultepec corresponde a un parque público; se eligió la clase de parques temáticos y de diversiones del sector público, la de mayor afinidad con el nombre.",
   "texto": "Bosque de Chapultepec"
+ },
+ "947ed062380c6d8e09191993": {
+  "clases": [
+   "811499"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un taller de reparación de relojes de pulso; la clase de reparación de artículos personales los agrupa.",
+  "texto": "donde arreglan relojes de pulso"
  },
  "948b879d4fa4353ec3677e59": {
   "clases": [],
@@ -1488,6 +2125,31 @@
   "nota": "Quieres empeñar una cadena de oro; estos son los negocios de casas de empeño de la CDMX.",
   "texto": "quiero empeñar una cadena de oro"
  },
+ "95b5bd81f8a1bfe268861fef": {
+  "clases": [
+   "812110"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un salón de belleza o estética donde te hagan las uñas; te muestro esos negocios.",
+  "texto": "donde me hago las uñas"
+ },
+ "95c8ee050dac976115d52ab9": {
+  "clases": [
+   "461213",
+   "461190"
+  ],
+  "estado": "grupo",
+  "nota": "Buscas tiendas que vendan refrescos y botanas al menudeo; esas son dos clases de comercio al por menor que juntas cubren el giro.",
+  "texto": "donde venden refrescos y botanas"
+ },
+ "963afe01c54d5f8f4a55da73": {
+  "clases": [
+   "541211"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas despachos que llevan la contabilidad de personas o empresas; esa es la clase de servicios de contabilidad y auditoría.",
+  "texto": "donde me llevan la contabilidad"
+ },
  "974962603dc7a56596e3e056": {
   "clases": [
    "315225"
@@ -1503,6 +2165,14 @@
   "estado": "resuelto",
   "nota": "Interpreté «tamals» como «tamales»; corresponde a la preparación de alimentos para consumo inmediato.",
   "texto": "tamals"
+ },
+ "985889bc321f6e081ab0f726": {
+  "clases": [
+   "811119"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas talleres que revisen y reparen frenos de automóviles; la clase de reparaciones mecánicas de automóviles es la que mejor corresponde.",
+  "texto": "donde revisan los frenos del coche"
  },
  "9aac80c9c97169439dba4735": {
   "clases": [],
@@ -1529,6 +2199,20 @@
   "estado": "no_es_giro",
   "nota": "Tu frase es un comentario y no nombra una actividad económica; si buscas un tipo de negocio, dime cuál.",
   "texto": "es muy bonito"
+ },
+ "9c85ad86e485c42b3e29100e": {
+  "clases": [
+   "463214"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas de vestidos de novia; esa es la categoría de comercio al por menor que corresponde.",
+  "texto": "donde venden vestidos de novia"
+ },
+ "9ecd5cb9ff696d8b743176f9": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto es un saludo y no nombra un giro o actividad económica. Escribe el tipo de negocio que buscas, por ejemplo una tienda, un restaurante o un consultorio.",
+  "texto": "¿cómo estás?"
  },
  "9f3bd738c5c268d8743bdc29": {
   "clases": [
@@ -1583,6 +2267,15 @@
   "nota": "Buscas lavado de autos; esta clase agrupa los autolavados y lavados de vehículos.",
   "texto": "donde me lavan el carro"
  },
+ "a11dc7cbdf4e854d79eb0cc1": {
+  "clases": [
+   "541120",
+   "541190"
+  ],
+  "estado": "grupo",
+  "nota": "Los trámites de notaría se hacen en notarías públicas y en gestorías o servicios de apoyo para trámites legales; te muestro ambos.",
+  "texto": "donde hacen trámites de notaría"
+ },
  "a21dcaeeae103500f05c206e": {
   "clases": [
    "466312"
@@ -1590,6 +2283,23 @@
   "estado": "resuelto",
   "nota": "Busqué florerías, es decir, negocios que venden plantas y flores naturales.",
   "texto": "florería"
+ },
+ "a24d500e41138378217fafe1": {
+  "clases": [
+   "621511",
+   "621512"
+  ],
+  "estado": "grupo",
+  "nota": "Los análisis de sangre se hacen en laboratorios médicos, del sector privado o del público; te muestro ambos.",
+  "texto": "donde me hacen análisis de sangre"
+ },
+ "a26b847c1353323bd197792a": {
+  "clases": [
+   "466312"
+  ],
+  "estado": "resuelto",
+  "nota": "Los negocios que venden plantas naturales para el jardín corresponden a la clase de plantas y flores naturales.",
+  "texto": "donde venden plantas para el jardín"
  },
  "a33fd7fb153632c914baa2fb": {
   "clases": [],
@@ -1605,6 +2315,31 @@
   "estado": "grupo",
   "nota": "Buscas un lugar para tomar cerveza con amigos, así que te muestro bares, cantinas y centros nocturnos.",
   "texto": "lugar para tomar cerveza con amigos"
+ },
+ "a3ef05802ca5a5cccb49747c": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto indica un lugar o una referencia, pero no un giro. Dime qué tipo de negocio buscas, por ejemplo una tienda, un restaurante o un taller.",
+  "texto": "por aquí"
+ },
+ "a3f82c460f262d677f39343a": {
+  "clases": [
+   "323119",
+   "541430",
+   "541890"
+  ],
+  "estado": "grupo",
+  "nota": "Para tarjetas de presentación encontré varios tipos de negocio que suelen hacerlas: imprentas, diseño gráfico y servicios de publicidad.",
+  "texto": "donde mandan a imprimir tarjetas de presentación"
+ },
+ "a419cd09f5fd3a69c5ea589d": {
+  "clases": [
+   "621511",
+   "621512"
+  ],
+  "estado": "grupo",
+  "nota": "Una radiografía se hace en un laboratorio de diagnóstico médico; te muestro los del sector privado y los del público.",
+  "texto": "donde me sacan una radiografía"
  },
  "a478a02c0f9e0e7cbeb2ca33": {
   "clases": [],
@@ -1626,6 +2361,14 @@
   "estado": "no_es_giro",
   "nota": "«gracias» es un saludo, no nombra una actividad económica. Dime qué giro buscas, por ejemplo tiendas de abarrotes o papelerías.",
   "texto": "gracias"
+ },
+ "a4f32e9d6557834f08fc9a49": {
+  "clases": [
+   "467113"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas donde venden pintura para paredes; corresponde al comercio al por menor de pintura.",
+  "texto": "donde venden pintura para paredes"
  },
  "a582b0b6f9b830b2a0a1353b": {
   "clases": [
@@ -1668,6 +2411,12 @@
   "nota": "«Hace diez minutos» es una referencia de tiempo, no un giro de negocio. Dime qué tipo de negocio buscas.",
   "texto": "hace diez minutos"
  },
+ "a77e1bd57fc587b4cba956c1": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "El texto que escribiste no parece nombrar una actividad económica. ¿Podrías decirme qué tipo de negocio buscas?",
+  "texto": "xyz qwk"
+ },
  "a79a185567b882d5798b4306": {
   "clases": [
    "812210"
@@ -1702,6 +2451,14 @@
   "nota": "¿Buscas un lugar donde ver películas (salas de cine) o una productora cinematográfica? Dime cuál para mostrarte los negocios correctos.",
   "texto": "cine"
  },
+ "a8a5bd2c70f5944200b1c9b1": {
+  "clases": [
+   "812110"
+  ],
+  "estado": "resuelto",
+  "nota": "Lo más probable es que busques una peluquería o barbería; esta clase reúne esos negocios.",
+  "texto": "lugar para cortarse el pelo"
+ },
  "a8e3926470cdfcc80b053be9": {
   "clases": [
    "812210"
@@ -1719,6 +2476,12 @@
   "nota": "Buscas un lugar donde dejar a tu hijo mientras trabajas, así que te muestro las guarderías del sector privado y público.",
   "texto": "donde dejo a mi hijo mientras trabajo"
  },
+ "a911e15fe4e3d8bf962baf04": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "No veo una actividad económica en tu texto; dime qué tipo de negocio buscas en la colonia Del Valle.",
+  "texto": "la colonia del valle"
+ },
  "a91c37fa235c6e320b49bd44": {
   "clases": [
    "621211",
@@ -1728,6 +2491,14 @@
   "nota": "Buscas consultorios dentales, tanto del sector privado como del público.",
   "texto": "donde me atienden los dientes"
  },
+ "abcfc9cf20b2b8ad9a140263": {
+  "clases": [
+   "561432"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas negocios de acceso a computadoras con internet, como cafés internet o ciber; esa es la clase que corresponde.",
+  "texto": "donde rentan computadoras con internet"
+ },
  "abd55977e99963205e1b4bae": {
   "clases": [
    "812110"
@@ -1735,6 +2506,14 @@
   "estado": "resuelto",
   "nota": "Buscas salones de belleza donde se hacen uñas; esta clase cubre esos negocios.",
   "texto": "donde me hago las uñas"
+ },
+ "ac8c6d2eeaf949d809e972d3": {
+  "clases": [
+   "621320"
+  ],
+  "estado": "resuelto",
+  "nota": "Entendí «opitca» como «óptica». Te muestro los consultorios de optometría, que es la clase que mejor corresponde.",
+  "texto": "opitca"
  },
  "ad06fcc55fbbbb50223fe82f": {
   "clases": [],
@@ -1751,6 +2530,14 @@
   "estado": "ambiguo",
   "nota": "Hay varias lecturas: fotos tipo pasaporte en un estudio fotográfico (541920 o 812910), o en una oficina de trámites de pasaportes (931710). ¿Buscas un estudio de fotos o una oficina de pasaportes?",
   "texto": "donde me toman la foto para el pasaporte"
+ },
+ "ad6ce3f50cb386cece87bfb5": {
+  "clases": [
+   "238210"
+  ],
+  "estado": "resuelto",
+  "nota": "Para instalar luz en tu casa buscas un servicio de instalaciones eléctricas en construcciones.",
+  "texto": "quién me instala la luz en la casa"
  },
  "ad762b0f3e26483e97aa3c43": {
   "clases": [
@@ -1816,6 +2603,14 @@
   "nota": "Buscas ferreterías; esta clase agrupa las tiendas de ferretería y tlapalería.",
   "texto": "ferreteira"
  },
+ "b1df26f2e61c171475f5e8ad": {
+  "clases": [
+   "463310"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas dónde venden zapatos, así que te muestro las zapaterías y tiendas de calzado al por menor.",
+  "texto": "donde venden zapatos"
+ },
  "b1f7ae11f39b487f55755e30": {
   "clases": [],
   "estado": "no_es_giro",
@@ -1848,6 +2643,14 @@
   "estado": "grupo",
   "nota": "Buscas un lugar para hacer ejercicio con pesas; estos son gimnasios de sector privado y público.",
   "texto": "lugar para hacer ejercicio con pesas"
+ },
+ "b25e9553ba993d6767ad5827": {
+  "clases": [
+   "466410"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas de ropa usada, que corresponden al comercio al por menor de artículos usados.",
+  "texto": "donde venden ropa de segunda mano"
  },
  "b29573545e79180cbf970a88": {
   "clases": [
@@ -1921,6 +2724,12 @@
   "nota": "Buscas talleres que revisen y reparen frenos de automóviles, que suelen clasificarse como otras reparaciones mecánicas.",
   "texto": "donde revisan los frenos del coche"
  },
+ "b598505f3e949b868d7a527a": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«la Roma» es el nombre de una colonia, no una actividad económica. Escribe el giro que buscas, por ejemplo pizzerías o cerrajerías.",
+  "texto": "la Roma"
+ },
  "b5f15c324e59eb32ffb7f85a": {
   "clases": [
    "463212"
@@ -1928,6 +2737,14 @@
   "estado": "resuelto",
   "nota": "Busqué tiendas de ropa para bebé; esta clase corresponde a ese giro.",
   "texto": "donde venden ropa de bebé"
+ },
+ "b687cabf840f5d044756afb3": {
+  "clases": [
+   "811219"
+  ],
+  "estado": "resuelto",
+  "nota": "Busca talleres de reparación de celulares; esta clase agrupa la reparación de equipos electrónicos y de precisión, que incluye teléfonos celulares.",
+  "texto": "donde arreglan celulares"
  },
  "b6d578b4d14ef685c3095c4c": {
   "clases": [
@@ -1945,6 +2762,14 @@
   "nota": "Las copias de llaves se hacen en cerrajerías, así que busqué ese giro.",
   "texto": "donde sacan copias de llaves"
  },
+ "b6f331dd4b8111e8f4156647": {
+  "clases": [
+   "722518"
+  ],
+  "estado": "resuelto",
+  "nota": "Interpreté «cocina económica» como fonda o comida corrida para llevar, que es el giro más común con ese nombre.",
+  "texto": "cocina ecnomica"
+ },
  "b79eb44f5a72410fd017ca9e": {
   "clases": [
    "461150"
@@ -1952,6 +2777,14 @@
   "estado": "resuelto",
   "nota": "Busca una tienda de lácteos al por menor, como una cremería o lechería que venda crema y queso.",
   "texto": "donde venden crema y queso"
+ },
+ "b8ad6508b3255c881307f599": {
+  "clases": [
+   "811493"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas talleres donde componen o reparan bicicletas; te muestro esos negocios.",
+  "texto": "donde componen bicicletas"
  },
  "b8bd376d52ff590e1c7765bc": {
   "clases": [
@@ -1991,6 +2824,14 @@
   "estado": "resuelto",
   "nota": "Buscas lugares donde se rentan vestidos de fiesta; la clase de alquiler de prendas de vestir es la que corresponde.",
   "texto": "donde rentan vestidos de fiesta"
+ },
+ "bc030186261cd249d3e06fdc": {
+  "clases": [
+   "561710"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas servicios de control de plagas para fumigar tu casa contra cucarachas.",
+  "texto": "quien me fumiga la casa contra cucarachas"
  },
  "bc07d6a7f188c5f442f0acbf": {
   "clases": [
@@ -2048,6 +2889,12 @@
   "nota": "Joyería puede ser una tienda de venta al menudeo de joyas y relojes o un taller de orfebrería de metales y piedras preciosos; conviene mostrar ambos grupos.",
   "texto": "joyería"
  },
+ "c30a216349a1ec61dc60dbef": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Indicas una ubicación cercana al metro, pero no un giro. ¿Qué tipo de negocio buscas a dos cuadras del metro?",
+  "texto": "a dos cuadras del metro"
+ },
  "c4109ead9dfccc1f287d4e09": {
   "clases": [
    "812410"
@@ -2055,6 +2902,12 @@
   "estado": "resuelto",
   "nota": "Estacionamiento se refiere a los estacionamientos y pensiones para vehículos automotores.",
   "texto": "estacionamiento"
+ },
+ "c4f7ec69f595162e4b638ed0": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto parece una pregunta sobre ubicación, no nombra una actividad económica. Dime qué giro buscas, por ejemplo tacos o mudanzas.",
+  "texto": "¿dónde queda?"
  },
  "c59151e9487282f3824b4b92": {
   "clases": [],
@@ -2077,6 +2930,12 @@
   "estado": "resuelto",
   "nota": "Buscas un salón de belleza o peluquería, donde te pintan o tiñen el cabello.",
   "texto": "donde me pintan el pelo"
+ },
+ "c848cb07a4f95be559cb5ace": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«La Narvarte» es el nombre de una colonia, no una actividad económica. Escribe el giro que buscas, como tortillería o paletería.",
+  "texto": "la narvarte"
  },
  "c8624ffd46bce1a593fdc73f": {
   "clases": [
@@ -2131,6 +2990,14 @@
   "nota": "Buscas tiendas que vendan alimento para perros; te muestro los comercios de mascotas.",
   "texto": "donde me venden comida para el perro"
  },
+ "ca7d4bc16730d0d64bb07d62": {
+  "clases": [
+   "811491"
+  ],
+  "estado": "resuelto",
+  "nota": "Las copias de llaves se hacen en cerrajerías, así que esa es la clase que corresponde.",
+  "texto": "donde sacan copias de llaves"
+ },
  "caef6202d3c02c0808dd2c54": {
   "clases": [
    "467113"
@@ -2144,6 +3011,12 @@
   "estado": "no_es_giro",
   "nota": "«ahorita» es un adverbio de tiempo, no nombra un giro de negocio. ¿Qué tipo de negocio buscas?",
   "texto": "ahorita"
+ },
+ "cd1b42324e6194ae3a5c625d": {
+  "clases": [],
+  "estado": "sin_resultado",
+  "nota": "No encuentro una clase de negocios de tatuajes entre las opciones disponibles; prueba con otra forma de describir el giro.",
+  "texto": "donde me hacen un tatuaje"
  },
  "cd25e6d27d5d95691e2bf3e2": {
   "clases": [],
@@ -2208,6 +3081,22 @@
   "nota": "«Carísimo» es un adjetivo sobre precio, no nombra un giro de negocio. Dime qué tipo de negocio buscas.",
   "texto": "carísimo"
  },
+ "d0e83ff1ac19d6bbc6ca1845": {
+  "clases": [
+   "332320"
+  ],
+  "estado": "resuelto",
+  "nota": "Busco talleres que fabrican portones y rejas; la clase de productos de herrería es la que mejor corresponde.",
+  "texto": "donde hacen portones y rejas"
+ },
+ "d13ae36d8326f1d545e9f549": {
+  "clases": [
+   "467116"
+  ],
+  "estado": "resuelto",
+  "nota": "Busco tiendas al por menor de materiales para la construcción, como las de autoservicio especializadas.",
+  "texto": "donde compro materiales para construir"
+ },
  "d1a2e83b562b30f479665cf3": {
   "clases": [
    "467111"
@@ -2257,6 +3146,15 @@
   "estado": "resuelto",
   "nota": "Las clases de guitarra son de arte y música en escuelas privadas; el filtro para niños no cambia el giro.",
   "texto": "clases de guitarra para niños"
+ },
+ "d4d0f78705869fc1e94cab81": {
+  "clases": [
+   "811121",
+   "811129"
+  ],
+  "estado": "grupo",
+  "nota": "Pintura y reparación de carrocería de automóviles: juntas forman el giro de hojalatería y pintura con reparación de carrocería.",
+  "texto": "donde pintan y arreglan la carrocería"
  },
  "d5392187332a58ed8ed87939": {
   "clases": [
@@ -2336,6 +3234,12 @@
   "nota": "Tu mensaje es un agradecimiento y no nombra una actividad económica. Escribe el giro o negocio que buscas y te ayudo a encontrarlo.",
   "texto": "muchas gracias"
  },
+ "d976f7a57d9d08aefff6b23d": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«bonito» es un adjetivo y no nombra una actividad económica. ¿Qué tipo de negocio buscas?",
+  "texto": "bonito"
+ },
  "da68f103378e90c76c5c829d": {
   "clases": [],
   "estado": "no_es_giro",
@@ -2352,6 +3256,14 @@
   "estado": "grupo",
   "nota": "Buscas lugares que cuidan a personas mayores, tanto residencias como centros de día, del sector privado y público.",
   "texto": "donde cuidan a personas mayores"
+ },
+ "db918ced3ae4e90555af4e22": {
+  "clases": [
+   "461122"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas tiendas que vendan pollo fresco al menudeo, por kilo; te muestro los negocios de venta al por menor de carne de ave.",
+  "texto": "donde venden pollo fresco por kilo"
  },
  "dbc94f23c697c604710d22e7": {
   "clases": [
@@ -2376,11 +3288,37 @@
   "nota": "Interpreté «feretería» como ferretería y elegí el comercio al por menor de ferreterías y tlapalerías.",
   "texto": "feretería"
  },
+ "dc9d039d93d2537e2901a09c": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«rapidísimo» es un adjetivo, no un giro de negocio. Dime qué tipo de negocio buscas, por ejemplo paquetería o farmacia.",
+  "texto": "rapidísimo"
+ },
+ "dcaa3b676d80af90bb4ac196": {
+  "clases": [
+   "465911"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas comida para perros; eso corresponde al comercio de mascotas y sus accesorios.",
+  "texto": "donde me venden comida para el perro"
+ },
+ "dcacd674ddb6df00b2a772d1": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Está abierto» es una pregunta o frase sobre horario, no nombra un giro. Dime qué tipo de negocio buscas.",
+  "texto": "está abierto"
+ },
  "dcd311bb551a7c04b552e2da": {
   "clases": [],
   "estado": "no_es_giro",
   "nota": "«Enfrente de mi casa» indica un lugar, no una actividad económica. ¿Qué tipo de negocio buscas por esa zona?",
   "texto": "enfrente de mi casa"
+ },
+ "dd5910afc7aba784313a7b88": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "«Mucho calor» es una frase sobre el clima, no un giro de negocio. Si buscas servicios de aire acondicionado, escríbelo así.",
+  "texto": "mucho calor"
  },
  "dda14780541d9f1a35d0e71a": {
   "clases": [
@@ -2395,6 +3333,15 @@
   "estado": "no_es_giro",
   "nota": "«Barato» es un adjetivo, no un giro. Dime qué tipo de negocio buscas, por ejemplo ropa, farmacia o abarrotes.",
   "texto": "barato"
+ },
+ "debe37d71fe1431f32e6052d": {
+  "clases": [
+   "461123",
+   "465911"
+  ],
+  "estado": "grupo",
+  "nota": "Busco tiendas de pescados y mariscos y tiendas de mascotas que vendan peceras y accesorios de acuario.",
+  "texto": "donde venden peces y peceras"
  },
  "df4722378387ec860ff96bf1": {
   "clases": [
@@ -2420,6 +3367,15 @@
   "nota": "Buscas talleres de hojalatería y pintura de automóviles, que se encargan de pintar y reparar la carrocería.",
   "texto": "donde pintan y arreglan la carrocería"
  },
+ "e1e2209bec67a2a7dba6a3d0": {
+  "clases": [
+   "621211",
+   "621212"
+  ],
+  "estado": "grupo",
+  "nota": "Se trata de consultorios dentales; incluyo los del sector privado y los del público, que es donde te pueden sacar una muela.",
+  "texto": "donde me sacan una muela"
+ },
  "e1ec879c064186cca0602d06": {
   "clases": [
    "713950"
@@ -2436,6 +3392,14 @@
   "estado": "grupo",
   "nota": "Veo dos lecturas que juntas cubren el giro: tiendas de mascotas que venden peces y acuarios, y criaderos de peces de ornato. Si buscas solo las tiendas, dime y lo ajusto.",
   "texto": "donde venden peces y peceras"
+ },
+ "e252e80b4d9dda9aa5d9bff5": {
+  "clases": [
+   "541920"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar donde te tomen fotos para el pasaporte, que corresponde a los servicios de fotografía.",
+  "texto": "donde me toman la foto para el pasaporte"
  },
  "e27d8bbad7c4af967dea4b75": {
   "clases": [
@@ -2495,6 +3459,14 @@
   "estado": "no_es_giro",
   "nota": "Tu mensaje es un saludo y no nombra ningún giro de negocio. Escribe el tipo de negocio que buscas, por ejemplo una farmacia o una panadería.",
   "texto": "¿cómo estás?"
+ },
+ "e610e2a424896ae0bc470f37": {
+  "clases": [
+   "811219"
+  ],
+  "estado": "resuelto",
+  "nota": "Busco talleres que reparan pantallas de celulares, que corresponden a servicios de reparación de equipo electrónico.",
+  "texto": "donde arreglan la pantalla del celular"
  },
  "e6544edf8e50284bb5907e5f": {
   "clases": [
@@ -2604,6 +3576,23 @@
   "nota": "Busco negocios de fotocopiado e impresión de documentos; la clase de servicios de fotocopiado es la que mejor coincide con lo que pides.",
   "texto": "donde hacen copias e impresiones"
  },
+ "ee7b64c92315d3006c93ec07": {
+  "clases": [
+   "464121",
+   "621320"
+  ],
+  "estado": "grupo",
+  "nota": "Buscas lugares donde revisan la vista y venden lentes; eso corresponde a ópticas que venden lentes y a consultorios de optometría.",
+  "texto": "donde revisan la vista y venden lentes"
+ },
+ "ef4f8ec6e1023394bdf066aa": {
+  "clases": [
+   "238221"
+  ],
+  "estado": "resuelto",
+  "nota": "Para arreglar fugas de agua corresponde el giro de instalaciones hidrosanitarias y de gas, que incluye la plomería.",
+  "texto": "donde arreglan fugas de agua"
+ },
  "f017d859e11fb7b599bf7c28": {
   "clases": [],
   "estado": "no_es_giro",
@@ -2625,6 +3614,24 @@
   "estado": "resuelto",
   "nota": "Buscas panaderías que vendan pan dulce para llevar; la clase de panificación tradicional cubre ese giro.",
   "texto": "donde venden pan dulce para llevar"
+ },
+ "f32caf06b6a622937f4abbb6": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto indica una ubicación, pero no un giro o actividad. ¿Qué tipo de negocio buscas cerca de aquí?",
+  "texto": "a tres calles de aquí"
+ },
+ "f42893d2919bd2e6c4b76e8a": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu texto es un comentario, no una actividad económica. Escribe el giro que buscas, por ejemplo una tienda, un salón o una florería.",
+  "texto": "es muy bonito"
+ },
+ "f4ebc9d23c7e6b8c409e1a2f": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje es un saludo, no nombra un giro o actividad económica. Dime qué tipo de negocio buscas en la Ciudad de México.",
+  "texto": "hola, ¿qué tal?"
  },
  "f5191b3f9e4ab33a098ea183": {
   "clases": [
@@ -2673,6 +3680,14 @@
   "nota": "Interpreté «tacso» como tacos; la clase de restaurantes de tacos y tortas es la que corresponde.",
   "texto": "tacso"
  },
+ "f72c8c3cfe5879a31984965b": {
+  "clases": [
+   "812110"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas un lugar donde te pinten el pelo, es decir, una peluquería o salón de belleza.",
+  "texto": "donde me pintan el pelo"
+ },
  "f742b281596f7a0e0689742f": {
   "clases": [
    "463214"
@@ -2693,6 +3708,14 @@
   "estado": "ambiguo",
   "nota": "«Banco» admite varias lecturas: banca comercial, de desarrollo, central u otras instituciones financieras. ¿Qué tipo de banco buscas?",
   "texto": "banco"
+ },
+ "f7d3e3e304d97f401db8adfa": {
+  "clases": [
+   "532282"
+  ],
+  "estado": "resuelto",
+  "nota": "El giro que buscas es alquiler de mesas y sillas para eventos, así que te muestro esa categoría.",
+  "texto": "lugar que rente sillas y mesas para una fiesta"
  },
  "f94fef1fc3ee5ad805b418c7": {
   "clases": [],
@@ -2722,6 +3745,14 @@
   "nota": "Buscas salones de uñas o belleza, que pertenecen a la clase de salones y clínicas de belleza y peluquerías.",
   "texto": "donde me hago las uñas"
  },
+ "fae33480ae711a4de28d1e8c": {
+  "clases": [
+   "812210"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas lavanderías y tintorerías, donde llevan la ropa a lavar.",
+  "texto": "donde me llevan la ropa a lavar"
+ },
  "fb0747a07f8fd9b6f6b8862c": {
   "clases": [],
   "estado": "no_es_giro",
@@ -2737,5 +3768,27 @@
   "estado": "ambiguo",
   "nota": "«Tianguis» puede referirse a un mercado al aire libre o a una tienda de abarrotes o minisuper; ¿buscas puestos de mercado, tiendas de abarrotes o mayoristas de alimentos?",
   "texto": "tianguis"
+ },
+ "fcd974132e298e3ca04c0420": {
+  "clases": [
+   "811211"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas talleres que reparan televisores; la clase de reparación de equipo electrónico de uso doméstico es la que corresponde.",
+  "texto": "donde arreglan televisiones"
+ },
+ "fce771b41189fc4315553b97": {
+  "clases": [
+   "467111"
+  ],
+  "estado": "resuelto",
+  "nota": "Buscas ferreterías; te muestro los negocios de comercio al por menor de ferretería y tlapalería.",
+  "texto": "ferreteira"
+ },
+ "fe4fe2a4329c7d204eeb4717": {
+  "clases": [],
+  "estado": "no_es_giro",
+  "nota": "Tu mensaje es un saludo y no menciona un giro o actividad económica. Dime qué tipo de negocio buscas.",
+  "texto": "buenas noches"
  }
 }

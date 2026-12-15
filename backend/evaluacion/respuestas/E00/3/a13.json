@@ -1,0 +1,71 @@
+{
+ "clase": "respondio",
+ "texto": "En Benito Juárez, el 51.8 % de los establecimientos declara sitio web o correo electrónico: 12,547 de 24,200. Los datos son de la edición 2026-05 del DENUE, con fecha de corte 2026-05-20. Esta cifra mide lo que los negocios declararon al DENUE. No mide su presencia digital real, porque el DENUE no incluye redes sociales.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, count(*) total, count(*) filter (where tiene_presencia_digital) con_pd, round(100.0*count(*) filter (where tiene_presencia_digital)/count(*),1) pct from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Benito Ju%' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "total",
+    "con_pd",
+    "pct"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     "2026-05-20",
+     24200,
+     12547,
+     51.8
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 556
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, count(*) total, count(*) filter (where tiene_presencia_digital) con_pd, round(100.0*count(*) filter (where tiene_presencia_digital)/count(*),1) pct from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Benito Ju%' group by 1,2"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Benito Juárez, el 51.8 % de los establecimientos declara sitio web o correo electrónico: 12,547 de 24,200. Los datos son de la edición 2026-05 del DENUE, con fecha de corte 2026-05-20. Esta cifra mide lo que los negocios declararon al DENUE. No mide su presencia digital real, porque el DENUE no incluye redes sociales."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 377,
+    "tokens_cache_lectura": 22762,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006058,
+  "segundos": 4.16
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

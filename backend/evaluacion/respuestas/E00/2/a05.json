@@ -1,0 +1,135 @@
+{
+ "clase": "respondio",
+ "texto": "En Iztapalapa hay 1,787 establecimientos de la clase SCIAN «Restaurantes con servicio de preparación de tacos y tortas». Es lo más cercano a «taquerías» en el DENUE, que no tiene una clase solo para taquerías. Esa clase incluye también tortas y otros negocios parecidos.\n\nSi cuentas solo los negocios que tienen «TAQUER» en el nombre, salen 545.\n\nFuente: DENUE edición 2026-05, fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Iztapalapa' and (nombre_clase ilike '%taco%' or nombre ilike '%TAQUER%') group by 1,2 order by 3 desc limit 30",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas",
+     1787
+    ],
+    [
+     "722513",
+     "Restaurantes con servicio de preparación de antojitos",
+     18
+    ],
+    [
+     "461190",
+     "Comercio al por menor de otros alimentos",
+     1
+    ],
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+     1
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     1
+    ],
+    [
+     "722516",
+     "Restaurantes de autoservicio",
+     1
+    ],
+    [
+     "311830",
+     "Elaboración de tortillas de maíz y molienda de nixtamal",
+     1
+    ],
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     1
+    ],
+    [
+     "461121",
+     "Comercio al por menor de carnes rojas",
+     1
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 543
+  },
+  {
+   "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%TAQUER%') por_nombre from semantic.establecimiento where edicion='2026-05' and alcaldia='Iztapalapa'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "por_nombre"
+   ],
+   "filas": [
+    [
+     1787,
+     545
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 415
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and alcaldia ilike 'Iztapalapa' and (nombre_clase ilike '%taco%' or nombre ilike '%TAQUER%') group by 1,2 order by 3 desc limit 30"
+   },
+   "salida": {
+    "filas": 9
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%TAQUER%') por_nombre from semantic.establecimiento where edicion='2026-05' and alcaldia='Iztapalapa'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Iztapalapa hay 1,787 establecimientos de la clase SCIAN «Restaurantes con servicio de preparación de tacos y tortas». Es lo más cercano a «taquerías» en el DENUE, que no tiene una clase solo para taquerías. Esa clase incluye también tortas y otros negocios parecidos.\n\nSi cuentas solo los negocios que tienen «TAQUER» en el nombre, salen 545.\n\nFuente: DENUE edición 2026-05, fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 585,
+    "tokens_cache_lectura": 34215,
+    "tokens_cache_escritura": 685
+   }
+  ],
+  "dolares": 0.011,
+  "segundos": 8.76
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

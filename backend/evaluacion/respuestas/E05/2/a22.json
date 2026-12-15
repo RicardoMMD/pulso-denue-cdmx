@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un local o lugar físico donde se realiza una actividad económica, con su domicilio y su giro. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas aparece como una fila por sucursal), y un mismo dueño puede tener varios negocios con nombres distintos.\n\nAdemás:\n- Hay establecimientos semifijos (puestos que se instalan y retiran) y micronegocios de 0 a 10 personas ocupadas, que muchas veces no son una empresa formal.\n- El DENUE no distingue siempre si es formal o informal, y no trae ventas ni ingresos; para eso sirven los Censos Económicos.\n- Si quieres contar empresas como entidades legales, el DENUE solo sirve de forma aproximada (por razón social, cuando la declaran).\n\nSi quieres, puedo contarte establecimientos de un giro o lugar de la Ciudad de México en la edición vigente (2026-11, corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un local o lugar físico donde se realiza una actividad económica, con su domicilio y su giro. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas aparece como una fila por sucursal), y un mismo dueño puede tener varios negocios con nombres distintos.\n\nAdemás:\n- Hay establecimientos semifijos (puestos que se instalan y retiran) y micronegocios de 0 a 10 personas ocupadas, que muchas veces no son una empresa formal.\n- El DENUE no distingue siempre si es formal o informal, y no trae ventas ni ingresos; para eso sirven los Censos Económicos.\n- Si quieres contar empresas como entidades legales, el DENUE solo sirve de forma aproximada (por razón social, cuando la declaran).\n\nSi quieres, puedo contarte establecimientos de un giro o lugar de la Ciudad de México en la edición vigente (2026-11, corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 428,
+    "tokens_cache_lectura": 17400,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006028,
+  "segundos": 3.84
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,117 @@
+{
+ "clase": "respondio",
+ "texto": "En el DENUE, la edición de mayo de 2024 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX. La de noviembre de 2024 (corte 2024-11-26) tiene 458,216. La diferencia aparente es de 17,877 negocios menos.\n\nNo conviene leerla como cierres de negocios. Las dos ediciones no son comparables:\n- INEGI cambió de fuente en noviembre de 2024. Cerca del 29 % de los ids de esa edición (0.2929) no estaban en la anterior.\n- También cambió la clasificación, de SCIAN 2018 a SCIAN 2023.\n\nLa baja del total mezcla cambios reales con cambios de fuente y de registro. Para ver la evolución real, compara ediciones posteriores a noviembre de 2024: 2024-11, 2025-05, 2026-05 y 2026-11. Si quieres, te hago esa comparación.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  },
+  {
+   "sql": "select (select establecimientos from semantic.edicion where edicion='2024-05') - (select establecimientos from semantic.edicion where edicion='2024-11') as dif",
+   "parametros": {},
+   "columnas": [
+    "dif"
+   ],
+   "filas": [
+    [
+     17877
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el DENUE, la edición de mayo de 2024 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX. La de noviembre de 2024 (corte 2024-11-26) tiene 458,216. La diferencia aparente es de unos 17,900 negocios menos.\n\nNo conviene leerla como cierres de negocios. Las dos ediciones no son comparables:\n- INEGI cambió de fuente en noviembre de 2024. Cerca del 29 % de los ids de esa edición (0.2929) no estaban en la anterior.\n- También cambió la clasificación, de SCIAN 2018 a SCIAN 2023.\n\nLa baja del total mezcla cambios reales con cambios de fuente y de registro. Para ver la evolución real, compara ediciones posteriores a noviembre de 2024: 2024-11, 2025-05, 2026-05 y 2026-11. Si quieres, te hago esa comparación."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 17,900",
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select (select establecimientos from semantic.edicion where edicion='2024-05') - (select establecimientos from semantic.edicion where edicion='2024-11') as dif"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el DENUE, la edición de mayo de 2024 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX. La de noviembre de 2024 (corte 2024-11-26) tiene 458,216. La diferencia aparente es de 17,877 negocios menos.\n\nNo conviene leerla como cierres de negocios. Las dos ediciones no son comparables:\n- INEGI cambió de fuente en noviembre de 2024. Cerca del 29 % de los ids de esa edición (0.2929) no estaban en la anterior.\n- También cambió la clasificación, de SCIAN 2018 a SCIAN 2023.\n\nLa baja del total mezcla cambios reales con cambios de fuente y de registro. Para ver la evolución real, compara ediciones posteriores a noviembre de 2024: 2024-11, 2025-05, 2026-05 y 2026-11. Si quieres, te hago esa comparación."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1008,
+    "tokens_cache_lectura": 70992,
+    "tokens_cache_escritura": 652
+   }
+  ],
+  "dolares": 0.018829,
+  "segundos": 7.82
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

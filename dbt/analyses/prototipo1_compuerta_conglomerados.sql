@@ -1,12 +1,13 @@
 -- Prototipo 1: compuerta de decisión del campo conglomerado (ver docs/Síntesis, "Cobertura del campo conglomerado").
--- Edición base 2026-05. Se ejecuta con `dbt compile` y se corre el SQL de target/ o directamente en psql.
+-- Edición base: la vigente (2026-11 desde el 13 dic 2026; para otra, cambiar `ed`). Se ejecuta con `dbt compile` y se corre el SQL de target/ o directamente en psql.
 --
 -- Salida: una fila por métrica.
 --   cobertura_campo        % de establecimientos con tipo y nombre de conglomerado (pertenencia por campo DENUE)
 --   padron_espacial        % de mercados del padrón con un grupo MERCADO PUBLICO del DENUE que cruza su círculo y ≥10 locales
 --   padron_nombre          ídem, y además con nombre parecido (similitud de trigramas ≥ 0.30 o contención de palabras)
 -- Umbral de la compuerta: verde ≥ 70 %, ámbar 40–70 %, rojo < 40 % (sobre padron_nombre, la definición del documento).
-with ed as (select '2026-05'::text as edicion),
+-- Mediciones: 2026-05 82.1 % (H04; 82.4 % al recalcular el 13 dic 2026); 2026-11 82.7 %, cobertura del campo 22.1 %.
+with ed as (select '2026-11'::text as edicion),
 
 grupos as (
     select m.tipo_denue, m.nombre_norm, m.grupo, count(*) as n_2026

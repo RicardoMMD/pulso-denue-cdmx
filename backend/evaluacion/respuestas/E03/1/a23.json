@@ -1,0 +1,105 @@
+{
+ "clase": "respondio",
+ "texto": "Porque entre esas dos ediciones cambió la fuente de los datos, y la diferencia no refleja solo lo que pasó en los negocios:\n\n- **Cambio de fuente:** la edición 2024-11 (corte 2024-11-26) está marcada como no comparable con la anterior. El 29.29 % de sus ids son nuevos. En las ediciones siguientes ese porcentaje es de 2.92 % (2025-05), 2.09 % (2026-05) y 0.22 % (2026-11).\n- **Cambio de clasificador:** la edición 2024-05 (corte 2024-05-23) usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Por eso las clases no se pueden comparar directamente. Para comparar clases hay que usar la equivalencia a SCIAN 2023, que a veces es nula cuando una clase antigua se reparte en varias nuevas. A nivel de sector o macrosector sí se puede comparar.\n- **Totales:** la ciudad pasa de 476,093 a 458,216 establecimientos. Esa baja de 17,877 mezcla cambios reales con el cambio de fuente. No se debe presentar como cierres ni aperturas.\n\nDesde 2024-11 en adelante las ediciones sí son comparables entre sí.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     "SCIAN 2023",
+     true,
+     0.0292,
+     460762
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     "SCIAN 2023",
+     true,
+     0.0209,
+     462729
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     "SCIAN 2023",
+     true,
+     0.0022,
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque entre esas dos ediciones cambió la fuente de los datos, y la diferencia no refleja solo lo que pasó en los negocios:\n\n- **Cambio de fuente:** la edición 2024-11 (corte 2024-11-26) está marcada como no comparable con la anterior. El 29.29 % de sus ids son nuevos. En las ediciones siguientes ese porcentaje es de 2.92 % (2025-05), 2.09 % (2026-05) y 0.22 % (2026-11).\n- **Cambio de clasificador:** la edición 2024-05 (corte 2024-05-23) usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Por eso las clases no se pueden comparar directamente. Para comparar clases hay que usar la equivalencia a SCIAN 2023, que a veces es nula cuando una clase antigua se reparte en varias nuevas. A nivel de sector o macrosector sí se puede comparar.\n- **Totales:** la ciudad pasa de 476,093 a 458,216 establecimientos. Esa baja de 17,877 mezcla cambios reales con el cambio de fuente. No se debe presentar como cierres ni aperturas.\n\nDesde 2024-11 en adelante las ediciones sí son comparables entre sí."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 648,
+    "tokens_cache_lectura": 24756,
+    "tokens_cache_escritura": 490
+   }
+  ],
+  "dolares": 0.010193,
+  "segundos": 6.55
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

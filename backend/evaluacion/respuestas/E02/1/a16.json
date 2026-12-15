@@ -1,0 +1,129 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición vigente del DENUE (2026-11, corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026. Es la lectura más cercana a \"último año\".\n\nTen en cuenta que el DENUE registra altas, no aperturas reales. Hay otras cifras que dependen de lo que se compare:\n- Entre las ediciones 2026-05 y 2026-11 aparecen por primera vez 845 establecimientos, y 174 reaparecen.\n- La edición 2026-05 (corte 2026-05-20) tuvo 7,446 nuevos respecto de 2025-05.\n\nSi prefieres otra definición de \"último año\", dímelo y la calculo.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.nuevos, d.reaparecen, d.bajas from semantic.edicion e join (select edicion, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica group by edicion) d using(edicion) order by e.fecha_corte",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     133775,
+     0,
+     151652
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     10257,
+     496,
+     8207
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     7446,
+     2092,
+     7571
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     845,
+     174,
+     10
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 120
+  },
+  {
+   "sql": "select count(*) filter (where fecha_alta >= date '2025-12-01') alta_12m, count(*) filter (where es_nuevo_en_edicion) nuevos_ed, count(*) filter (where fecha_alta >= date '2025-12-01' and fecha_alta<=date '2026-11-30') x, max(fecha_alta) maxf from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "nuevos_ed",
+    "x",
+    "maxf"
+   ],
+   "filas": [
+    [
+     10627,
+     845,
+     10627,
+     "2026-11-01"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 373
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.nuevos, d.reaparecen, d.bajas from semantic.edicion e join (select edicion, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica group by edicion) d using(edicion) order by e.fecha_corte"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta >= date '2025-12-01') alta_12m, count(*) filter (where es_nuevo_en_edicion) nuevos_ed, count(*) filter (where fecha_alta >= date '2025-12-01' and fecha_alta<=date '2026-11-30') x, max(fecha_alta) maxf from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición vigente del DENUE (2026-11, corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026. Es la lectura más cercana a \"último año\".\n\nTen en cuenta que el DENUE registra altas, no aperturas reales. Hay otras cifras que dependen de lo que se compare:\n- Entre las ediciones 2026-05 y 2026-11 aparecen por primera vez 845 establecimientos, y 174 reaparecen.\n- La edición 2026-05 (corte 2026-05-20) tuvo 7,446 nuevos respecto de 2025-05.\n\nSi prefieres otra definición de \"último año\", dímelo y la calculo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1064,
+    "tokens_cache_lectura": 36124,
+    "tokens_cache_escritura": 1069
+   }
+  ],
+  "dolares": 0.016941,
+  "segundos": 9.68
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,304 @@
+{
+ "clase": "respondio",
+ "texto": "Prácticamente no: el comercio en Iztapalapa se mantuvo estable.\n\n- Edición 2026-05 (corte 2026-05-20): 46,955 establecimientos de comercio.\n- Edición 2026-11 (corte 2026-11-25, vigente): 47,015 establecimientos de comercio.\n- El cambio neto es de +60. Entraron 27 establecimientos nuevos y 33 que reaparecen con el mismo id. No hay bajas.\n\n¿Es confiable comparar? Sí, para 2026-11 contra 2026-05. El DENUE marca esa pareja como comparable: solo 0.22 % de los ids son nuevos y las dos ediciones usan SCIAN 2023. La excepción es 2024-11, que no es comparable con 2024-05: cambió de fuente y de SCIAN, y el 29 % de los ids eran nuevos. Si comparas contra 2024, el cambio mezcla crecimiento real con cambio de fuente.\n\nAun en las ediciones comparables, las altas y bajas reflejan lo que registra el DENUE, no necesariamente aperturas y cierres reales.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "007"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Comercio en Iztapalapa",
+   "texto": "El comercio casi no cambió frente a la edición anterior; las cifras detalladas van en la respuesta.",
+   "nota_cautela": "Las altas y bajas del DENUE no equivalen necesariamente a aperturas y cierres reales."
+  },
+  "seleccion": {
+   "scian": [
+    "43",
+    "46"
+   ]
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, es_vigente, comparable_con_anterior, proporcion_ids_nuevos from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "es_vigente",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     false,
+     null,
+     null
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     false,
+     0.2929
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     "SCIAN 2023",
+     false,
+     true,
+     0.0292
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     "SCIAN 2023",
+     false,
+     true,
+     0.0209
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     "SCIAN 2023",
+     true,
+     true,
+     0.0022
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 218
+  },
+  {
+   "sql": "select e.edicion, count(*) est from semantic.establecimiento e where cve_municipio='007' and cve_macrosector='comercio' and edicion in ('2026-05','2026-11') group by 1 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "est"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     46955
+    ],
+    [
+     "2026-11",
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 302
+  },
+  {
+   "sql": "select edicion, permanecen, nuevos, reaparecen, bajas, cambio_neto from semantic.dinamica where cve_municipio='007' and cve_macrosector='comercio' and edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     46955,
+     27,
+     33,
+     0,
+     60
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, es_vigente, comparable_con_anterior, proporcion_ids_nuevos from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, count(*) est from semantic.establecimiento e where cve_municipio='007' and cve_macrosector='comercio' and edicion in ('2026-05','2026-11') group by 1 order by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, permanecen, nuevos, reaparecen, bajas, cambio_neto from semantic.dinamica where cve_municipio='007' and cve_macrosector='comercio' and edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "Iztapalapa tiene {principal} establecimientos de comercio en la edición vigente, casi sin cambio frente a la anterior.",
+     "nota_cautela": "Las altas y bajas del DENUE no equivalen necesariamente a aperturas y cierres reales.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    },
+    "seleccion": {
+     "scian": [
+      "46"
+     ]
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "El comercio casi no cambió frente a la edición anterior; las cifras detalladas van en la respuesta.",
+     "nota_cautela": "Las altas y bajas del DENUE no equivalen necesariamente a aperturas y cierres reales."
+    },
+    "seleccion": {
+     "scian": [
+      "43",
+      "46"
+     ]
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Prácticamente no: el comercio en Iztapalapa se mantuvo estable.\n\n- Edición 2026-05 (corte 2026-05-20): 46,955 establecimientos de comercio.\n- Edición 2026-11 (corte 2026-11-25, vigente): 47,015 establecimientos de comercio.\n- El cambio neto es de +60. Entraron 27 establecimientos nuevos y 33 que reaparecen con el mismo id. No hay bajas.\n\n¿Es confiable comparar? Sí, para 2026-11 contra 2026-05. El DENUE marca esa pareja como comparable: solo 0.22 % de los ids son nuevos y las dos ediciones usan SCIAN 2023. La excepción es 2024-11, que no es comparable con 2024-05: cambió de fuente y de SCIAN, y el 29 % de los ids eran nuevos. Si comparas contra 2024, el cambio mezcla crecimiento real con cambio de fuente.\n\nAun en las ediciones comparables, las altas y bajas reflejan lo que registra el DENUE, no necesariamente aperturas y cierres reales."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1627,
+    "tokens_cache_lectura": 90712,
+    "tokens_cache_escritura": 2214
+   }
+  ],
+  "dolares": 0.0309,
+  "segundos": 13.88
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

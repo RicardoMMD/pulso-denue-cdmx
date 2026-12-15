@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de Norteamérica para clasificar las actividades económicas. Cada establecimiento del DENUE lleva un código que dice a qué se dedica.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), el nivel más detallado que uso aquí, por ejemplo \"restaurantes con servicio de preparación de alimentos a la carta\".\n\nDato útil sobre este portal: las ediciones desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018, así que para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023.\n\nSi quieres, dime un giro (por ejemplo \"fonda\" o \"tiendita\") y te digo a qué clase SCIAN corresponde y cuántos establecimientos hay.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usan INEGI y los países de Norteamérica para clasificar las actividades económicas. Cada establecimiento del DENUE lleva un código que dice a qué se dedica.\n\nSe organiza por niveles, de lo general a lo específico:\n- Sector (2 dígitos), por ejemplo comercio al por menor.\n- Subsector (3 dígitos).\n- Rama (4 dígitos).\n- Subrama (5 dígitos).\n- Clase (6 dígitos), el nivel más detallado que uso aquí, por ejemplo \"restaurantes con servicio de preparación de alimentos a la carta\".\n\nDato útil sobre este portal: las ediciones desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018, así que para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023.\n\nSi quieres, dime un giro (por ejemplo \"fonda\" o \"tiendita\") y te digo a qué clase SCIAN corresponde y cuántos establecimientos hay."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 491,
+    "tokens_cache_lectura": 17389,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006657,
+  "segundos": 3.63
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

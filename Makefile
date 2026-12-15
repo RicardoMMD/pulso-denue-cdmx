@@ -7,16 +7,24 @@ ENV      := set -a && . ../.env && set +a
 # Para `check` y `ci`: usa el .env si existe y, si no (GitHub Actions), variables de mentira. `dbt parse` no se conecta.
 ENV_CHECK := set -a && { [ ! -f ../.env ] || . ../.env; } && : $${PULSO_OWNER_USER:=ci} $${PULSO_OWNER_PASSWORD:=ci} && set +a
 DBT_ARGS := --project-dir ../dbt --profiles-dir ../dbt
-PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py traducir-giro/*.py
+PY_SRC   := pipeline/*.py prototipos/02-renderizador/*.py prototipos/03-resolver-lugar/*.py investigaciones-experimentos/01-api-denue/*.py backend/contracts/*.py backend/evaluacion/*.py backend/analista/*.py backend/analista/herramientas/*.py traducir-giro/*.py
 # Lo que genera backend/contracts/generar.py: no se edita a mano.
 GENERADOS := backend/contracts/escena.v1.json backend/contracts-ts/escena.v1.d.ts backend/contracts-ts/validar-estructura.js
-EDICION  ?= 2026-05
+EDICION  ?= 2026-11
 
-.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar
+.PHONY: verify ci check contratos diseno generado-al-dia tunel test build referencias eval-lugar esperado esperado-al-dia esquema-analista eval-analista eval-analista-ciego
 
 ## verify: comprobación completa antes de dar algo por terminado (solo lectura)
-verify: ci tunel test
+verify: ci tunel test esperado-al-dia
 	@echo "verify: OK"
+
+## esperado: recalcula las cifras esperadas del banco del Analista (EDICION=2026-05; solo lectura, rol del Analista)
+esperado: tunel
+	@cd backend && $(ENV) && uv run --group base python -m evaluacion.exportar_esperado $(EDICION)
+
+## esperado-al-dia: falla si las referencias del banco ya no dan lo guardado en esperado/<EDICION>.json
+esperado-al-dia: tunel
+	@cd backend && $(ENV) && uv run --group base python -m evaluacion.exportar_esperado --comprobar $(EDICION)
 
 ## ci: lo que corre GitHub Actions, sin base de datos: check + contratos + diseno
 ci: check contratos diseno
@@ -36,11 +44,13 @@ check:
 backend/contracts-ts/node_modules: backend/contracts-ts/package-lock.json
 	@cd backend/contracts-ts && npm ci --silent && touch node_modules
 
-## contratos: contrato de escena sin base — pytest, pruebas de Node, historias y archivos generados al día
+## contratos: contrato de escena sin base — pytest, pruebas de Node, historias, banco del Analista y archivos generados al día
 contratos: backend/contracts-ts/node_modules
 	@cd backend && uv run pytest -q
 	@cd backend/contracts-ts && npm test --silent
 	@cd backend && uv run python -m contracts.validar_historias
+	@cd backend && uv run python -m evaluacion.validar_banco
+	@cd backend && uv run python -m evaluacion.informe --comprobar
 	@$(MAKE) --no-print-directory generado-al-dia
 	@echo "contratos: OK"
 
@@ -73,6 +83,19 @@ build: tunel
 referencias: tunel
 	@cd backend && $(ENV) && uv run --group base python -m contracts.exportar_referencias $(EDICION)
 
+## esquema-analista: regenera el esquema de semantic que va en el prompt del Analista (solo lectura)
+esquema-analista: tunel
+	@cd backend && $(ENV) && uv run --group analista python -m analista.esquema
+
+## eval-analista: corre el Analista sobre el banco de ajuste (EXP=E05 CORRIDAS=1 CONTRA=E04 HERRAMIENTAS=... REVISAR_CIFRAS=1). Llama a la API: cuesta.
+CORRIDAS ?= 1
+eval-analista: tunel
+	@cd backend && $(ENV) && uv run --group analista --group embeddings python -m evaluacion.correr $(EXP) --corridas $(CORRIDAS) $(if $(CONTRA),--contra $(CONTRA)) $(if $(HERRAMIENTAS),--herramientas $(HERRAMIENTAS)) $(if $(REVISAR_CIFRAS),--revisar-cifras)
+
+## eval-analista-ciego: el banco ciego, UNA vez por versión del Analista (EXP=E05). Se niega a repetirse.
+eval-analista-ciego: tunel
+	@cd backend && $(ENV) && uv run --group analista --group embeddings python -m evaluacion.correr $(EXP) --banco ciego
+
 ## eval-lugar: banco del prototipo 3 (reescribe resultados.md)
 eval-lugar: tunel
-	@cd pipeline && $(ENV) && PYTHONPATH=../prototipos/03-resolver-lugar uv run python ../prototipos/03-resolver-lugar/evaluar.py
+	@cd pipeline && $(ENV) && PYTHONPATH=../backend uv run python ../prototipos/03-resolver-lugar/evaluar.py

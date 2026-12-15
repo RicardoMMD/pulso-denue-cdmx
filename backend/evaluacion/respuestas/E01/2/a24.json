@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no incluye ventas mensuales de los negocios. Solo trae actividad, estrato de personal ocupado, ubicación y contacto, así que no puedo darte una cifra de lo que venden las tienditas de Coyoacán. Para ingresos hay otras fuentes. Los Censos Económicos 2024 de INEGI publican ingresos anuales por sector y alcaldía (año de referencia 2023, no mensuales y sin desglose por tienda). La Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI da ventas del comercio al por menor, pero a nivel nacional o estatal. Si te sirve, puedo contarte cuántas tiendas de abarrotes hay en Coyoacán según el DENUE (edición vigente 2026-05, fecha de corte 2026-05-20) o cuántas personas ocupan.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no incluye ventas mensuales de los negocios. Solo trae actividad, estrato de personal ocupado, ubicación y contacto, así que no puedo darte una cifra de lo que venden las tienditas de Coyoacán. Para ingresos hay otras fuentes. Los Censos Económicos 2024 de INEGI publican ingresos anuales por sector y alcaldía (año de referencia 2023, no mensuales y sin desglose por tienda). La Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI da ventas del comercio al por menor, pero a nivel nacional o estatal. Si te sirve, puedo contarte cuántas tiendas de abarrotes hay en Coyoacán según el DENUE (edición vigente 2026-05, fecha de corte 2026-05-20) o cuántas personas ocupan."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 450,
+    "tokens_cache_lectura": 11914,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005699,
+  "segundos": 4.75
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

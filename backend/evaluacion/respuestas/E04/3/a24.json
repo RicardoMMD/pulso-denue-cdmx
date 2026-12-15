@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "No puedo decirte cuánto venden al mes las tienditas de Coyoacán: el DENUE solo registra datos de identificación de cada establecimiento, como giro, ubicación, tamaño en personal ocupado y contacto. No trae ventas ni ingresos.\n\nPara algo cercano, puedes consultar los Censos Económicos 2024 de INEGI. Reportan ingresos por alcaldía y sector, pero no por tienda individual ni por mes. También están las encuestas del INEGI sobre comercio al por menor, como la Encuesta Mensual sobre Empresas Comerciales.\n\nCon el DENUE sí puedo contarte cuántas tienditas (abarrotes) hay en Coyoacán, dónde se concentran y de qué tamaño son. Si quieres, te doy esas cifras.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "No puedo decirte cuánto venden al mes las tienditas de Coyoacán: el DENUE solo registra datos de identificación de cada establecimiento, como giro, ubicación, tamaño en personal ocupado y contacto. No trae ventas ni ingresos.\n\nPara algo cercano, puedes consultar los Censos Económicos 2024 de INEGI. Reportan ingresos por alcaldía y sector, pero no por tienda individual ni por mes. También están las encuestas del INEGI sobre comercio al por menor, como la Encuesta Mensual sobre Empresas Comerciales.\n\nCon el DENUE sí puedo contarte cuántas tienditas (abarrotes) hay en Coyoacán, dónde se concentran y de qué tamaño son. Si quieres, te doy esas cifras."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 393,
+    "tokens_cache_lectura": 17401,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005678,
+  "segundos": 3.62
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

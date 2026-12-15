@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05, así que no hay datos de 2020. Tampoco registra la causa de un cierre. Las bajas que aparecen entre ediciones no se pueden atribuir a la pandemia. Para ese periodo, puedes consultar los Censos Económicos 2019 y 2024 de INEGI. También sirve el estudio \"Efectos del COVID-19 en los negocios\" (ECOVID-IE) de INEGI, que midió cierres y su causa durante la pandemia.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05, así que no hay datos de 2020. Tampoco registra la causa de un cierre. Las bajas que aparecen entre ediciones no se pueden atribuir a la pandemia. Para ese periodo, puedes consultar los Censos Económicos 2019 y 2024 de INEGI. También sirve el estudio \"Efectos del COVID-19 en los negocios\" (ECOVID-IE) de INEGI, que midió cierres y su causa durante la pandemia."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 269,
+    "tokens_cache_lectura": 11914,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.003889,
+  "segundos": 2.91
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

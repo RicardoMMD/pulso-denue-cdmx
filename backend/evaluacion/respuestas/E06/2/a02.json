@@ -1,0 +1,307 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, creció poco, y la comparación es confiable con matices.\n\nEstablecimientos de comercio en Iztapalapa (DENUE):\n- 2024-05 (corte 2024-05-23): 44,163. Esta edición no es comparable con las demás.\n- 2024-11 (corte 2024-11-26): 46,343\n- 2025-05 (corte 2025-05-22): 46,499\n- 2026-05 (corte 2026-05-20): 46,955\n- 2026-11 (corte 2026-11-25, vigente): 47,015\n\nFrente a la edición anterior (2026-05) hay 60 más: 27 nuevos, 33 que reaparecen y 0 bajas.\n\nSobre si es confiable comparar:\n- 2026-11 contra 2026-05 sí es comparable. Desde 2024-11 las ediciones se pueden comparar entre sí.\n- La diferencia entre 2024-05 y 2024-11 no sirve como crecimiento. En 2024-11 el DENUE se actualizó por completo con los Censos Económicos 2024 y cambió de SCIAN 2018 a SCIAN 2023. Esa diferencia mezcla el cambio de fuente con cambios reales.\n- La edición 2026-11 actualiza sobre todo a los establecimientos más grandes. Por eso trae muy pocas altas y bajas, y eso no significa que el comercio casi no cambie.\n- Las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos. Una baja puede ser un cierre o un registro que dejó de aparecer.\n\nComo la edición reciente casi no se movió, el crecimiento de 2026-11 es una cifra débil. Para ver la tendencia conviene mirar de 2024-11 a 2026-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, d.permanecen from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' order by e.edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto",
+    "permanecen"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     17031,
+     0,
+     14939,
+     2092,
+     29312
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     558,
+     21,
+     372,
+     207,
+     45920
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     424,
+     91,
+     48,
+     467,
+     46440
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     27,
+     33,
+     0,
+     60,
+     46955
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 118
+  },
+  {
+   "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "n"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     44163
+    ],
+    [
+     "2024-11",
+     46343
+    ],
+    [
+     "2025-05",
+     46499
+    ],
+    [
+     "2026-05",
+     46955
+    ],
+    [
+     "2026-11",
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 1041
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "comparar ediciones altas y bajas"
+   },
+   "salida": {
+    "consulta": "comparar ediciones altas y bajas",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Fecha de alta, altas y bajas",
+      "texto": "La fecha de alta es el mes en que el establecimiento se incorporó al DENUE, no el día que abrió: un negocio viejo que INEGI registra por primera vez tiene fecha de alta reciente. Entre dos ediciones, un establecimiento es alta si su id no estaba en la anterior (nuevo) o si vuelve tras faltar (reaparece), y es baja si estaba y ya no está. Una baja puede ser un cierre o un registro que dejó de aparecer, y el DENUE tiene rezago en las bajas. Por eso las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE»; `semantic.establecimiento` y `semantic.dinamica`.",
+      "puntaje": 5.413
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 4.0
+     },
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 2.744
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, d.permanecen from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' order by e.edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "El comercio registrado en Iztapalapa suma {principal} establecimientos en la edición vigente. El cambio frente a la edición anterior es pequeño.",
+     "nota_cautela": "La edición de noviembre de 2026 actualiza sobre todo a los establecimientos grandes; altas y bajas miden cambios en el registro, no aperturas o cierres.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/nota_cautela",
+      "codigo": "texto_con_cifras",
+      "mensaje": "nota_cautela: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "46"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "El comercio registrado en Iztapalapa suma {principal} establecimientos en la edición vigente. El cambio frente a la edición anterior es pequeño.",
+     "nota_cautela": "La edición vigente actualiza sobre todo a los establecimientos grandes; altas y bajas miden cambios en el registro, no aperturas o cierres.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, creció poco, y la comparación es confiable con matices.\n\nEstablecimientos de comercio en Iztapalapa (DENUE):\n- 2024-05 (corte 2024-05-23): 44,163. Esta edición no es comparable con las demás.\n- 2024-11 (corte 2024-11-26): 46,343\n- 2025-05 (corte 2025-05-22): 46,499\n- 2026-05 (corte 2026-05-20): 46,955\n- 2026-11 (corte 2026-11-25, vigente): 47,015\n\nFrente a la edición anterior (2026-05) hay 60 más: 27 nuevos, 33 que reaparecen y 0 bajas.\n\nSobre si es confiable comparar:\n- 2026-11 contra 2026-05 sí es comparable. Desde 2024-11 las ediciones se pueden comparar entre sí.\n- La diferencia entre 2024-05 y 2024-11 no sirve como crecimiento. En 2024-11 el DENUE se actualizó por completo con los Censos Económicos 2024 y cambió de SCIAN 2018 a SCIAN 2023. Esa diferencia mezcla el cambio de fuente con cambios reales.\n- La edición 2026-11 actualiza sobre todo a los establecimientos más grandes. Por eso trae muy pocas altas y bajas, y eso no significa que el comercio casi no cambie.\n- Las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos. Una baja puede ser un cierre o un registro que dejó de aparecer.\n\nComo la edición reciente casi no se movió, el crecimiento de 2026-11 es una cifra débil. Para ver la tendencia conviene mirar de 2024-11 a 2026-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 2187,
+    "tokens_cache_lectura": 97110,
+    "tokens_cache_escritura": 3538
+   }
+  ],
+  "dolares": 0.04045,
+  "segundos": 16.52
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": "llamadas"
+}

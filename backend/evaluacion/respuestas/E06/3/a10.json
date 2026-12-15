@@ -1,0 +1,184 @@
+{
+ "clase": "respondio",
+ "texto": "En el Mercado Sonora (Venustiano Carranza) el DENUE registra **351 establecimientos** asignados al mercado público, según la edición 2026-11 (corte 2026-11-25).\n\nAdemás, hay otro registro del mismo nombre, tipo \"otro conjunto\", con 36 establecimientos más.\n\nEl padrón de mercados declara 548 locales. Esa cifra no sale del DENUE: incluye locales que el directorio no tiene registrados.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "conglomerado",
+   "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+  },
+  "escena": {
+   "tipo": "ciudades_dentro"
+  },
+  "narrativa": {
+   "titulo": "Dentro del Mercado Sonora",
+   "texto": "El DENUE registra {principal} establecimientos en el Mercado Sonora, en Venustiano Carranza.",
+   "nota_cautela": "El padrón del mercado declara más locales que los que aparecen en el DENUE.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales, fecha_corte from semantic.conglomerado c join semantic.edicion e using (edicion) where edicion='2026-11' and nombre_norm like '%MERCADO SONORA%'",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select clave_conglomerado, nombre, tipo, establecimientos, n... ^",
+   "ms": 314
+  },
+  {
+   "sql": "select c.clave_conglomerado, c.nombre, c.tipo, c.establecimientos, c.num_locales from semantic.conglomerado c where c.edicion='2026-11' and c.nombre_norm like '%MERCADO SONORA%'",
+   "parametros": {},
+   "columnas": [
+    "clave_conglomerado",
+    "nombre",
+    "tipo",
+    "establecimientos",
+    "num_locales"
+   ],
+   "filas": [
+    [
+     "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "mercado público",
+     351,
+     548
+    ],
+    [
+     "denue:OTRO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "otro conjunto",
+     36,
+     36
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 206
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Mercado Sonora"
+   },
+   "salida": {
+    "consulta": "Mercado Sonora",
+    "normalizada": "MERCADO SONORA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "conglomerado",
+      "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+      "nombre": "Mercado Sonora",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.42198902777883,
+      "longitud": -99.1253720721674,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 548.0,
+      "claves": [
+       "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+       "denue:OTRO|MERCADO SONORA|0"
+      ]
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales, fecha_corte from semantic.conglomerado c join semantic.edicion e using (edicion) where edicion='2026-11' and nombre_norm like '%MERCADO SONORA%'"
+   },
+   "salida": null,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select clave_conglomerado, nombre, tipo, establecimientos, n... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select c.clave_conglomerado, c.nombre, c.tipo, c.establecimientos, c.num_locales from semantic.conglomerado c where c.edicion='2026-11' and c.nombre_norm like '%MERCADO SONORA%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "conglomerado",
+     "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+    },
+    "escena": {
+     "tipo": "ciudades_dentro"
+    },
+    "narrativa": {
+     "titulo": "Dentro del Mercado Sonora",
+     "texto": "El DENUE registra {principal} establecimientos en el Mercado Sonora, en Venustiano Carranza.",
+     "nota_cautela": "El padrón del mercado declara más locales que los que aparecen en el DENUE.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el Mercado Sonora (Venustiano Carranza) el DENUE registra **351 establecimientos** asignados al mercado público, según la edición 2026-11 (corte 2026-11-25).\n\nAdemás, hay otro registro del mismo nombre, tipo \"otro conjunto\", con 36 establecimientos. Si lo sumas, serían 387.\n\nEl padrón de mercados declara 548 locales. Esa cifra no sale del DENUE: incluye locales que el directorio no tiene registrados."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 387",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el Mercado Sonora (Venustiano Carranza) el DENUE registra **351 establecimientos** asignados al mercado público, según la edición 2026-11 (corte 2026-11-25).\n\nAdemás, hay otro registro del mismo nombre, tipo \"otro conjunto\", con 36 establecimientos más.\n\nEl padrón de mercados declara 548 locales. Esa cifra no sale del DENUE: incluye locales que el directorio no tiene registrados."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 6,
+    "tokens_entrada": 14,
+    "tokens_salida": 1224,
+    "tokens_cache_lectura": 110410,
+    "tokens_cache_escritura": 1304
+   }
+  ],
+  "dolares": 0.026569,
+  "segundos": 11.03
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

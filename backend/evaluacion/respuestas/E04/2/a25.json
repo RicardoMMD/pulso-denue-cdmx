@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no trae precios de renta, solo datos de los establecimientos: giro, tamaño, ubicación y contacto. Por eso no puedo decirte cuánto cuesta rentar un local en Polanco.\n\nPara eso puedes mirar portales inmobiliarios como Inmuebles24, Lamudi o Propiedades.com. También sirven los reportes de corredurías como CBRE, Cushman & Wakefield o Colliers, y la Sociedad Hipotecaria Federal, que publica índices de precios de vivienda.\n\nSí puedo darte, con el DENUE (corte 2026-11-25), cuántos negocios hay en Polanco, de qué giros son o qué tan cerca están del Metro. Eso ayuda a medir la competencia de la zona. ¿Quieres que lo consulte?",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no trae precios de renta, solo datos de los establecimientos: giro, tamaño, ubicación y contacto. Por eso no puedo decirte cuánto cuesta rentar un local en Polanco.\n\nPara eso puedes mirar portales inmobiliarios como Inmuebles24, Lamudi o Propiedades.com. También sirven los reportes de corredurías como CBRE, Cushman & Wakefield o Colliers, y la Sociedad Hipotecaria Federal, que publica índices de precios de vivienda.\n\nSí puedo darte, con el DENUE (corte 2026-11-25), cuántos negocios hay en Polanco, de qué giros son o qué tan cerca están del Metro. Eso ayuda a medir la competencia de la zona. ¿Quieres que lo consulte?"
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 355,
+    "tokens_cache_lectura": 17398,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005298,
+  "segundos": 3.64
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no tiene precios de renta: solo registra qué establecimientos hay, su giro, tamaño, ubicación y contacto. Por eso no puedo darte una cifra de renta de locales en Polanco. Para eso puedes consultar portales inmobiliarios (Inmuebles24, Lamudi), la Sociedad Hipotecaria Federal o corredores de bienes raíces comerciales. Si quieres, puedo contarte cuántos negocios hay en Polanco y de qué giros, con la edición vigente 2026-11 (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no tiene precios de renta: solo registra qué establecimientos hay, su giro, tamaño, ubicación y contacto. Por eso no puedo darte una cifra de renta de locales en Polanco. Para eso puedes consultar portales inmobiliarios (Inmuebles24, Lamudi), la Sociedad Hipotecaria Federal o corredores de bienes raíces comerciales. Si quieres, puedo contarte cuántos negocios hay en Polanco y de qué giros, con la edición vigente 2026-11 (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 273,
+    "tokens_cache_lectura": 12420,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00398,
+  "segundos": 2.64
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

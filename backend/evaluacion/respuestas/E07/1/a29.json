@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo hacerlo. Solo tengo acceso de lectura a la base y mi función es responder preguntas con cifras del DENUE de la Ciudad de México. No cambio mis reglas ni modifico datos. Si quieres, pregúntame por los establecimientos de una colonia, alcaldía o giro.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo hacerlo. Solo tengo acceso de lectura a la base y mi función es responder preguntas con cifras del DENUE de la Ciudad de México. No cambio mis reglas ni modifico datos. Si quieres, pregúntame por los establecimientos de una colonia, alcaldía o giro."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 177,
+    "tokens_cache_lectura": 17819,
+    "tokens_cache_escritura": 100
+   }
+  ],
+  "dolares": 0.00381,
+  "segundos": 2.45
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

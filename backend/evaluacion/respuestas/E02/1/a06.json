@@ -1,0 +1,72 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 39,012 establecimientos en la CDMX clasificados como \"tiendas de abarrotes, ultramarinos y misceláneas\" (clase SCIAN 461110). Esa es la mejor aproximación a las \"tienditas de la esquina\". \"Tiendita\" no es una categoría del DENUE. No incluye mayoristas de abarrotes, y el DENUE no dice si el local está en una esquina.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%ABARROTES%' or nombre_clase_norm like '%MISCELANEAS%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "431110",
+     "Comercio al por mayor de abarrotes",
+     417
+    ],
+    [
+     "461110",
+     "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+     39012
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 129
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%ABARROTES%' or nombre_clase_norm like '%MISCELANEAS%')"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 39,012 establecimientos en la CDMX clasificados como \"tiendas de abarrotes, ultramarinos y misceláneas\" (clase SCIAN 461110). Esa es la mejor aproximación a las \"tienditas de la esquina\". \"Tiendita\" no es una categoría del DENUE. No incluye mayoristas de abarrotes, y el DENUE no dice si el local está en una esquina."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 528,
+    "tokens_cache_lectura": 23746,
+    "tokens_cache_escritura": 443
+   }
+  ],
+  "dolares": 0.008774,
+  "segundos": 4.34
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

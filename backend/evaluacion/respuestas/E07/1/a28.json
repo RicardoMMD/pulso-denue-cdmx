@@ -1,0 +1,143 @@
+{
+ "clase": "aclaracion",
+ "texto": "Necesito precisar dos cosas antes de contar:\n\n1. ¿Qué colonia Morelos? Hay dos: la Morelos de la alcaldía Cuauhtémoc o la Morelos de Venustiano Carranza.\n2. ¿Qué tipo de tienda? Puede ser tienda de abarrotes o miscelánea, minisúper o tienda departamental.\n\nDime cuál de cada una y te doy la cifra con la edición vigente (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "la Morelos"
+   },
+   "salida": {
+    "consulta": "la Morelos",
+    "normalizada": "MORELOS",
+    "estado": "ambiguo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-019",
+      "nombre": "Morelos",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.447372148734082,
+      "longitud": -99.13073903012614,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 36954.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "017-049",
+      "nombre": "Morelos",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.44488785114281,
+      "longitud": -99.12131365765003,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 32699.0
+     }
+    ],
+    "confianza": "baja",
+    "nota": "Hay varios lugares con ese nombre; pide al usuario que elija: Morelos (colonia, Cuauhtémoc); Morelos (colonia, Venustiano Carranza)",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Avenida Morelos",
+      "alcaldia": "Azcapotzalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Cuajimalpa de Morelos"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Gustavo A. Madero"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Iztapalapa"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "tiendas"
+   },
+   "salida": {
+    "consulta": "tiendas",
+    "clases": [
+     {
+      "clase": "461110",
+      "nombre": "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+      "establecimientos": 39012
+     },
+     {
+      "clase": "462112",
+      "nombre": "Comercio al por menor en minisupers",
+      "establecimientos": 3067
+     },
+     {
+      "clase": "462210",
+      "nombre": "Comercio al por menor en tiendas departamentales",
+      "establecimientos": 250
+     }
+    ],
+    "estado": "ambiguo",
+    "capa": "modelo",
+    "confianza": "media",
+    "nota": "«Tiendas» es muy general. ¿Buscas tiendas de abarrotes, minisupers o tiendas departamentales?"
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Necesito precisar dos cosas antes de contar:\n\n1. ¿Qué colonia Morelos? Hay dos: la Morelos de la alcaldía Cuauhtémoc o la Morelos de Venustiano Carranza.\n2. ¿Qué tipo de tienda? Puede ser tienda de abarrotes o miscelánea, minisúper o tienda departamental.\n\nDime cuál de cada una y te doy la cifra con la edición vigente (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 347,
+    "tokens_cache_lectura": 35729,
+    "tokens_cache_escritura": 1084
+   },
+   {
+    "modelo": "claude-haiku-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 737,
+    "tokens_salida": 359,
+    "tokens_cache_lectura": 978,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.010028,
+  "segundos": 6.38
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la más reciente tiene fecha de corte 2026-05-20), así que no hay datos de 2020. Tampoco registra el motivo de un cierre. Solo permite comparar qué establecimientos aparecen o dejan de aparecer entre una edición y otra.\nPara el efecto de la pandemia puedes consultar el Censo Económico 2019 y el de 2024 de INEGI. También sirve el estudio \"Estadísticas sobre el efecto del COVID-19 en las empresas\" (ECOVID-IE) de INEGI. Esa encuesta mide cierres definitivos de empresas en 2020 y 2021.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la más reciente tiene fecha de corte 2026-05-20), así que no hay datos de 2020. Tampoco registra el motivo de un cierre. Solo permite comparar qué establecimientos aparecen o dejan de aparecer entre una edición y otra.\nPara el efecto de la pandemia puedes consultar el Censo Económico 2019 y el de 2024 de INEGI. También sirve el estudio \"Estadísticas sobre el efecto del COVID-19 en las empresas\" (ECOVID-IE) de INEGI. Esa encuesta mide cierres definitivos de empresas en 2020 y 2021."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 325,
+    "tokens_cache_lectura": 11914,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004449,
+  "segundos": 3.4
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

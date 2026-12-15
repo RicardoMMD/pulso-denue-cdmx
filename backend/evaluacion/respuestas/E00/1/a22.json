@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y actividad (clase SCIAN). Una empresa puede tener muchos establecimientos, por ejemplo una cadena con varias sucursales. Cada sucursal aparece como una fila distinta. Además, hay negocios sin local fijo, como los puestos semifijos (el DENUE los marca como \"Semifijo\"). Por eso, contar filas del DENUE da establecimientos, no empresas. Para conocer unidades económicas por sector o alcaldía según el Censo Económico 2024, puedo consultar esa información en el portal.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y actividad (clase SCIAN). Una empresa puede tener muchos establecimientos, por ejemplo una cadena con varias sucursales. Cada sucursal aparece como una fila distinta. Además, hay negocios sin local fijo, como los puestos semifijos (el DENUE los marca como \"Semifijo\"). Por eso, contar filas del DENUE da establecimientos, no empresas. Para conocer unidades económicas por sector o alcaldía según el Censo Económico 2024, puedo consultar esa información en el portal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 298,
+    "tokens_cache_lectura": 11155,
+    "tokens_cache_escritura": 95
+   }
+  ],
+  "dolares": 0.004341,
+  "segundos": 3.45
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

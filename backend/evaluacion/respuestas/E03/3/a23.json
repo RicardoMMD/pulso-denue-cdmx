@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Porque las dos ediciones no son comparables entre sí. La edición 2024-11 (corte 2024-11-26) cambió de fuente respecto de la 2024-05 (corte 2024-05-23). Esto es lo que muestran los datos:\n\n- **Cambio de fuente:** en 2024-11, el 29.29 % de los ids de establecimiento son nuevos respecto de la edición anterior. Esa cifra mezcla negocios que de verdad abrieron con reasignaciones de ids y cambios en el directorio.\n- **Cambio de clasificador:** la 2024-05 usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Las clases de 6 dígitos no siempre se corresponden. Algunas clases de 2018 se reparten en varias de 2023.\n- **Totales:** 476,093 establecimientos en 2024-05 y 458,216 en 2024-11. Esa diferencia (una baja aparente) no se puede leer como cierres de negocios.\n\nPor eso la diferencia entre ambas no debe presentarse como aperturas o cierres. Para ver la evolución conviene comparar desde 2024-11 en adelante (2025-05, 2026-05 y 2026-11), que usan la misma clasificación. Si necesitas comparar con 2024-05, hazlo solo a nivel de sector o macrosector, que sí se puede comparar directamente.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 112
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque las dos ediciones no son comparables entre sí. La edición 2024-11 (corte 2024-11-26) cambió de fuente respecto de la 2024-05 (corte 2024-05-23). Esto es lo que muestran los datos:\n\n- **Cambio de fuente:** en 2024-11, el 29.29 % de los ids de establecimiento son nuevos respecto de la edición anterior. Esa cifra mezcla negocios que de verdad abrieron con reasignaciones de ids y cambios en el directorio.\n- **Cambio de clasificador:** la 2024-05 usa SCIAN 2018 y la 2024-11 usa SCIAN 2023. Las clases de 6 dígitos no siempre se corresponden. Algunas clases de 2018 se reparten en varias de 2023.\n- **Totales:** 476,093 establecimientos en 2024-05 y 458,216 en 2024-11. Esa diferencia (una baja aparente) no se puede leer como cierres de negocios.\n\nPor eso la diferencia entre ambas no debe presentarse como aperturas o cierres. Para ver la evolución conviene comparar desde 2024-11 en adelante (2025-05, 2026-05 y 2026-11), que usan la misma clasificación. Si necesitas comparar con 2024-05, hazlo solo a nivel de sector o macrosector, que sí se puede comparar directamente."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 701,
+    "tokens_cache_lectura": 25153,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009537,
+  "segundos": 5.64
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

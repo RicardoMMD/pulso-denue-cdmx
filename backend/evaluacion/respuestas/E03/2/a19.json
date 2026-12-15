@@ -1,0 +1,72 @@
+{
+ "clase": "respondio",
+ "texto": "En general no. El DENUE registra establecimientos con un lugar identificable. Sí incluye puestos semifijos, que se instalan y se retiran, pero no al comercio ambulante que se desplaza. El Censo Económico tampoco cubre el comercio ambulante.\n\nEn la edición 2026-11 (fecha de corte 2026-11-25) hay 463,738 establecimientos en CDMX. De ellos, 443,181 son fijos y 20,557 son semifijos. Los semifijos son lo más parecido al comercio informal en vía pública, pero no equivalen a todos los vendedores ambulantes. Para dimensionar el comercio en vía pública, puedes consultar la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "tipo_unidad",
+    "count"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     "Fijo",
+     443181
+    ],
+    [
+     "2026-11",
+     "Semifijo",
+     20557
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 294
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, tipo_unidad, count(*) from semantic.establecimiento where edicion='2026-11' group by 1,2"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En general no. El DENUE registra establecimientos con un lugar identificable. Sí incluye puestos semifijos, que se instalan y se retiran, pero no al comercio ambulante que se desplaza. El Censo Económico tampoco cubre el comercio ambulante.\n\nEn la edición 2026-11 (fecha de corte 2026-11-25) hay 463,738 establecimientos en CDMX. De ellos, 443,181 son fijos y 20,557 son semifijos. Los semifijos son lo más parecido al comercio informal en vía pública, pero no equivalen a todos los vendedores ambulantes. Para dimensionar el comercio en vía pública, puedes consultar la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 426,
+    "tokens_cache_lectura": 24842,
+    "tokens_cache_escritura": 166
+   }
+  ],
+  "dolares": 0.007171,
+  "segundos": 3.98
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

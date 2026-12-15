@@ -8,7 +8,10 @@ import unicodedata
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-DATOS = RAIZ / "datos"
+# Desde E03 (14 dic 2026) el catálogo y el glosario viven en el backend, junto a la herramienta.
+HERRAMIENTAS_BACKEND = RAIZ.parent / "backend" / "analista" / "herramientas"
+RUTA_CATALOGO = HERRAMIENTAS_BACKEND / "clases_scian.json"
+RUTA_GLOSARIO = HERRAMIENTAS_BACKEND / "glosario_giro.json"
 BANCOS = RAIZ / "bancos"
 VECTORES = RAIZ / "vectores"      # no versionado
 MODELOS_DIR = RAIZ / "modelos"    # no versionado: aquí quedan las descargas de Hugging Face
@@ -96,9 +99,9 @@ def normalizar(texto):
 
 
 def leer_catalogo():
-    ruta = DATOS / "clases.json"
+    ruta = RUTA_CATALOGO
     if not ruta.exists():
-        raise SystemExit("Falta datos/clases.json. Corre: make catalogo (necesita túnel)")
+        raise SystemExit(f"Falta {ruta}. Corre: make catalogo (necesita túnel)")
     return json.loads(ruta.read_text(encoding="utf-8"))
 
 

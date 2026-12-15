@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "Según las ediciones cargadas en este portal, el DENUE se publica más o menos cada seis meses, hacia mayo y noviembre. Estas son las fechas de corte:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026 (edición vigente)\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Es posible que no se haya cargado o que no se haya publicado, y la base no permite saber cuál de las dos. Para el calendario oficial de actualizaciones, consulta directamente a INEGI.\n\nPara comparar ediciones, ten en cuenta que 2024-11 cambió de fuente y de clasificador (SCIAN 2023). Por eso no es comparable con 2024-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Según las ediciones cargadas en este portal, el DENUE se publica más o menos cada seis meses, hacia mayo y noviembre. Estas son las fechas de corte:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026 (edición vigente)\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Es posible que no se haya cargado o que no se haya publicado, y la base no permite saber cuál de las dos. Para el calendario oficial de actualizaciones, consulta directamente a INEGI.\n\nPara comparar ediciones, ten en cuenta que 2024-11 cambió de fuente y de clasificador (SCIAN 2023). Por eso no es comparable con 2024-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 563,
+    "tokens_cache_lectura": 34792,
+    "tokens_cache_escritura": 299
+   }
+  ],
+  "dolares": 0.009869,
+  "segundos": 4.78
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

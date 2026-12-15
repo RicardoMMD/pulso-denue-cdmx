@@ -1,0 +1,277 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, pero muy poco en la última edición. En la alcaldía Iztapalapa, el comercio pasó de 46,955 establecimientos (corte 2026-05-20) a 47,015 (corte 2026-11-25): 60 más. En ese periodo hubo 27 nuevos, 33 que reaparecen y ninguna baja.\n\nSerie del comercio en Iztapalapa:\n- 2024-05: 44,163\n- 2024-11: 46,343\n- 2025-05: 46,499\n- 2026-05: 46,955\n- 2026-11: 47,015\n\n¿Es confiable comparar con la edición anterior? Sí. La edición 2026-11 es comparable con la 2026-05, porque INEGI no cambió de fuente ni de clasificador entre ellas.\n\nLa excepción es 2024-11. Esa edición no es comparable con 2024-05: cambió la fuente, pasó a SCIAN 2023 y cerca del 29 % de los ids son nuevos. Por eso el salto de 2024-05 a 2024-11 no debe leerse como crecimiento real.\n\nEl DENUE es un directorio, así que las altas y bajas mezclan aperturas y cierres reales con actualizaciones de INEGI. Lo tomaría como tendencia, no como conteo exacto de negocios abiertos.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "007"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Comercio en Iztapalapa",
+   "texto": "{territorio} tiene {principal} establecimientos en total; el comercio es su macrosector principal y casi no cambió frente a la edición anterior.",
+   "nota_cautela": "El DENUE es un directorio: los cambios mezclan aperturas reales con actualizaciones de INEGI.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select edicion, comparable_con_anterior, sum(permanecen) perm, sum(nuevos) nuevos, sum(reaparecen) reap, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica where alcaldia ilike 'Iztapalapa' and cve_macrosector='comercio' group by 1,2 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "comparable_con_anterior",
+    "perm",
+    "nuevos",
+    "reap",
+    "bajas",
+    "neto"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     false,
+     29312,
+     17031,
+     0,
+     14939,
+     2092
+    ],
+    [
+     "2025-05",
+     true,
+     45920,
+     558,
+     21,
+     372,
+     207
+    ],
+    [
+     "2026-05",
+     true,
+     46440,
+     424,
+     91,
+     48,
+     467
+    ],
+    [
+     "2026-11",
+     true,
+     46955,
+     27,
+     33,
+     0,
+     60
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 121
+  },
+  {
+   "sql": "select edicion, fecha_corte, count(*) n from semantic.establecimiento where cve_municipio='007' and cve_macrosector='comercio' group by 1,2 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "n"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     44163
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     46343
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     46499
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     46955
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 586
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, comparable_con_anterior, sum(permanecen) perm, sum(nuevos) nuevos, sum(reaparecen) reap, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica where alcaldia ilike 'Iztapalapa' and cve_macrosector='comercio' group by 1,2 order by 1"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, count(*) n from semantic.establecimiento where cve_municipio='007' and cve_macrosector='comercio' group by 1,2 order by 1"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "El comercio en {territorio} suma {principal} establecimientos en la edición vigente, casi sin cambio frente a la anterior.",
+     "nota_cautela": "El DENUE es un directorio: los cambios mezclan aperturas reales con actualizaciones de INEGI.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    },
+    "seleccion": {
+     "scian": [
+      "46"
+     ]
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "{territorio} tiene {principal} establecimientos en total; el comercio es su macrosector principal y casi no cambió frente a la edición anterior.",
+     "nota_cautela": "El DENUE es un directorio: los cambios mezclan aperturas reales con actualizaciones de INEGI.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, pero muy poco en la última edición. En la alcaldía Iztapalapa, el comercio pasó de 46,955 establecimientos (corte 2026-05-20) a 47,015 (corte 2026-11-25): 60 más. En ese periodo hubo 27 nuevos, 33 que reaparecen y ninguna baja.\n\nSerie del comercio en Iztapalapa:\n- 2024-05: 44,163\n- 2024-11: 46,343\n- 2025-05: 46,499\n- 2026-05: 46,955\n- 2026-11: 47,015\n\n¿Es confiable comparar con la edición anterior? Sí. La edición 2026-11 es comparable con la 2026-05, porque INEGI no cambió de fuente ni de clasificador entre ellas.\n\nLa excepción es 2024-11. Esa edición no es comparable con 2024-05: cambió la fuente, pasó a SCIAN 2023 y cerca del 29 % de los ids son nuevos. Por eso el salto de 2024-05 a 2024-11 no debe leerse como crecimiento real.\n\nEl DENUE es un directorio, así que las altas y bajas mezclan aperturas y cierres reales con actualizaciones de INEGI. Lo tomaría como tendencia, no como conteo exacto de negocios abiertos."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1623,
+    "tokens_cache_lectura": 72266,
+    "tokens_cache_escritura": 1936
+   }
+  ],
+  "dolares": 0.028317,
+  "segundos": 12.58
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

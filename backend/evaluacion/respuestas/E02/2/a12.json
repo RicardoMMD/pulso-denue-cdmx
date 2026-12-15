@@ -1,0 +1,85 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro hay, según la distancia en línea recta a sus estaciones (edición 2026-11, fecha de corte 2026-11-25):\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\nCada establecimiento se cuenta una sola vez por línea. Estas cifras incluyen las 20 estaciones de la línea que están dentro de CDMX. Si no me indicas otra distancia, 500 m es la referencia habitual.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1')) order by m.linea, m.radio_m",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14332,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     500,
+     30544,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     800,
+     45134,
+     20,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1')) order by m.linea, m.radio_m"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro hay, según la distancia en línea recta a sus estaciones (edición 2026-11, fecha de corte 2026-11-25):\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\nCada establecimiento se cuenta una sola vez por línea. Estas cifras incluyen las 20 estaciones de la línea que están dentro de CDMX. Si no me indicas otra distancia, 500 m es la referencia habitual."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 467,
+    "tokens_cache_lectura": 23850,
+    "tokens_cache_escritura": 341
+   }
+  ],
+  "dolares": 0.007919,
+  "segundos": 3.94
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

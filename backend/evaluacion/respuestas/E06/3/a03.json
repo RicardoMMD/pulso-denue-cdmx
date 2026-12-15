@@ -1,0 +1,187 @@
+{
+ "clase": "respondio",
+ "texto": "Tomé \"cerca del Metro\" como la distancia en línea recta a la estación más cercana. Edición 2026-11 (corte 2026-11-25), papelerías (SCIAN 465311):\n\n- A 800 m o menos de alguna estación: 3,853\n- A 500 m o menos: 2,419\n- A 300 m o menos: 826\n\nEn toda la ciudad hay 12,216 papelerías, así que cerca de la cuarta parte está a 500 m o menos de una estación. Las 3,853 están alrededor de 152 estaciones distintas. Cada negocio cuenta solo en su estación más cercana.\n\nSi quiere una estación o una alcaldía en particular, dígame cuál y se la calculo.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "ranking",
+   "radio_m": 500
+  },
+  "seleccion": {
+   "scian": [
+    "465311"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Papelerías cerca del Metro",
+   "texto": "Las papelerías de la ciudad que quedan cerca de alguna estación del Metro, vistas con su radio de cercanía.",
+   "nota_cautela": "Cada negocio cuenta solo en su estación más cercana; la distancia es en línea recta."
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) total, count(*) filter (where estacion_metro is not null) a800, count(*) filter (where distancia_metro_m<=500) a500, count(*) filter (where distancia_metro_m<=300) a300, count(distinct estacion_metro) estaciones from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='465311'",
+   "parametros": {},
+   "columnas": [
+    "total",
+    "a800",
+    "a500",
+    "a300",
+    "estaciones"
+   ],
+   "filas": [
+    [
+     12216,
+     3853,
+     2419,
+     826,
+     152
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 300
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) total, count(*) filter (where estacion_metro is not null) a800, count(*) filter (where distancia_metro_m<=500) a500, count(*) filter (where distancia_metro_m<=300) a300, count(distinct estacion_metro) estaciones from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='465311'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "ranking",
+     "radio_m": 500
+    },
+    "seleccion": {
+     "scian": [
+      "465311"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Papelerías cerca del Metro",
+     "texto": "Las papelerías de la ciudad que quedan cerca de alguna estación del Metro, vistas con su radio de cercanía.",
+     "nota_cautela": "Cada negocio cuenta solo en su estación más cercana; la distancia es en línea recta.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, micronegocios, lugar, estacion, giro_dominante, participacion_giro)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "ranking",
+     "radio_m": 500
+    },
+    "seleccion": {
+     "scian": [
+      "465311"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Papelerías cerca del Metro",
+     "texto": "Las papelerías de la ciudad que quedan cerca de alguna estación del Metro, vistas con su radio de cercanía.",
+     "nota_cautela": "Cada negocio cuenta solo en su estación más cercana; la distancia es en línea recta."
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Tomé \"cerca del Metro\" como la distancia en línea recta a la estación más cercana. Edición 2026-11 (corte 2026-11-25), papelerías (SCIAN 465311):\n\n- A 800 m o menos de alguna estación: 3,853\n- A 500 m o menos: 2,419\n- A 300 m o menos: 826\n\nEn toda la ciudad hay 12,216 papelerías, así que cerca de la cuarta parte está a 500 m o menos de una estación. Las 3,853 están alrededor de 152 estaciones distintas. Cada negocio cuenta solo en su estación más cercana.\n\nSi quiere una estación o una alcaldía en particular, dígame cuál y se la calculo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1414,
+    "tokens_cache_lectura": 91205,
+    "tokens_cache_escritura": 1499
+   }
+  ],
+  "dolares": 0.027032,
+  "segundos": 14.61
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,109 @@
+{
+ "clase": "respondio",
+ "texto": "Las dos cifras en bruto son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). La diferencia es de −17,877, es decir −3.8 %.\n\n**No es una comparación válida**, así que no se debe leer como cierres de negocios. La edición 2024-11 cambió de fuente. Cerca del 29.3 % de sus ids son nuevos y pasó del clasificador SCIAN 2018 al SCIAN 2023. Por eso la base la marca como no comparable con la anterior. La diferencia mezcla cambios reales con cambios de fuente y de clasificación.\n\nPara ver la evolución, compara 2024-11 con 2025-05 y 2026-05 (corte 2026-05-20), que sí son comparables entre sí. Si quieres, te lo calculo.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  },
+  {
+   "sql": "select 458216-476093 as dif, round((458216-476093)*100.0/476093,1) as pct",
+   "parametros": {},
+   "columnas": [
+    "dif",
+    "pct"
+   ],
+   "filas": [
+    [
+     -17877,
+     -3.8
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select 458216-476093 as dif, round((458216-476093)*100.0/476093,1) as pct"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Las dos cifras en bruto son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). La diferencia es de −17,877, es decir −3.8 %.\n\n**No es una comparación válida**, así que no se debe leer como cierres de negocios. La edición 2024-11 cambió de fuente. Cerca del 29.3 % de sus ids son nuevos y pasó del clasificador SCIAN 2018 al SCIAN 2023. Por eso la base la marca como no comparable con la anterior. La diferencia mezcla cambios reales con cambios de fuente y de clasificación.\n\nPara ver la evolución, compara 2024-11 con 2025-05 y 2026-05 (corte 2026-05-20), que sí son comparables entre sí. Si quieres, te lo calculo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 581,
+    "tokens_cache_lectura": 35947,
+    "tokens_cache_escritura": 501
+   }
+  ],
+  "dolares": 0.010673,
+  "segundos": 7.86
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

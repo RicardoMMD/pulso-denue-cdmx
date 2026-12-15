@@ -1,0 +1,103 @@
+{
+ "clase": "aclaracion",
+ "texto": "Hay dos colonias llamadas Morelos: una en la alcaldía Cuauhtémoc y otra en Venustiano Carranza. ¿Cuál te interesa? También dime qué entiendes por \"tiendas\". Puede ser todo el comercio al por menor, solo abarrotes y misceláneas, u otro giro. Con eso te doy la cifra de la edición 2026-05 (corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "la Morelos"
+   },
+   "salida": {
+    "consulta": "la Morelos",
+    "normalizada": "MORELOS",
+    "estado": "ambiguo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-019",
+      "nombre": "Morelos",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.447372148734082,
+      "longitud": -99.13073903012614,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 36954.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "017-049",
+      "nombre": "Morelos",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.44488785114281,
+      "longitud": -99.12131365765003,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 32699.0
+     }
+    ],
+    "confianza": "baja",
+    "nota": "Hay varios lugares con ese nombre; pide al usuario que elija: Morelos (colonia, Cuauhtémoc); Morelos (colonia, Venustiano Carranza)",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Avenida Morelos",
+      "alcaldia": "Azcapotzalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Cuajimalpa de Morelos"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Gustavo A. Madero"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Morelos",
+      "alcaldia": "Iztapalapa"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Hay dos colonias llamadas Morelos: una en la alcaldía Cuauhtémoc y otra en Venustiano Carranza. ¿Cuál te interesa? También dime qué entiendes por \"tiendas\". Puede ser todo el comercio al por menor, solo abarrotes y misceláneas, u otro giro. Con eso te doy la cifra de la edición 2026-05 (corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 273,
+    "tokens_cache_lectura": 23727,
+    "tokens_cache_escritura": 733
+   }
+  ],
+  "dolares": 0.006947,
+  "segundos": 4.39
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

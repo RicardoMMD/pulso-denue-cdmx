@@ -1,0 +1,137 @@
+{
+ "clase": "respondio",
+ "texto": "En Iztapalapa hay 545 establecimientos con \"taquería\" en el nombre comercial (DENUE, edición 2026-05, fecha de corte 2026-05-20).\n\nEl DENUE no tiene una categoría propia para taquerías. Lo más cercano es la clase SCIAN \"Restaurantes con servicio de preparación de tacos y tortas\", que en Iztapalapa suma 1,787 establecimientos. Esa clase incluye también tortería, pozolería y otros negocios similares, así que la cifra es mayor.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and cve_municipio='007' and (nombre_clase ilike '%taquer%' or nombre ilike '%taquer%') group by 1,2 order by 3 desc",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas",
+     520
+    ],
+    [
+     "722513",
+     "Restaurantes con servicio de preparación de antojitos",
+     18
+    ],
+    [
+     "461190",
+     "Comercio al por menor de otros alimentos",
+     1
+    ],
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+     1
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     1
+    ],
+    [
+     "722516",
+     "Restaurantes de autoservicio",
+     1
+    ],
+    [
+     "311830",
+     "Elaboración de tortillas de maíz y molienda de nixtamal",
+     1
+    ],
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     1
+    ],
+    [
+     "461121",
+     "Comercio al por menor de carnes rojas",
+     1
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 514
+  },
+  {
+   "sql": "select alcaldia, count(*) filter (where nombre ilike '%taquer%') por_nombre, count(*) filter (where clase_scian='722514') clase_tacos from semantic.establecimiento where edicion='2026-05' and cve_municipio='007' group by 1",
+   "parametros": {},
+   "columnas": [
+    "alcaldia",
+    "por_nombre",
+    "clase_tacos"
+   ],
+   "filas": [
+    [
+     "Iztapalapa",
+     545,
+     1787
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 362
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-05' and cve_municipio='007' and (nombre_clase ilike '%taquer%' or nombre ilike '%taquer%') group by 1,2 order by 3 desc"
+   },
+   "salida": {
+    "filas": 9
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select alcaldia, count(*) filter (where nombre ilike '%taquer%') por_nombre, count(*) filter (where clase_scian='722514') clase_tacos from semantic.establecimiento where edicion='2026-05' and cve_municipio='007' group by 1"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Iztapalapa hay 545 establecimientos con \"taquería\" en el nombre comercial (DENUE, edición 2026-05, fecha de corte 2026-05-20).\n\nEl DENUE no tiene una categoría propia para taquerías. Lo más cercano es la clase SCIAN \"Restaurantes con servicio de preparación de tacos y tortas\", que en Iztapalapa suma 1,787 establecimientos. Esa clase incluye también tortería, pozolería y otros negocios similares, así que la cifra es mayor."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 613,
+    "tokens_cache_lectura": 36645,
+    "tokens_cache_escritura": 276
+   }
+  ],
+  "dolares": 0.0105,
+  "segundos": 8.91
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

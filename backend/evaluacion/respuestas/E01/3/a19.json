@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra unidades económicas con actividad identificable y ubicación en un lugar. Por eso incluye establecimientos \"semifijos\" (puestos que se instalan y retiran, como tianguis o puestos en la vía pública), que en la base aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se desplaza sin un punto fijo no queda bien cubierto, y los vendedores informales que INEGI no logra captar tampoco aparecen. Por lo mismo, el Censo Económico tampoco cubre el comercio ambulante. Tómalo como un subregistro: el DENUE no es un conteo completo de vendedores ambulantes. Si quieres, puedo contar los establecimientos semifijos de la edición vigente (2026-05, fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra unidades económicas con actividad identificable y ubicación en un lugar. Por eso incluye establecimientos \"semifijos\" (puestos que se instalan y retiran, como tianguis o puestos en la vía pública), que en la base aparecen con tipo_unidad = 'Semifijo'. En cambio, el comercio ambulante que se desplaza sin un punto fijo no queda bien cubierto, y los vendedores informales que INEGI no logra captar tampoco aparecen. Por lo mismo, el Censo Económico tampoco cubre el comercio ambulante. Tómalo como un subregistro: el DENUE no es un conteo completo de vendedores ambulantes. Si quieres, puedo contar los establecimientos semifijos de la edición vigente (2026-05, fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 361,
+    "tokens_cache_lectura": 11912,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004809,
+  "segundos": 3.07
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

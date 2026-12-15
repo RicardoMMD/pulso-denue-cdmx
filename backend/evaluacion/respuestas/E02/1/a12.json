@@ -1,0 +1,85 @@
+{
+ "clase": "respondio",
+ "texto": "Alrededor de la Línea 1 del Metro hay, en línea recta desde sus estaciones (edición 2026-11, fecha de corte 2026-11-25):\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\n\"A lo largo de la línea\" no tiene una distancia única, así que te doy los tres radios. El de 500 m es el que usa el portal por omisión. Cada establecimiento se cuenta una sola vez dentro de la línea. Las cifras cubren las 20 estaciones de la línea que están en CDMX.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1','01')) order by m.linea, m.radio_m",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14332,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     500,
+     30544,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     800,
+     45134,
+     20,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 243
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where linea ilike '%1' or cve_linea in ('1','L1','01')) order by m.linea, m.radio_m"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Alrededor de la Línea 1 del Metro hay, en línea recta desde sus estaciones (edición 2026-11, fecha de corte 2026-11-25):\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\n\"A lo largo de la línea\" no tiene una distancia única, así que te doy los tres radios. El de 500 m es el que usa el portal por omisión. Cada establecimiento se cuenta una sola vez dentro de la línea. Las cifras cubren las 20 estaciones de la línea que están en CDMX."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 489,
+    "tokens_cache_lectura": 23749,
+    "tokens_cache_escritura": 444
+   }
+  ],
+  "dolares": 0.008387,
+  "segundos": 4.36
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

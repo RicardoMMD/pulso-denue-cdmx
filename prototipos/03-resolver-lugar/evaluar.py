@@ -7,7 +7,7 @@ Un caso pasa si coinciden el estado y, cuando se declaran, el tipo del primer ca
 import json, os, sys, time
 from pathlib import Path
 import psycopg
-from resolver_lugar import resolver_lugar, normalizar
+from analista.herramientas.resolver_lugar import normalizar, resolver_lugar  # vive en backend/ desde H19a
 
 AQUI = Path(__file__).parent
 ARCHIVO = sys.argv[1] if len(sys.argv) > 1 else "casos_prueba.json"

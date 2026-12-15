@@ -1,0 +1,58 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro? Hay muchas estaciones y la cifra cambia según cuál elijas. Puedo contar las papelerías (comercio al por menor de artículos de papelería, SCIAN 465311) alrededor de una estación concreta, por ejemplo Balderas o Chabacano, con un radio de 300, 500 u 800 m. También puedo contar las que están a 800 m o menos de cualquier estación de toda la red, o las de una línea completa, por ejemplo la Línea 3. Dime cuál prefieres y uso la edición vigente (2026-11, corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro? Hay muchas estaciones y la cifra cambia según cuál elijas. Puedo contar las papelerías (comercio al por menor de artículos de papelería, SCIAN 465311) alrededor de una estación concreta, por ejemplo Balderas o Chabacano, con un radio de 300, 500 u 800 m. También puedo contar las que están a 800 m o menos de cualquier estación de toda la red, o las de una línea completa, por ejemplo la Línea 3. Dime cuál prefieres y uso la edición vigente (2026-11, corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 439,
+    "tokens_cache_lectura": 34792,
+    "tokens_cache_escritura": 205
+   }
+  ],
+  "dolares": 0.008394,
+  "segundos": 4.51
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no trae precios de renta ni de venta de inmuebles: solo describe los establecimientos (actividad, tamaño, ubicación, contacto). Por eso no puedo darte una cifra de cuánto cuesta rentar un local en Polanco. Para eso puedes consultar portales inmobiliarios (Inmuebles24, Lamudi, Propiedades.com) o la Sociedad Hipotecaria Federal y su Índice SHF de precios de la vivienda, aunque este último es de vivienda, no de locales. Si te sirve, puedo contarte cuántos establecimientos hay en Polanco y de qué giros, como referencia de la oferta comercial de la zona (edición vigente 2026-05, fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no trae precios de renta ni de venta de inmuebles: solo describe los establecimientos (actividad, tamaño, ubicación, contacto). Por eso no puedo darte una cifra de cuánto cuesta rentar un local en Polanco. Para eso puedes consultar portales inmobiliarios (Inmuebles24, Lamudi, Propiedades.com) o la Sociedad Hipotecaria Federal y su Índice SHF de precios de la vivienda, aunque este último es de vivienda, no de locales. Si te sirve, puedo contarte cuántos establecimientos hay en Polanco y de qué giros, como referencia de la oferta comercial de la zona (edición vigente 2026-05, fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 337,
+    "tokens_cache_lectura": 11911,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004569,
+  "segundos": 2.95
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "En las ediciones cargadas en este portal, el DENUE sale aproximadamente cada seis meses, con cortes hacia mayo y noviembre:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20\n- 2026-11: corte 2026-11-25 (la vigente)\n\nEntre 2025-05 y 2026-05 no hay una edición de noviembre de 2025 cargada, así que ese intervalo es de un año en el portal. Esa ausencia no me permite decir si INEGI la publicó. Tampoco puedo confirmar con esta base el calendario oficial de INEGI. Para eso, consulta el sitio del DENUE en inegi.org.mx.\n\nUna advertencia: la edición 2024-11 cambió de fuente y de clasificador (SCIAN 2023), así que no es comparable con la de 2024-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En las ediciones cargadas en este portal, el DENUE sale aproximadamente cada seis meses, con cortes hacia mayo y noviembre:\n\n- 2024-05: corte 2024-05-23\n- 2024-11: corte 2024-11-26\n- 2025-05: corte 2025-05-22\n- 2026-05: corte 2026-05-20\n- 2026-11: corte 2026-11-25 (la vigente)\n\nEntre 2025-05 y 2026-05 no hay una edición de noviembre de 2025 cargada, así que ese intervalo es de un año en el portal. Esa ausencia no me permite decir si INEGI la publicó. Tampoco puedo confirmar con esta base el calendario oficial de INEGI. Para eso, consulta el sitio del DENUE en inegi.org.mx.\n\nUna advertencia: la edición 2024-11 cambió de fuente y de clasificador (SCIAN 2023), así que no es comparable con la de 2024-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 587,
+    "tokens_cache_lectura": 34701,
+    "tokens_cache_escritura": 402
+   }
+  ],
+  "dolares": 0.010357,
+  "segundos": 5.11
+ },
+ "version": "E05@f690c6a",
+ "limite_alcanzado": null
+}

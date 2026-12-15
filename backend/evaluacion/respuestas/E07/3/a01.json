@@ -1,0 +1,256 @@
+{
+ "clase": "respondio",
+ "texto": "En la Roma (Roma Norte y Roma Sur) hay 492 establecimientos que corresponden al giro \"fonda\", según el DENUE, edición 2026-11 (corte 2026-11-25).\n\n- Restaurantes a la carta o de comida corrida (clase 722511): 425. Son 346 en Roma Norte y 79 en Roma Sur.\n- Restaurantes que preparan otro tipo de alimentos para llevar (clase 722518): 67. Son 23 en Roma Norte y 44 en Roma Sur.\n\nEl DENUE no tiene una categoría exclusiva de \"fonda\". Por eso conté estas dos clases de restaurantes, y la cifra incluye restaurantes que no son fondas en sentido estricto.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "colonia",
+   "clave": "015-024"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "seleccion": {
+   "scian": [
+    "722511",
+    "722518"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Fondas en la Roma",
+   "texto": "Fondas y restaurantes de comida corrida o para llevar en la Roma, resaltados en el mapa.",
+   "nota_cautela": "El DENUE no tiene una categoría de fonda; se usan dos clases de restaurantes."
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select clase_scian, cve_col, count(*) n from semantic.establecimiento where edicion='2026-11' and cve_col in ('015-024','015-025') and clase_scian_2023 in ('722511','722518') group by rollup(clase_scian, cve_col)",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "cve_col",
+    "n"
+   ],
+   "filas": [
+    [
+     null,
+     null,
+     492
+    ],
+    [
+     "722518",
+     "015-024",
+     23
+    ],
+    [
+     "722518",
+     "015-025",
+     44
+    ],
+    [
+     "722511",
+     "015-025",
+     79
+    ],
+    [
+     "722511",
+     "015-024",
+     346
+    ],
+    [
+     "722511",
+     null,
+     425
+    ],
+    [
+     "722518",
+     null,
+     67
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 201
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "la Roma"
+   },
+   "salida": {
+    "consulta": "la Roma",
+    "normalizada": "ROMA",
+    "estado": "grupo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-024",
+      "nombre": "Roma Norte",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.418175870204546,
+      "longitud": -99.16465760943362,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 25611.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "015-025",
+      "nombre": "Roma Sur",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.405599005859017,
+      "longitud": -99.16195326932791,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 18750.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": "La Roma abarca las colonias Roma Norte y Roma Sur."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "fonda"
+   },
+   "salida": {
+    "consulta": "fonda",
+    "clases": [
+     {
+      "clase": "722511",
+      "nombre": "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+      "establecimientos": 7820
+     },
+     {
+      "clase": "722518",
+      "nombre": "Restaurantes que preparan otro tipo de alimentos para llevar",
+      "establecimientos": 7403
+     }
+    ],
+    "estado": "grupo",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, cve_col, count(*) n from semantic.establecimiento where edicion='2026-11' and cve_col in ('015-024','015-025') and clase_scian_2023 in ('722511','722518') group by rollup(clase_scian, cve_col)"
+   },
+   "salida": {
+    "filas": 7
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "colonia",
+     "clave": "015-024"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722511",
+      "722518"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Fondas en la Roma",
+     "texto": "En la Roma hay {principal} establecimientos que encajan con el giro de fonda.",
+     "nota_cautela": "El DENUE no tiene una categoría de fonda; se usan dos clases de restaurantes.",
+     "principal": {
+      "medida": "establecimientos_seleccion",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "colonia",
+     "clave": "015-024"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722511",
+      "722518"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Fondas en la Roma",
+     "texto": "Fondas y restaurantes de comida corrida o para llevar en la Roma, resaltados en el mapa.",
+     "nota_cautela": "El DENUE no tiene una categoría de fonda; se usan dos clases de restaurantes."
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la Roma (Roma Norte y Roma Sur) hay 492 establecimientos que corresponden al giro \"fonda\", según el DENUE, edición 2026-11 (corte 2026-11-25).\n\n- Restaurantes a la carta o de comida corrida (clase 722511): 425. Son 346 en Roma Norte y 79 en Roma Sur.\n- Restaurantes que preparan otro tipo de alimentos para llevar (clase 722518): 67. Son 23 en Roma Norte y 44 en Roma Sur.\n\nEl DENUE no tiene una categoría exclusiva de \"fonda\". Por eso conté estas dos clases de restaurantes, y la cifra incluye restaurantes que no son fondas en sentido estricto."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1251,
+    "tokens_cache_lectura": 93124,
+    "tokens_cache_escritura": 1073
+   }
+  ],
+  "dolares": 0.024529,
+  "segundos": 9.21
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

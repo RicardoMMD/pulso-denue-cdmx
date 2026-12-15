@@ -1,0 +1,58 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro? Las papelerías cambian mucho de una estación a otra, por ejemplo Balderas, Pino Suárez o Chapultepec. Dime la estación y te doy el conteo. También puedo contar las papelerías que están a 800 m o menos de cualquier estación de la ciudad. Dime si prefieres esa opción. Si quieres un radio distinto, como 300 o 500 m, indícalo.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro? Las papelerías cambian mucho de una estación a otra, por ejemplo Balderas, Pino Suárez o Chapultepec. Dime la estación y te doy el conteo. También puedo contar las papelerías que están a 800 m o menos de cualquier estación de la ciudad. Dime si prefieres esa opción. Si quieres un radio distinto, como 300 o 500 m, indícalo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 552,
+    "tokens_cache_lectura": 35820,
+    "tokens_cache_escritura": 209
+   }
+  ],
+  "dolares": 0.009636,
+  "segundos": 4.66
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

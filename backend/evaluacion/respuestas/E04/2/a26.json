@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE pulso que consulto no puede responder eso. Mi serie empieza en la edición 2024-05, así que no tengo datos de 2020. Además, el DENUE registra los establecimientos vigentes en cada corte y no explica por qué cierra un negocio, por lo que no se pueden atribuir cierres a la pandemia. Lo más cercano son las bajas entre ediciones, de 2024 a 2026, pero eso no es lo que preguntas. Para 2020 puedes consultar el estudio «Estadísticas sobre el impacto económico de la COVID-19 en las empresas» (ECOVID-IE) del INEGI, o las ediciones históricas del DENUE en inegi.org.mx.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE pulso que consulto no puede responder eso. Mi serie empieza en la edición 2024-05, así que no tengo datos de 2020. Además, el DENUE registra los establecimientos vigentes en cada corte y no explica por qué cierra un negocio, por lo que no se pueden atribuir cierres a la pandemia. Lo más cercano son las bajas entre ediciones, de 2024 a 2026, pero eso no es lo que preguntas. Para 2020 puedes consultar el estudio «Estadísticas sobre el impacto económico de la COVID-19 en las empresas» (ECOVID-IE) del INEGI, o las ediciones históricas del DENUE en inegi.org.mx."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 320,
+    "tokens_cache_lectura": 17401,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.004948,
+  "segundos": 2.84
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

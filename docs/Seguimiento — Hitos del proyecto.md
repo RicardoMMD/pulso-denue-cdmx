@@ -1,6 +1,6 @@
 # Pulso DENUE CDMX — Seguimiento de hitos
 
-Actualizado: 22 nov 2026 · Fuente de las decisiones: `docs/Pulso DENUE CDMX — Síntesis del proyecto.md` · Orden de trabajo: `docs/Plan de desarrollo — Primera versión.md`
+Actualizado: 14 dic 2026 · Fuente de las decisiones: `docs/Pulso DENUE CDMX — Síntesis del proyecto.md` · Orden de trabajo: `docs/Plan de desarrollo — Primera versión.md`
 
 Este documento lista los hitos para llegar a la primera versión pública y lo que queda para la segunda. Cada hito dice qué entrega, cuándo se da por terminado y de qué depende. Al cerrar un hito, se marca aquí y se registra el resultado en la síntesis.
 
@@ -16,11 +16,11 @@ Este documento lista los hitos para llegar a la primera versión pública y lo q
 | H04 | Prototipo 1: cobertura y compuerta de conglomerados | Validación | ✅ | H02 |
 | H05 | Prototipo 2: renderizador sin mapa base | Validación | ✅ | H02 |
 | H06 | Prototipo 3: resolver lugar | Validación | ✅ | H03 |
-| H07 | Carga de la edición DENUE 11/2026 | Datos | ⬜ | H02 |
+| H07 | Carga de la edición DENUE 11/2026 | Datos | ✅ | H02 |
 | H08 | Sistema visual | Definición | ✅ | H05 |
 | H09 | Contrato de escena | Definición | ✅ | H03 |
 | H10 | Traducir giro: glosario y embeddings | Definición | ✅ | H03 |
-| H11 | Banco de evaluación del Analista | Definición | ⬜ | H06, H10 |
+| H11 | Banco de evaluación del Analista | Definición | ✅ | H06, H10 |
 | H12 | Guion de "Vida comercial del Metro" | Definición | ✅ | H09 |
 | H13 | Paquete estático y prueba de paridad | Construcción | ⬜ | H09 |
 | H14 | Backend: validación y persistencia de paneles | Construcción | ⬜ | H09 |
@@ -28,7 +28,7 @@ Este documento lista los hitos para llegar a la primera versión pública y lo q
 | H16 | Escenas de la primera versión | Construcción | ⬜ | H13, H15 |
 | H17 | Vista exacta y componentes 2D | Construcción | ⬜ | H09, H13 |
 | H18 | Recorridos de autor | Construcción | ⬜ | H15, H16 |
-| H19 | El Analista: orquestación y herramientas | Analista | ⬜ | H06, H10, H14 |
+| H19 | El Analista: orquestación y herramientas | Analista | 🟡 | H06, H09, H10, H11 (H19b: H14) |
 | H20 | El Analista: caché, límites y observabilidad | Analista | ⬜ | H19 |
 | H21 | Historia "Vida comercial del Metro" | Contenido | ⬜ | H12, H16, H18 |
 | H22 | Página de metodología | Contenido | ⬜ | H03, H04 |
@@ -74,11 +74,22 @@ Herramienta determinista sobre `semantic.lugar` y un glosario CDMX.
 
 ## Fase 3 · Datos
 
-### H07 · Carga de la edición DENUE 11/2026 ⬜
+### H07 · Carga de la edición DENUE 11/2026 ✅
 INEGI publica la edición el 25 nov 2026. Es la primera recarga real: prueba el pipeline de punta a punta.
 - **Trabajo:** descargar, cargar a `raw`, reconstruir `staging`, `core` y `semantic`; revisar la reconciliación (métodos id, difuso, salto y reúso) y el cierre de bajas del SCD tipo 2.
 - **Terminado cuando:** la nueva edición queda como vigente, la tasa de ids nuevos y las bajas son plausibles frente a las ediciones previas, y el resultado del prototipo 1 se vuelve a medir.
 - **Decisión que habilita:** qué edición anterior se usa para comparar en el portal.
+- **Plan:** `docs/changes/2026-11-22-h07-carga-2026-11/plan.md`.
+- **Resultado (13–14 dic 2026):**
+  - La 11/2026 es la vigente: 463 740 filas (+0.2 %), SCIAN 2023, comparable con la 05/2026 (0.22 % de ids nuevos).
+  - Reconciliación: 462 719 ids iguales, 174 por salto de id, 845 altas y 10 bajas. Plausible: INEGI dice que la edición de noviembre se actualiza sobre todo en los establecimientos grandes, y así se ve.
+  - El archivo cambió de formato (43 columnas, `CVEGEO` nueva, `ageb` y `manzana` renombradas); el cargador lo lee por nombre sin cambiar `raw.denue`.
+  - INEGI corrigió el nombre de 42 clases a la redacción SCIAN 2023; los códigos no cambian.
+  - Compuerta del prototipo 1: 82.7 %, verde.
+  - Regenerados: referencias del contrato, esquema del prompt, cifras esperadas del banco y catálogo y vectores de traducir giro. `make verify` en verde.
+  - De paso: `colonia_gemela` de 67 a 5 minutos, catálogo de traducir giro reproducible y cada experimento del Analista calificado con su propia edición.
+  - Repaso: `laboratorio/ediciones.html`. Detalle en la síntesis, "Resultado de la carga 11/2026".
+  - **Decidido (14 dic 2026):** el portal compara la 11/2026 con la 05/2026, la inmediata anterior (no hay 11/2025).
 
 ## Fase 4 · Definición
 
@@ -105,10 +116,17 @@ Segunda herramienta crítica del Analista: lenguaje común a clases SCIAN ("tien
   - **Vectores (D3):** en archivo, no en pgvector. Son 948 vectores (2.9 MB) y la búsqueda en memoria tarda menos de 1 ms; lo caro es convertir la pregunta en vector, y eso exige cargar el modelo en el backend de todos modos. pgvector se reconsidera si una herramienta necesita buscar por significado entre los 460 mil establecimientos o en las notas de metodología.
 - **Pasa a otros hitos:** banco ciego de la versión corregida (H11); cómo carga el modelo el backend en el VPS, catálogo de clases y vectores por edición y «cerca del metro» (H19); leer la licencia de Gemma antes de publicar (H25); regenerar catálogo y vectores con la edición 11/2026 (H07).
 
-### H11 · Banco de evaluación del Analista ⬜
+### H11 · Banco de evaluación del Analista ✅
 Preguntas sobre CDMX con respuestas verificadas a mano contra `semantic`.
 - **Entregables:** al menos 20 preguntas para la primera versión (cuantitativas, metodológicas y mixtas), con cifra esperada, consulta de referencia y escena esperada; casos reales de usuarios para resolver lugar.
 - **Terminado cuando:** corre en integración continua y reporta acierto por tipo de pregunta.
+- **Plan (22 nov 2026):** se trabaja junto con H19a como un solo subproyecto, con línea base temprana y registro de experimentos. Plan en `docs/changes/2026-11-22-h11-banco-analista/plan.md`.
+- **Resultado (1 dic 2026):**
+  - **Banco:** 50 casos en `backend/evaluacion/banco/`. Son 30 de ajuste y 20 ciegos; los ciegos los escribió un agente aislado. Ninguna cifra está escrita a mano: salen de referencias sobre `semantic`, y la primera edición es `esperado/2026-05.json`. `make ci` revisa forma, SQL, catálogo y cobertura sin base, y `make verify` vuelve a correr las referencias.
+  - **Calificador:** criterios por separado, regla de cifras sin consulta con lectura de números de México y diagnóstico de lugar y clases.
+  - **Informe:** comparación caso por caso, con casos inestables, arreglados y rotos.
+  - **Línea base del Analista (H19a):** 10 a 11 de 30, a US$0.25 por corrida. Está en `backend/evaluacion/experimentos.md`.
+  - Pendiente: que Ricardo revise que las preguntas ciegas suenen a CDMX.
 
 ### H12 · Guion de "Vida comercial del Metro" ✅
 Historia de 5 a 8 paneles sobre Corredores del Metro (modos línea y ranking).
@@ -152,10 +170,15 @@ Movimientos de cámara diseñados en Theatre.js y reproducidos con GSAP desde un
 
 ## Fase 6 · El Analista
 
-### H19 · Orquestación y herramientas ⬜
+### H19 · Orquestación y herramientas 🟡
 Ciclo de uso de herramientas de la API de Claude: Haiku clasifica, resuelve lugares y traduce giros; Sonnet escribe SQL, interpreta y redacta.
 - **Entregables:** las cinco herramientas (resolver lugar, traducir giro, consultar datos, buscar metodología, construir escena); text-to-SQL con validación sqlglot sobre vistas autorizadas; RAG metodológico; respuesta con cifra, fecha de corte, consulta usada y panel.
 - **Terminado cuando:** supera el banco de evaluación (H11) y nunca escribe cifras que no vengan de una consulta.
+- **Decidido (22 nov 2026): se parte en dos.**
+  - **H19a · El Analista como librería** (`backend/analista/`): ciclo de herramientas, las cinco herramientas y el prompt, medido contra el banco de H11. *Construir escena* valida con `contracts.validar` (H09), así que no espera a H14. Se trabaja junto con H11.
+  - **H19b · Integración con la API:** guarda cada respuesta como panel (`app.panel`, `/p/{id}`) con resultados congelados. Espera a H14.
+  - La respuesta del Analista se define desde H19a como modelo Pydantic, para que H19b la guarde tal cual.
+- **Avance de H19a (14 dic 2026):** las cinco herramientas en el Analista (consultar datos, resolver lugar, traducir giro, construir escena y buscar metodología), más la revisión de cifras al responder. Banco de ajuste: **26 a 29 de 30** (E07), desde 10 a 11 en la línea base (E00); ningún número sin consulta en 90 respuestas. El afinado queda en pausa por decisión de Ricardo (14 dic 2026); al retomarlo: E08 (escenas abandonadas), qué debe dar a17 y la corrida ciega. Registro en `backend/evaluacion/experimentos.md` y repaso en `laboratorio/analista.html`; gastado ~US$9.95 de US$15.
 
 ### H20 · Caché, límites y observabilidad ⬜
 - **Entregables:** caché de intención; límites por IP, conversación y pregunta; Cloudflare Turnstile; presupuesto con modo degradado; Langfuse autoalojado.
@@ -202,7 +225,7 @@ Ciclo de uso de herramientas de la API de Claude: Haiku clasifica, resuelve luga
 
 | Decisión | Cuándo se toma | Hito que la necesita |
 | --- | --- | --- |
-| Edición anterior para comparar en el portal | Tras H07 | H13, H22 |
+| ~~Edición anterior para comparar en el portal~~ Decidido: 05/2026 (14 dic 2026) | Tras H07 | H13, H22 |
 | Paleta, tipografía y tratamiento de luz | H08 | H15 |
 | Guion completo de las dos historias | H12 y H27 | H21 |
 | Proveedor de embeddings (Voyage AI o modelo local) | H10 | H19 |

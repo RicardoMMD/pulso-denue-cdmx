@@ -1,0 +1,69 @@
+{
+ "clase": "respondio",
+ "texto": "En la alcaldía Cuauhtémoc hay 60,831 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.1 % de sus 67,534 establecimientos. Fuente: DENUE edición 2026-05, fecha de corte 2026-05-20.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select micronegocios, establecimientos, pct_micronegocios, (select fecha_corte from semantic.edicion where edicion='2026-05') fc from semantic.resumen_territorio where edicion='2026-05' and nivel='alcaldia' and territorio ilike 'Cuauht%'",
+   "parametros": {},
+   "columnas": [
+    "micronegocios",
+    "establecimientos",
+    "pct_micronegocios",
+    "fc"
+   ],
+   "filas": [
+    [
+     60831,
+     67534,
+     0.9007,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select micronegocios, establecimientos, pct_micronegocios, (select fecha_corte from semantic.edicion where edicion='2026-05') fc from semantic.resumen_territorio where edicion='2026-05' and nivel='alcaldia' and territorio ilike 'Cuauht%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la alcaldía Cuauhtémoc hay 60,831 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.1 % de sus 67,534 establecimientos. Fuente: DENUE edición 2026-05, fecha de corte 2026-05-20."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 323,
+    "tokens_cache_lectura": 22502,
+    "tokens_cache_escritura": 222
+   }
+  ],
+  "dolares": 0.006047,
+  "segundos": 4.47
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

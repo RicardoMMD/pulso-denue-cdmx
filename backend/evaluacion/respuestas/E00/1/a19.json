@@ -1,0 +1,72 @@
+{
+ "clase": "respondio",
+ "texto": "En parte. El DENUE registra establecimientos con ubicación identificable. Eso incluye los puestos \"semifijos\", que se instalan y se retiran, como los de tianguis o los puestos en vía pública con lugar establecido. No registra al comercio ambulante que se desplaza sin un lugar fijo.\n\nEn la edición 2026-05 (fecha de corte 2026-05-20) la CDMX tiene 462,729 establecimientos. De ellos, 20,586 son semifijos y 442,143 son fijos.\n\nLos semifijos no equivalen al total de vendedores ambulantes. Quedan fuera los que no tienen lugar fijo y los que nunca fueron censados. Los Censos Económicos tampoco cubren el comercio ambulante. Para una cifra de informalidad o de ambulantaje conviene consultar la ENOE de INEGI, que mide empleo informal.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo_unidad, count(*) n, max(fecha_corte) fc from semantic.establecimiento where edicion='2026-05' group by 1",
+   "parametros": {},
+   "columnas": [
+    "tipo_unidad",
+    "n",
+    "fc"
+   ],
+   "filas": [
+    [
+     "Fijo",
+     442143,
+     "2026-05-20"
+    ],
+    [
+     "Semifijo",
+     20586,
+     "2026-05-20"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 463
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo_unidad, count(*) n, max(fecha_corte) fc from semantic.establecimiento where edicion='2026-05' group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En parte. El DENUE registra establecimientos con ubicación identificable. Eso incluye los puestos \"semifijos\", que se instalan y se retiran, como los de tianguis o los puestos en vía pública con lugar establecido. No registra al comercio ambulante que se desplaza sin un lugar fijo.\n\nEn la edición 2026-05 (fecha de corte 2026-05-20) la CDMX tiene 462,729 establecimientos. De ellos, 20,586 son semifijos y 442,143 son fijos.\n\nLos semifijos no equivalen al total de vendedores ambulantes. Quedan fuera los que no tienen lugar fijo y los que nunca fueron censados. Los Censos Económicos tampoco cubren el comercio ambulante. Para una cifra de informalidad o de ambulantaje conviene consultar la ENOE de INEGI, que mide empleo informal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 583,
+    "tokens_cache_lectura": 22404,
+    "tokens_cache_escritura": 384
+   }
+  ],
+  "dolares": 0.009042,
+  "segundos": 7.34
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

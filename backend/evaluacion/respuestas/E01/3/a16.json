@@ -1,0 +1,101 @@
+{
+ "clase": "respondio",
+ "texto": "En el DENUE de la Ciudad de México (edición 2026-05, fecha de corte 2026-05-20), comparada con la edición anterior (2025-05), aparecen **7,446 establecimientos nuevos**. Otros 2,092 reaparecen: faltaron en alguna edición y volvieron con el mismo id. En total son 9,538 entradas.\n\nEn el mismo periodo hubo 7,571 bajas, así que el cambio neto es de +1,967 establecimientos.\n\nOtra forma de medirlo es por la fecha de alta que declara INEGI. Con ella, 9,625 establecimientos tienen alta posterior a mayo de 2025.\n\nEstas cifras reflejan los registros del directorio. No son aperturas o cierres exactos, porque el DENUE puede tardar en registrar un negocio o en darlo de baja.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where edicion='2026-05' group by 1,2,3",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "neto"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     7446,
+     2092,
+     7571,
+     1967
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  },
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-05' and fecha_alta > date '2025-05-01'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     9625
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 476
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas, sum(cambio_neto) neto from semantic.dinamica d join semantic.edicion e using(edicion) where edicion='2026-05' group by 1,2,3"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-05' and fecha_alta > date '2025-05-01'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el DENUE de la Ciudad de México (edición 2026-05, fecha de corte 2026-05-20), comparada con la edición anterior (2025-05), aparecen **7,446 establecimientos nuevos**. Otros 2,092 reaparecen: faltaron en alguna edición y volvieron con el mismo id. En total son 9,538 entradas.\n\nEn el mismo periodo hubo 7,571 bajas, así que el cambio neto es de +1,967 establecimientos.\n\nOtra forma de medirlo es por la fecha de alta que declara INEGI. Con ella, 9,625 establecimientos tienen alta posterior a mayo de 2025.\n\nEstas cifras reflejan los registros del directorio. No son aperturas o cierres exactos, porque el DENUE puede tardar en registrar un negocio o en darlo de baja."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 837,
+    "tokens_cache_lectura": 23828,
+    "tokens_cache_escritura": 586
+   }
+  ],
+  "dolares": 0.01223,
+  "segundos": 9.2
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

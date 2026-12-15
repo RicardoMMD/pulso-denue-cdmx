@@ -1,0 +1,89 @@
+{
+ "clase": "respondio",
+ "texto": "Tomé \"papelerías\" como las tiendas de artículos de papelería al por menor (clase SCIAN 465311). En la edición 2026-05 del DENUE (fecha de corte 2026-05-20), de 12,213 papelerías en la CDMX, 3,852 están a 800 m o menos de una estación del Metro en línea recta. Con otros radios, son 2,419 a 500 m o menos y 826 a 300 m o menos.\n\nCada negocio cuenta solo en su estación más cercana. Si hablas de una estación en particular, dime cuál y la consulto. Si quieres incluir papelerías al por mayor, o la fabricación de productos de papelería, también puedo sumarlas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) total, count(estacion_metro) cerca_800, count(*) filter (where distancia_metro_m<=500) cerca_500, count(*) filter (where distancia_metro_m<=300) cerca_300 from semantic.establecimiento where edicion='2026-05' and nombre_clase ilike '%papeler%' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "total",
+    "cerca_800",
+    "cerca_500",
+    "cerca_300"
+   ],
+   "filas": [
+    [
+     "322230",
+     "Fabricación de productos de papelería",
+     49,
+     35,
+     22,
+     4
+    ],
+    [
+     "433410",
+     "Comercio al por mayor de artículos de papelería",
+     325,
+     226,
+     182,
+     65
+    ],
+    [
+     "465311",
+     "Comercio al por menor de artículos de papelería",
+     12213,
+     3852,
+     2419,
+     826
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 505
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) total, count(estacion_metro) cerca_800, count(*) filter (where distancia_metro_m<=500) cerca_500, count(*) filter (where distancia_metro_m<=300) cerca_300 from semantic.establecimiento where edicion='2026-05' and nombre_clase ilike '%papeler%' group by 1,2"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Tomé \"papelerías\" como las tiendas de artículos de papelería al por menor (clase SCIAN 465311). En la edición 2026-05 del DENUE (fecha de corte 2026-05-20), de 12,213 papelerías en la CDMX, 3,852 están a 800 m o menos de una estación del Metro en línea recta. Con otros radios, son 2,419 a 500 m o menos y 826 a 300 m o menos.\n\nCada negocio cuenta solo en su estación más cercana. Si hablas de una estación en particular, dime cuál y la consulto. Si quieres incluir papelerías al por mayor, o la fabricación de productos de papelería, también puedo sumarlas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 668,
+    "tokens_cache_lectura": 22492,
+    "tokens_cache_escritura": 526
+   }
+  ],
+  "dolares": 0.010256,
+  "segundos": 5.97
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

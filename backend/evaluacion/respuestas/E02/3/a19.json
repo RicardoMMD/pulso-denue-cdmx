@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos, y eso incluye los que se instalan y se retiran, que aparecen como tipo de unidad \"Semifijo\" (por ejemplo, puestos de tianguis o de calle con un lugar habitual). El comercio ambulante en sentido estricto, que se mueve sin un punto fijo, no está bien cubierto. Es probable que muchos vendedores informales no estén en el directorio. Por eso el DENUE no sirve para saber cuántos ambulantes hay en la Ciudad de México. Tampoco los cubre el Censo Económico. Puedes ver cuántos semifijos hay en una alcaldía o en la ciudad, pero esa cifra no es el total de ambulantes. Para dimensionar el comercio informal, una fuente más adecuada es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI. Si quieres, consulto cuántos establecimientos semifijos hay en la edición vigente (2026-11, corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos, y eso incluye los que se instalan y se retiran, que aparecen como tipo de unidad \"Semifijo\" (por ejemplo, puestos de tianguis o de calle con un lugar habitual). El comercio ambulante en sentido estricto, que se mueve sin un punto fijo, no está bien cubierto. Es probable que muchos vendedores informales no estén en el directorio. Por eso el DENUE no sirve para saber cuántos ambulantes hay en la Ciudad de México. Tampoco los cubre el Censo Económico. Puedes ver cuántos semifijos hay en una alcaldía o en la ciudad, pero esa cifra no es el total de ambulantes. Para dimensionar el comercio informal, una fuente más adecuada es la Encuesta Nacional de Ocupación y Empleo (ENOE) de INEGI. Si quieres, consulto cuántos establecimientos semifijos hay en la edición vigente (2026-11, corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 426,
+    "tokens_cache_lectura": 11918,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00546,
+  "segundos": 4.23
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

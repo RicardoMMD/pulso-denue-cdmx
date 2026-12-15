@@ -25,7 +25,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .escena import Estado
 from .herencia import heredar
-from .referencias import Referencias, cargar
+from .referencias import DIRECTORIO, Referencias, cargar
 from .validar import Contexto, ErrorValidacion, EstadoInvalido, a_ruta, errores_estructura, validar, validar_estructura
 
 RAIZ_REPO = Path(__file__).resolve().parents[2]
@@ -100,7 +100,7 @@ def validar_archivo(ruta: Path) -> list[ErrorHistoria]:
         return [ErrorHistoria(ruta.name, None, ErrorValidacion(1, "", "yaml_invalido", "la historia debe ser un mapa"))]
     edicion = (datos.get("paneles") or [{}])[0].get("estado", {}).get("edicion") if isinstance(datos.get("paneles"), list) else None
     try:
-        ref = cargar(edicion or "2026-05")
+        ref = cargar(edicion or sorted(p.stem for p in DIRECTORIO.glob("*.json"))[-1])   # sin edición: la más reciente
     except FileNotFoundError:
         return [ErrorHistoria(ruta.name, 1, ErrorValidacion(
             2, "/edicion", "edicion_no_disponible", f"edicion: no hay archivo de referencias para {edicion}"))]

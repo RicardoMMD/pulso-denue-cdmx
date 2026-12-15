@@ -5,7 +5,7 @@ Construye `staging` y `core` en la base `pulso_denue` (clúster 18 del VPS).
 ```bash
 ssh -f -N -L 55432:localhost:5433 vps          # túnel
 cd pipeline && set -a && . ../.env && set +a
-uv run python cargar_raw.py 2026-05 ../data/raw/vigente/conjunto_de_datos/denue_inegi_09_.csv 2026-05-20   # DENUE a raw
+uv run python cargar_raw.py 2026-11 ../data/raw/vigente/conjunto_de_datos/denue_inegi_09_.csv 2026-11-25   # DENUE a raw (la vigente)
 uv run python cargar_externas.py                                                                          # colonias, mercados, tianguis a raw
 uv run python cargar_osm_comercio.py                                                                      # áreas comerciales de OSM a raw
 uv run python cargar_ce.py                                                                                # Censos Económicos 2024 a raw

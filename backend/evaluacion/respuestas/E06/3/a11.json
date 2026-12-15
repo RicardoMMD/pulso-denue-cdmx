@@ -1,0 +1,214 @@
+{
+ "clase": "respondio",
+ "texto": "Hay 14 estéticas (salones y clínicas de belleza y peluquerías, clase SCIAN 812110) a 300 metros o menos del metro Insurgentes. La distancia es en línea recta y cuenta los negocios cuya estación más cercana es Insurgentes. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25).",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "estacion_metro",
+   "clave": "INSURGENTES"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "linea",
+   "radio_m": 300
+  },
+  "seleccion": {
+   "scian": [
+    "812110"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Estéticas junto al metro Insurgentes",
+   "texto": "Salones de belleza y peluquerías resaltados en un radio corto de la estación.",
+   "nota_cautela": "Distancia en línea recta; el DENUE solo registra lo declarado."
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and estacion_metro='Insurgentes' and distancia_metro_m<=300 and clase_scian_2023='812110'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     14
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 411
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Insurgentes"
+   },
+   "salida": {
+    "consulta": "metro Insurgentes",
+    "normalizada": "INSURGENTES",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "INSURGENTES",
+      "nombre": "Insurgentes",
+      "alcaldia": null,
+      "latitud": 19.423790799999992,
+      "longitud": -99.1629706,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "estéticas"
+   },
+   "salida": {
+    "consulta": "estéticas",
+    "clases": [
+     {
+      "clase": "812110",
+      "nombre": "Salones y clínicas de belleza y peluquerías",
+      "establecimientos": 23565
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and estacion_metro='Insurgentes' and distancia_metro_m<=300 and clase_scian_2023='812110'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "INSURGENTES",
+     "radio_m": 300
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 300
+    },
+    "seleccion": {
+     "scian": [
+      "812110"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Estéticas junto al metro Insurgentes",
+     "texto": "Alrededor de la estación hay {principal} salones de belleza y peluquerías en un radio corto.",
+     "nota_cautela": "Distancia en línea recta; el DENUE solo registra lo declarado.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, estaciones, estacion, giro_dominante)"
+     },
+     {
+      "ruta": "/territorio/radio_m",
+      "codigo": "radio_no_admitido",
+      "mensaje": "radio_m: en corredores_metro el radio es el de la escena; no se escribe en el territorio"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "INSURGENTES"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 300
+    },
+    "seleccion": {
+     "scian": [
+      "812110"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Estéticas junto al metro Insurgentes",
+     "texto": "Salones de belleza y peluquerías resaltados en un radio corto de la estación.",
+     "nota_cautela": "Distancia en línea recta; el DENUE solo registra lo declarado."
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Hay 14 estéticas (salones y clínicas de belleza y peluquerías, clase SCIAN 812110) a 300 metros o menos del metro Insurgentes. La distancia es en línea recta y cuenta los negocios cuya estación más cercana es Insurgentes. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1150,
+    "tokens_cache_lectura": 91998,
+    "tokens_cache_escritura": 1120
+   }
+  ],
+  "dolares": 0.023524,
+  "segundos": 9.14
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,109 @@
+{
+ "clase": "respondio",
+ "texto": "Las cifras brutas son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso es una diferencia de -17,877, es decir -3.8 %.\n\nEsa diferencia no debe leerse como cierres de negocios. Las dos ediciones no son comparables. En 2024-11 el DENUE cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, 29.3 % de los ids de 2024-11 son nuevos respecto de la edición anterior. La baja mezcla cambios reales con cambios de fuente y de clasificación.\n\nPara medir cambios reales, compara desde 2024-11 en adelante (2025-05, 2026-05, 2026-11). Esas ediciones sí son comparables entre sí.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  },
+  {
+   "sql": "select 458216-476093 as dif, round((458216-476093)*100.0/476093,1) as pct",
+   "parametros": {},
+   "columnas": [
+    "dif",
+    "pct"
+   ],
+   "filas": [
+    [
+     -17877,
+     -3.8
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 162
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select 458216-476093 as dif, round((458216-476093)*100.0/476093,1) as pct"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Las cifras brutas son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso es una diferencia de -17,877, es decir -3.8 %.\n\nEsa diferencia no debe leerse como cierres de negocios. Las dos ediciones no son comparables. En 2024-11 el DENUE cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, 29.3 % de los ids de 2024-11 son nuevos respecto de la edición anterior. La baja mezcla cambios reales con cambios de fuente y de clasificación.\n\nPara medir cambios reales, compara desde 2024-11 en adelante (2025-05, 2026-05, 2026-11). Esas ediciones sí son comparables entre sí."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 573,
+    "tokens_cache_lectura": 37975,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009543,
+  "segundos": 4.91
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

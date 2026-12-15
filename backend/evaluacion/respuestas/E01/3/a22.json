@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su propia ubicación y actividad. Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena con 50 sucursales aparece como 50 registros. Por eso, contar filas del DENUE da establecimientos, no empresas.\n\nHay otras diferencias:\n- Los puestos semifijos también se registran. En la base aparecen como tipo_unidad 'Semifijo'.\n- La razón social, cuando se declara, puede repetirse en varios establecimientos. Pero el DENUE no sirve para contar empresas distintas de forma confiable.\n- \"Negocio\" es un término coloquial. En el portal lo uso como sinónimo de establecimiento.\n\nSi quiere, puedo contar establecimientos de una alcaldía, colonia o giro con la edición vigente (2026-05, fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su propia ubicación y actividad. Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena con 50 sucursales aparece como 50 registros. Por eso, contar filas del DENUE da establecimientos, no empresas.\n\nHay otras diferencias:\n- Los puestos semifijos también se registran. En la base aparecen como tipo_unidad 'Semifijo'.\n- La razón social, cuando se declara, puede repetirse en varios establecimientos. Pero el DENUE no sirve para contar empresas distintas de forma confiable.\n- \"Negocio\" es un término coloquial. En el portal lo uso como sinónimo de establecimiento.\n\nSi quiere, puedo contar establecimientos de una alcaldía, colonia o giro con la edición vigente (2026-05, fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 401,
+    "tokens_cache_lectura": 11913,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005209,
+  "segundos": 3.77
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

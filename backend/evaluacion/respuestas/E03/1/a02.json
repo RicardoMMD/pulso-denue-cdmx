@@ -1,0 +1,163 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, creció un poco. En Iztapalapa el comercio pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la 2026-11 (corte 2026-11-25). Son 60 más. Entraron 27 nuevos y 33 reaparecieron, y no hubo bajas.\n\n**¿Es confiable comparar con la edición anterior?** Sí. La 2026-11 está marcada como comparable con la anterior. La que no es comparable es la 2024-11, porque ese año INEGI cambió de fuente y de clasificador (SCIAN 2023). Esa edición trae 29 % de ids nuevos, así que su salto frente a 2024-05 no debe leerse como aperturas o cierres.\n\nAun así, el DENUE es un directorio y no un conteo exacto de aperturas. Los números reflejan lo que INEGI registra en cada corte.\n\nSerie del comercio en Iztapalapa:\n- 2024-05: 44,163\n- 2024-11: 46,343 (no comparable con la anterior)\n- 2025-05: 46,499\n- 2026-05: 46,955\n- 2026-11: 47,015",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') as n from semantic.edicion e order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "n"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     null,
+     44163
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     46343
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     46499
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     46955
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 733
+  },
+  {
+   "sql": "select edicion, alcaldia, nuevos, reaparecen, bajas, cambio_neto, permanecen, comparable_con_anterior from semantic.dinamica where cve_municipio='007' and cve_macrosector='comercio' order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "alcaldia",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto",
+    "permanecen",
+    "comparable_con_anterior"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     "Iztapalapa",
+     17031,
+     0,
+     14939,
+     2092,
+     29312,
+     false
+    ],
+    [
+     "2025-05",
+     "Iztapalapa",
+     558,
+     21,
+     372,
+     207,
+     45920,
+     true
+    ],
+    [
+     "2026-05",
+     "Iztapalapa",
+     424,
+     91,
+     48,
+     467,
+     46440,
+     true
+    ],
+    [
+     "2026-11",
+     "Iztapalapa",
+     27,
+     33,
+     0,
+     60,
+     46955,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') as n from semantic.edicion e order by 1"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, alcaldia, nuevos, reaparecen, bajas, cambio_neto, permanecen, comparable_con_anterior from semantic.dinamica where cve_municipio='007' and cve_macrosector='comercio' order by 1"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, creció un poco. En Iztapalapa el comercio pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la 2026-11 (corte 2026-11-25). Son 60 más. Entraron 27 nuevos y 33 reaparecieron, y no hubo bajas.\n\n**¿Es confiable comparar con la edición anterior?** Sí. La 2026-11 está marcada como comparable con la anterior. La que no es comparable es la 2024-11, porque ese año INEGI cambió de fuente y de clasificador (SCIAN 2023). Esa edición trae 29 % de ids nuevos, así que su salto frente a 2024-05 no debe leerse como aperturas o cierres.\n\nAun así, el DENUE es un directorio y no un conteo exacto de aperturas. Los números reflejan lo que INEGI registra en cada corte.\n\nSerie del comercio en Iztapalapa:\n- 2024-05: 44,163\n- 2024-11: 46,343 (no comparable con la anterior)\n- 2025-05: 46,499\n- 2026-05: 46,955\n- 2026-11: 47,015"
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 840,
+    "tokens_cache_lectura": 12435,
+    "tokens_cache_escritura": 13132
+   }
+  ],
+  "dolares": 0.042486,
+  "segundos": 9.48
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

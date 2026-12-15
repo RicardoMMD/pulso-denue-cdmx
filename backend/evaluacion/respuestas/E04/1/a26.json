@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE pude contestar eso con las cifras que tengo. Mi base solo tiene ediciones desde 2024-05 (2024-05, 2024-11, 2025-05, 2026-05 y 2026-11), así que no hay datos de 2020 ni se puede medir cierres por la pandemia. Además, las bajas entre ediciones no indican la causa del cierre. Para eso puedes consultar los Censos Económicos 2019 y 2024 del INEGI, o la Encuesta sobre el Impacto Económico Generado por COVID-19 en las Empresas (ECOVID-IE) del INEGI.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE pude contestar eso con las cifras que tengo. Mi base solo tiene ediciones desde 2024-05 (2024-05, 2024-11, 2025-05, 2026-05 y 2026-11), así que no hay datos de 2020 ni se puede medir cierres por la pandemia. Además, las bajas entre ediciones no indican la causa del cierre. Para eso puedes consultar los Censos Económicos 2019 y 2024 del INEGI, o la Encuesta sobre el Impacto Económico Generado por COVID-19 en las Empresas (ECOVID-IE) del INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 287,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 96
+   }
+  ],
+  "dolares": 0.004849,
+  "segundos": 3.19
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

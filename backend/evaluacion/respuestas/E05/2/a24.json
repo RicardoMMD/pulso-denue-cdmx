@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no incluye ventas ni ingresos por negocio, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán. Lo que sí registra es cuántos establecimientos hay, su giro, su tamaño (personal ocupado) y su ubicación. Puedo contarte cuántas tienditas hay en Coyoacán, en qué colonias se concentran o qué tamaño tienen, con la edición vigente (2026-11, corte 2026-11-25).\n\nPara datos económicos, los Censos Económicos 2024 del INEGI traen ingresos y producción por sector y alcaldía, pero no por tienda individual ni por mes. Para algo más cercano a ventas, la Encuesta Mensual sobre Empresas Comerciales (EMEC) del INEGI da ventas del comercio a nivel nacional y por entidad.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no incluye ventas ni ingresos por negocio, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán. Lo que sí registra es cuántos establecimientos hay, su giro, su tamaño (personal ocupado) y su ubicación. Puedo contarte cuántas tienditas hay en Coyoacán, en qué colonias se concentran o qué tamaño tienen, con la edición vigente (2026-11, corte 2026-11-25).\n\nPara datos económicos, los Censos Económicos 2024 del INEGI traen ingresos y producción por sector y alcaldía, pero no por tienda individual ni por mes. Para algo más cercano a ventas, la Encuesta Mensual sobre Empresas Comerciales (EMEC) del INEGI da ventas del comercio a nivel nacional y por entidad."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 450,
+    "tokens_cache_lectura": 17401,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006248,
+  "segundos": 3.79
+ },
+ "version": "E05@f690c6a-sucio",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,269 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, pero apenas. El comercio en Iztapalapa pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la 2026-11 (corte 2026-11-25). Es un aumento de 60.\n\nEn 2026-11 hubo 27 establecimientos nuevos, 33 que reaparecieron y ninguna baja. En 2026-05 hubo 424 nuevos, 91 reaparecidos y 48 bajas.\n\n¿Es confiable comparar? Sí. Las dos ediciones usan SCIAN 2023 y el portal marca la 2026-11 como comparable con la anterior. La que no es comparable es la 2024-11 respecto de la 2024-05, porque cambió la fuente y el clasificador.\n\nUna salvedad: las altas y bajas del DENUE reflejan también actualizaciones del directorio, no solo aperturas y cierres reales. Que casi no haya bajas en 2026-11 sugiere una actualización poco intensa.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "007"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Comercio en Iztapalapa",
+   "texto": "Iztapalapa tiene {principal} establecimientos en total; el comercio casi no cambió frente a la edición anterior.",
+   "nota_cautela": "Las altas y bajas del DENUE reflejan también actualizaciones del directorio, no solo aperturas y cierres.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, es_vigente, comparable_con_anterior from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "es_vigente",
+    "comparable_con_anterior"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     false,
+     null
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     "SCIAN 2023",
+     false,
+     true
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     "SCIAN 2023",
+     false,
+     true
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     "SCIAN 2023",
+     true,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  },
+  {
+   "sql": "select edicion, nombre_macrosector, permanecen, nuevos, reaparecen, bajas, cambio_neto, (select count(*) from semantic.establecimiento e where e.edicion=d.edicion and e.cve_municipio='007' and e.cve_macrosector='comercio') total from semantic.dinamica d where cve_municipio='007' and cve_macrosector='comercio' and edicion in ('2026-05','2026-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "nombre_macrosector",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto",
+    "total"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     "Comercio",
+     46440,
+     424,
+     91,
+     48,
+     467,
+     46955
+    ],
+    [
+     "2026-11",
+     "Comercio",
+     46955,
+     27,
+     33,
+     0,
+     60,
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 289
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, es_vigente, comparable_con_anterior from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, nombre_macrosector, permanecen, nuevos, reaparecen, bajas, cambio_neto, (select count(*) from semantic.establecimiento e where e.edicion=d.edicion and e.cve_municipio='007' and e.cve_macrosector='comercio') total from semantic.dinamica d where cve_municipio='007' and cve_macrosector='comercio' and edicion in ('2026-05','2026-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "El comercio en Iztapalapa suma {principal} establecimientos en la edición vigente, con un aumento muy leve frente a la edición anterior.",
+     "nota_cautela": "Las altas y bajas del DENUE reflejan también actualizaciones del directorio, no solo aperturas y cierres.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Comercio en Iztapalapa",
+     "texto": "Iztapalapa tiene {principal} establecimientos en total; el comercio casi no cambió frente a la edición anterior.",
+     "nota_cautela": "Las altas y bajas del DENUE reflejan también actualizaciones del directorio, no solo aperturas y cierres.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, pero apenas. El comercio en Iztapalapa pasó de 46,955 establecimientos en la edición 2026-05 (corte 2026-05-20) a 47,015 en la 2026-11 (corte 2026-11-25). Es un aumento de 60.\n\nEn 2026-11 hubo 27 establecimientos nuevos, 33 que reaparecieron y ninguna baja. En 2026-05 hubo 424 nuevos, 91 reaparecidos y 48 bajas.\n\n¿Es confiable comparar? Sí. Las dos ediciones usan SCIAN 2023 y el portal marca la 2026-11 como comparable con la anterior. La que no es comparable es la 2024-11 respecto de la 2024-05, porque cambió la fuente y el clasificador.\n\nUna salvedad: las altas y bajas del DENUE reflejan también actualizaciones del directorio, no solo aperturas y cierres reales. Que casi no haya bajas en 2026-11 sugiere una actualización poco intensa."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1480,
+    "tokens_cache_lectura": 90425,
+    "tokens_cache_escritura": 1932
+   }
+  ],
+  "dolares": 0.028696,
+  "segundos": 12.35
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

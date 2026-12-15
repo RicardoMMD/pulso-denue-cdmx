@@ -1,0 +1,73 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25), 10,627 establecimientos de la Ciudad de México tienen fecha de alta en los últimos 12 meses, es decir, desde noviembre de 2025.\n\nCómo leer la cifra:\n- El DENUE registra cuándo un negocio se dio de alta en el directorio, no cuándo abrió. Una parte de esas altas puede ser de negocios que ya operaban y apenas se registraron.\n- Por eso es una aproximación a las aperturas. No cuenta los cierres: la edición 2026-11 solo muestra 10 bajas frente a la anterior, lo que sugiere que el directorio actualiza poco las bajas.\n- Como comparación, el DENUE marcó 7,446 establecimientos nuevos en la edición 2026-05 y 845 en la 2026-11. Estas cifras miden qué apareció por primera vez en cada edición, no la fecha de alta, así que no coinciden con la primera.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta > date '2025-11-25') alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) nuevos_ed, (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) nuevos_0526, (select sum(nuevos) from semantic.dinamica where edicion='2026-11') nuevos_din, (select sum(nuevos) from semantic.dinamica where edicion='2026-05') nuevos_din05, (select sum(bajas) from semantic.dinamica where edicion='2026-11') bajas11",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "nuevos_ed",
+    "nuevos_0526",
+    "nuevos_din",
+    "nuevos_din05",
+    "bajas11"
+   ],
+   "filas": [
+    [
+     10627,
+     845,
+     7446,
+     845,
+     7446,
+     10
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 596
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta > date '2025-11-25') alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) nuevos_ed, (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) nuevos_0526, (select sum(nuevos) from semantic.dinamica where edicion='2026-11') nuevos_din, (select sum(nuevos) from semantic.dinamica where edicion='2026-05') nuevos_din05, (select sum(bajas) from semantic.dinamica where edicion='2026-11') bajas11"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25), 10,627 establecimientos de la Ciudad de México tienen fecha de alta en los últimos 12 meses, es decir, desde noviembre de 2025.\n\nCómo leer la cifra:\n- El DENUE registra cuándo un negocio se dio de alta en el directorio, no cuándo abrió. Una parte de esas altas puede ser de negocios que ya operaban y apenas se registraron.\n- Por eso es una aproximación a las aperturas. No cuenta los cierres: la edición 2026-11 solo muestra 10 bajas frente a la anterior, lo que sugiere que el directorio actualiza poco las bajas.\n- Como comparación, el DENUE marcó 7,446 establecimientos nuevos en la edición 2026-05 y 845 en la 2026-11. Estas cifras miden qué apareció por primera vez en cada edición, no la fecha de alta, así que no coinciden con la primera."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 1042,
+    "tokens_cache_lectura": 34706,
+    "tokens_cache_escritura": 638
+   }
+  ],
+  "dolares": 0.015498,
+  "segundos": 13.72
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

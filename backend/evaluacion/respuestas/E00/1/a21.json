@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usa INEGI para clasificar a los establecimientos según su actividad económica. Se organiza por niveles: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6 dígitos).\n\nEn el DENUE, cada establecimiento tiene asignada una clase SCIAN. En este portal, además, las clases se agrupan en macrosectores, como comercio, alimentos y hospedaje, o servicios personales.\n\nVersiones: la edición 2024-05 usa SCIAN 2018. Las ediciones desde 2024-11, incluida la vigente 2026-05 (fecha de corte 2026-05-20), usan SCIAN 2023. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector sí se compara directo.\n\nSi quieres, te muestro cuántos establecimientos hay por sector o por clase en la CDMX.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el catálogo que usa INEGI para clasificar a los establecimientos según su actividad económica. Se organiza por niveles: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6 dígitos).\n\nEn el DENUE, cada establecimiento tiene asignada una clase SCIAN. En este portal, además, las clases se agrupan en macrosectores, como comercio, alimentos y hospedaje, o servicios personales.\n\nVersiones: la edición 2024-05 usa SCIAN 2018. Las ediciones desde 2024-11, incluida la vigente 2026-05 (fecha de corte 2026-05-20), usan SCIAN 2023. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector sí se compara directo.\n\nSi quieres, te muestro cuántos establecimientos hay por sector o por clase en la CDMX."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 426,
+    "tokens_cache_lectura": 11155,
+    "tokens_cache_escritura": 84
+   }
+  ],
+  "dolares": 0.005594,
+  "segundos": 3.26
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

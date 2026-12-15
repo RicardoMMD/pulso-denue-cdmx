@@ -1,0 +1,154 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta dentro del último año, es decir, de diciembre de 2025 en adelante. En total la ciudad tiene 463,738 establecimientos.\n\nEsta cifra es un cálculo aproximado, por dos razones:\n- La fecha de alta es el mes en que INEGI registró el negocio. No es necesariamente cuándo abrió.\n- No hay una edición de noviembre de 2025 con la que comparar. Hay ediciones de 2026-05 y 2026-11, y entre ellas aparecieron 845 establecimientos nuevos y 174 reaparecidos, con 10 bajas.\n\nNo son cifras de aperturas y cierres reales. Muestran cómo se actualizó el directorio.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Altas recientes en la ciudad",
+   "texto": "Establecimientos con alta en el DENUE durante el último año, de un total de {principal} en la ciudad.",
+   "nota_cautela": "La fecha de alta del DENUE no equivale a la apertura real del negocio.",
+   "principal": {
+    "medida": "establecimientos",
+    "fila": "total"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) filter (where fecha_alta > date '2025-11-25') as alta_12m, count(*) filter (where fecha_alta >= date '2025-12-01') as desde_dic, count(*) filter (where es_nuevo_en_edicion) as nuevos_ed, count(*) total from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "desde_dic",
+    "nuevos_ed",
+    "total"
+   ],
+   "filas": [
+    [
+     10627,
+     10627,
+     845,
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 277
+  },
+  {
+   "sql": "select edicion, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica where edicion in ('2026-05','2026-11') group by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "nuevos",
+    "reaparecen",
+    "bajas"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     845,
+     174,
+     10
+    ],
+    [
+     "2026-05",
+     7446,
+     2092,
+     7571
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta > date '2025-11-25') as alta_12m, count(*) filter (where fecha_alta >= date '2025-12-01') as desde_dic, count(*) filter (where es_nuevo_en_edicion) as nuevos_ed, count(*) total from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica where edicion in ('2026-05','2026-11') group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Altas recientes en la ciudad",
+     "texto": "Establecimientos con alta en el DENUE durante el último año, de un total de {principal} en la ciudad.",
+     "nota_cautela": "La fecha de alta del DENUE no equivale a la apertura real del negocio.",
+     "principal": {
+      "medida": "establecimientos",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta dentro del último año, es decir, de diciembre de 2025 en adelante. En total la ciudad tiene 463,738 establecimientos.\n\nEsta cifra es un cálculo aproximado, por dos razones:\n- La fecha de alta es el mes en que INEGI registró el negocio. No es necesariamente cuándo abrió.\n- No hay una edición de noviembre de 2025 con la que comparar. Hay ediciones de 2026-05 y 2026-11, y entre ellas aparecieron 845 establecimientos nuevos y 174 reaparecidos, con 10 bajas.\n\nNo son cifras de aperturas y cierres reales. Muestran cómo se actualizó el directorio."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1127,
+    "tokens_cache_lectura": 52866,
+    "tokens_cache_escritura": 992
+   }
+  ],
+  "dolares": 0.019053,
+  "segundos": 9.97
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

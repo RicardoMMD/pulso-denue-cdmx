@@ -1,0 +1,153 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, el comercio en Iztapalapa creció poco. La edición vigente (2026-05, corte 2026-05-20) registra 46,955 establecimientos comerciales. En la edición anterior (2025-05, corte 2025-05-22) eran 46,499, es decir, 456 más. En ese periodo hubo 424 nuevos, 91 que reaparecieron y 48 bajas (cambio neto de +467; la diferencia con los 456 viene de que la clasificación de algunos negocios cambió entre ediciones).\n\n¿Es confiable comparar? Sí, 2026-05 contra 2025-05 y 2025-05 contra 2024-11 son comparables. Lo que no es confiable es comparar 2024-11 con 2024-05. En 2024-11 el DENUE cambió de fuente y de clasificador (SCIAN 2023), y cerca del 29 % de los ids son nuevos. Por eso el salto de 44,163 a 46,343 comercios entre esas dos ediciones no se puede leer como crecimiento real.\n\nDatos del DENUE: registra lo que INEGI actualiza, no necesariamente aperturas y cierres reales.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') total\nfrom semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_municipio='007' and d.cve_macrosector='comercio' order by e.edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto",
+    "total"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     44163
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     29312,
+     17031,
+     0,
+     14939,
+     2092,
+     46343
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     45920,
+     558,
+     21,
+     372,
+     207,
+     46499
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     46440,
+     424,
+     91,
+     48,
+     467,
+     46955
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 812
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto, (select count(*) from semantic.establecimiento s where s.edicion=e.edicion and s.cve_municipio='007' and s.cve_macrosector='comercio') total\nfrom semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_municipio='007' and d.cve_macrosector='comercio' order by e.edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, el comercio en Iztapalapa creció poco. La edición vigente (2026-05, corte 2026-05-20) registra 46,955 establecimientos comerciales. En la edición anterior (2025-05, corte 2025-05-22) eran 46,499, es decir, 456 más. En ese periodo hubo 424 nuevos, 91 que reaparecieron y 48 bajas (cambio neto de +467; la diferencia con los 456 viene de que la clasificación de algunos negocios cambió entre ediciones).\n\n¿Es confiable comparar? Sí, 2026-05 contra 2025-05 y 2025-05 contra 2024-11 son comparables. Lo que no es confiable es comparar 2024-11 con 2024-05. En 2024-11 el DENUE cambió de fuente y de clasificador (SCIAN 2023), y cerca del 29 % de los ids son nuevos. Por eso el salto de 44,163 a 46,343 comercios entre esas dos ediciones no se puede leer como crecimiento real.\n\nDatos del DENUE: registra lo que INEGI actualiza, no necesariamente aperturas y cierres reales."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 761,
+    "tokens_cache_lectura": 23852,
+    "tokens_cache_escritura": 889
+   }
+  ],
+  "dolares": 0.01223,
+  "segundos": 7.35
+ },
+ "version": "E01@714637e",
+ "limite_alcanzado": null
+}

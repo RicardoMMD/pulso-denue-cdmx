@@ -1,0 +1,132 @@
+{
+ "clase": "respondio",
+ "texto": "Cerca del metro Pino Suárez (Líneas 1 y 2) hay **9 farmacias a 500 m o menos** en línea recta. En otros radios: 4 a 300 m y 11 a 800 m. Cuento las clases SCIAN \"Farmacias sin minisúper\" y \"Farmacias con minisúper\". Cada negocio se asigna solo a su estación más cercana, así que los que quedan más cerca de otra estación no aparecen aquí. Datos del DENUE, edición 2026-05 (fecha de corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and nombre_clase_norm like '%FARMACIA%'",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "464111",
+     "Farmacias sin minisúper",
+     6572
+    ],
+    [
+     "464112",
+     "Farmacias con minisúper",
+     878
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  },
+  {
+   "sql": "select estacion, lineas from semantic.metro_estacion where edicion='2026-05' and radio_m=500 and estacion_norm like '%PINO SUAREZ%'",
+   "parametros": {},
+   "columnas": [
+    "estacion",
+    "lineas"
+   ],
+   "filas": [
+    [
+     "Pino Suárez",
+     "Línea 1, Línea 2"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  },
+  {
+   "sql": "select count(*) filter (where distancia_metro_m<=300) r300, count(*) filter (where distancia_metro_m<=500) r500, count(*) r800, count(*) filter (where clase_scian='464112' and distancia_metro_m<=500) con_mini500 from semantic.establecimiento where edicion='2026-05' and estacion_metro='Pino Suárez' and clase_scian in ('464111','464112')",
+   "parametros": {},
+   "columnas": [
+    "r300",
+    "r500",
+    "r800",
+    "con_mini500"
+   ],
+   "filas": [
+    [
+     4,
+     9,
+     11,
+     0
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 150
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where version_scian='SCIAN 2023' and nombre_clase_norm like '%FARMACIA%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select estacion, lineas from semantic.metro_estacion where edicion='2026-05' and radio_m=500 and estacion_norm like '%PINO SUAREZ%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where distancia_metro_m<=300) r300, count(*) filter (where distancia_metro_m<=500) r500, count(*) r800, count(*) filter (where clase_scian='464112' and distancia_metro_m<=500) con_mini500 from semantic.establecimiento where edicion='2026-05' and estacion_metro='Pino Suárez' and clase_scian in ('464111','464112')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Cerca del metro Pino Suárez (Líneas 1 y 2) hay **9 farmacias a 500 m o menos** en línea recta. En otros radios: 4 a 300 m y 11 a 800 m. Cuento las clases SCIAN \"Farmacias sin minisúper\" y \"Farmacias con minisúper\". Cada negocio se asigna solo a su estación más cercana, así que los que quedan más cerca de otra estación no aparecen aquí. Datos del DENUE, edición 2026-05 (fecha de corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 821,
+    "tokens_cache_lectura": 34323,
+    "tokens_cache_escritura": 806
+   }
+  ],
+  "dolares": 0.013673,
+  "segundos": 9.61
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

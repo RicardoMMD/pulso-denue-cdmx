@@ -1,0 +1,115 @@
+{
+ "clase": "respondio",
+ "texto": "Con la edición vigente del DENUE (corte 2026-11-25), **10,627 establecimientos** de la Ciudad de México tienen fecha de alta entre diciembre de 2025 y noviembre de 2026.\n\nComo medida alternativa, los establecimientos que aparecieron por primera vez en las dos últimas ediciones son 7,445 en la de 2026-05 y 845 en la de 2026-11.\n\nEstas cifras no son aperturas exactas:\n- La fecha de alta es el mes en que INEGI incorporó el establecimiento al directorio, no el día en que abrió. Un negocio viejo que se registra por primera vez cuenta como alta reciente.\n- La edición de noviembre de 2026 actualizó sobre todo a los establecimientos más grandes. Por eso trae pocas altas nuevas, y eso no significa que la ciudad haya cambiado poco.\n- Cuento solo los registros que siguen en la edición vigente. Los que ya se dieron de baja no aparecen.\n\nÚsalas como cambios en el registro, no como un conteo de aperturas y cierres.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select count(*) filter (where fecha_alta >= date '2025-12-01') as alta_ultimos12m, count(*) filter (where fecha_alta >= date '2025-11-01') a2, count(*) filter (where es_nuevo_en_edicion) nuevos_edicion, count(*) filter (where edicion_alta='2026-05') n0526, count(*) filter (where edicion_alta='2026-11') n1126, max(fecha_alta) maxalta from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_ultimos12m",
+    "a2",
+    "nuevos_edicion",
+    "n0526",
+    "n1126",
+    "maxalta"
+   ],
+   "filas": [
+    [
+     10627,
+     10627,
+     845,
+     7445,
+     845,
+     "2026-11-01"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 299
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "fecha de alta, altas y bajas entre ediciones"
+   },
+   "salida": {
+    "consulta": "fecha de alta, altas y bajas entre ediciones",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Fecha de alta, altas y bajas",
+      "texto": "La fecha de alta es el mes en que el establecimiento se incorporó al DENUE, no el día que abrió: un negocio viejo que INEGI registra por primera vez tiene fecha de alta reciente. Entre dos ediciones, un establecimiento es alta si su id no estaba en la anterior (nuevo) o si vuelve tras faltar (reaparece), y es baja si estaba y ya no está. Una baja puede ser un cierre o un registro que dejó de aparecer, y el DENUE tiene rezago en las bajas. Por eso las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE»; `semantic.establecimiento` y `semantic.dinamica`.",
+      "puntaje": 11.817
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 4.0
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 1.884
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta >= date '2025-12-01') as alta_ultimos12m, count(*) filter (where fecha_alta >= date '2025-11-01') a2, count(*) filter (where es_nuevo_en_edicion) nuevos_edicion, count(*) filter (where edicion_alta='2026-05') n0526, count(*) filter (where edicion_alta='2026-11') n1126, max(fecha_alta) maxalta from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Con la edición vigente del DENUE (corte 2026-11-25), **10,627 establecimientos** de la Ciudad de México tienen fecha de alta entre diciembre de 2025 y noviembre de 2026.\n\nComo medida alternativa, los establecimientos que aparecieron por primera vez en las dos últimas ediciones son 8,290: 7,445 en la de 2026-05 y 845 en la de 2026-11.\n\nEstas cifras no son aperturas exactas:\n- La fecha de alta es el mes en que INEGI incorporó el establecimiento al directorio, no el día en que abrió. Un negocio viejo que se registra por primera vez cuenta como alta reciente.\n- La edición de noviembre de 2026 actualizó sobre todo a los establecimientos más grandes. Por eso trae pocas altas nuevas, y eso no significa que la ciudad haya cambiado poco.\n- Cuento solo los registros que siguen en la edición vigente. Los que ya se dieron de baja no aparecen.\n\nÚsalas como cambios en el registro, no como un conteo de aperturas y cierres."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 8,290",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Con la edición vigente del DENUE (corte 2026-11-25), **10,627 establecimientos** de la Ciudad de México tienen fecha de alta entre diciembre de 2025 y noviembre de 2026.\n\nComo medida alternativa, los establecimientos que aparecieron por primera vez en las dos últimas ediciones son 7,445 en la de 2026-05 y 845 en la de 2026-11.\n\nEstas cifras no son aperturas exactas:\n- La fecha de alta es el mes en que INEGI incorporó el establecimiento al directorio, no el día en que abrió. Un negocio viejo que se registra por primera vez cuenta como alta reciente.\n- La edición de noviembre de 2026 actualizó sobre todo a los establecimientos más grandes. Por eso trae pocas altas nuevas, y eso no significa que la ciudad haya cambiado poco.\n- Cuento solo los registros que siguen en la edición vigente. Los que ya se dieron de baja no aparecen.\n\nÚsalas como cambios en el registro, no como un conteo de aperturas y cierres."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1422,
+    "tokens_cache_lectura": 55131,
+    "tokens_cache_escritura": 2123
+   }
+  ],
+  "dolares": 0.025057,
+  "segundos": 9.91
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

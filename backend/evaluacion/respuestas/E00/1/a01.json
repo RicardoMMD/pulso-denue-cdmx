@@ -1,0 +1,113 @@
+{
+ "clase": "aclaracion",
+ "texto": "Antes de contar necesito aclarar dos puntos:\n\n1. **¿Qué «Roma»?** En el catálogo de colonias de la CDMX hay dos, ambas en Cuauhtémoc: **Roma Norte** y **Roma Sur**. ¿Quieres una de ellas o las dos juntas?\n2. **¿Qué cuenta como «fonda»?** El DENUE no tiene una categoría llamada «fonda». Lo más cercano es la clase SCIAN 722511, «Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida». Esa clase incluye también restaurantes a la carta, no solo fondas. Si te sirve, uso esa clase. También puedo buscar establecimientos que tengan «FONDA» en el nombre.\n\nDime cómo quieres que lo cuente y lo consulto con la edición vigente (2026-05, corte 2026-05-20).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select tipo, clave, nombre, alcaldia, detalle from semantic.lugar where nombre_norm ilike '%ROMA%' and tipo='colonia'",
+   "parametros": {},
+   "columnas": [
+    "tipo",
+    "clave",
+    "nombre",
+    "alcaldia",
+    "detalle"
+   ],
+   "filas": [
+    [
+     "colonia",
+     "004-027",
+     "Las Maromas",
+     "Cuajimalpa de Morelos",
+     "Colonia"
+    ],
+    [
+     "colonia",
+     "015-024",
+     "Roma Norte",
+     "Cuauhtémoc",
+     "Colonia"
+    ],
+    [
+     "colonia",
+     "015-025",
+     "Roma Sur",
+     "Cuauhtémoc",
+     "Colonia"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 226
+  },
+  {
+   "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%COMIDA CORRIDA%' or nombre_clase_norm like '%FONDA%' or nombre_clase_norm like '%COCINA ECONOMICA%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase"
+   ],
+   "filas": [
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 121
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select tipo, clave, nombre, alcaldia, detalle from semantic.lugar where nombre_norm ilike '%ROMA%' and tipo='colonia'"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%COMIDA CORRIDA%' or nombre_clase_norm like '%FONDA%' or nombre_clase_norm like '%COCINA ECONOMICA%')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Antes de contar necesito aclarar dos puntos:\n\n1. **¿Qué «Roma»?** En el catálogo de colonias de la CDMX hay dos, ambas en Cuauhtémoc: **Roma Norte** y **Roma Sur**. ¿Quieres una de ellas o las dos juntas?\n2. **¿Qué cuenta como «fonda»?** El DENUE no tiene una categoría llamada «fonda». Lo más cercano es la clase SCIAN 722511, «Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida». Esa clase incluye también restaurantes a la carta, no solo fondas. Si te sirve, uso esa clase. También puedo buscar establecimientos que tengan «FONDA» en el nombre.\n\nDime cómo quieres que lo cuente y lo consulto con la edición vigente (2026-05, corte 2026-05-20)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-05",
+ "fecha_corte": "2026-05-20",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 775,
+    "tokens_cache_lectura": 22399,
+    "tokens_cache_escritura": 722
+   }
+  ],
+  "dolares": 0.011807,
+  "segundos": 9.94
+ },
+ "version": "E00@9b50ace",
+ "limite_alcanzado": null
+}

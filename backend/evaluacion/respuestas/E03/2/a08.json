@@ -1,0 +1,125 @@
+{
+ "clase": "respondio",
+ "texto": "Cerca del metro Pino Suárez hay **9 farmacias a 500 m o menos** y **11 a 800 m o menos**. Son farmacias con y sin minisúper, y las 9 de 500 m son sin minisúper. Cada negocio se cuenta en su estación más cercana. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select count(*) filter (where distancia_metro_m<=500) a500, count(*) filter (where distancia_metro_m<=800) a800, count(*) filter (where distancia_metro_m<=500 and clase_scian='464111') sin500, count(*) filter (where distancia_metro_m<=500 and clase_scian='464112') con500 from semantic.establecimiento where edicion='2026-11' and estacion_metro='Pino Suárez' and clase_scian in ('464111','464112')",
+   "parametros": {},
+   "columnas": [
+    "a500",
+    "a800",
+    "sin500",
+    "con500"
+   ],
+   "filas": [
+    [
+     9,
+     11,
+     9,
+     0
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 165
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Pino Suárez"
+   },
+   "salida": {
+    "consulta": "metro Pino Suárez",
+    "normalizada": "PINO SUAREZ",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "PINO SUAREZ",
+      "nombre": "Pino Suárez",
+      "alcaldia": null,
+      "latitud": 19.425291300022508,
+      "longitud": -99.13293054992546,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 2.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "farmacias"
+   },
+   "salida": {
+    "consulta": "farmacias",
+    "clases": [
+     {
+      "clase": "464111",
+      "nombre": "Farmacias sin minisúper",
+      "establecimientos": 6574
+     },
+     {
+      "clase": "464112",
+      "nombre": "Farmacias con minisúper",
+      "establecimientos": 878
+     }
+    ],
+    "estado": "grupo",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where distancia_metro_m<=500) a500, count(*) filter (where distancia_metro_m<=800) a800, count(*) filter (where distancia_metro_m<=500 and clase_scian='464111') sin500, count(*) filter (where distancia_metro_m<=500 and clase_scian='464112') con500 from semantic.establecimiento where edicion='2026-11' and estacion_metro='Pino Suárez' and clase_scian in ('464111','464112')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Cerca del metro Pino Suárez hay **9 farmacias a 500 m o menos** y **11 a 800 m o menos**. Son farmacias con y sin minisúper, y las 9 de 500 m son sin minisúper. Cada negocio se cuenta en su estación más cercana. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 575,
+    "tokens_cache_lectura": 37777,
+    "tokens_cache_escritura": 811
+   }
+  ],
+  "dolares": 0.011571,
+  "segundos": 7.27
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

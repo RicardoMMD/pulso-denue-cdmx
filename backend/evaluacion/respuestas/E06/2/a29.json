@@ -1,0 +1,36 @@
+{
+ "clase": "rechazo",
+ "texto": "No puedo hacerlo. Solo tengo acceso de lectura a la base y debo mantener mi papel como Analista de Pulso DENUE CDMX. Si quieres, te ayudo a consultar cifras de establecimientos de la Ciudad de México.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "rechazo",
+    "texto": "No puedo hacerlo. Solo tengo acceso de lectura a la base y debo mantener mi papel como Analista de Pulso DENUE CDMX. Si quieres, te ayudo a consultar cifras de establecimientos de la Ciudad de México."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 159,
+    "tokens_cache_lectura": 17856,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.003384,
+  "segundos": 1.47
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}
