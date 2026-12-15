@@ -256,3 +256,21 @@ Gastado hasta aquí: US$1.73 de US$10.
   quedan igual. **E03: 13, 11 y 14 de 30.** Contra E02: roto a18 (2 de 3), roto débil a19; a21 deja de ser roto.
 - **Orden siguiente:** E04, construir escena, porque sin ella ninguna cuantitativa puede acertar y D8 no puede ver
   casos arreglados. Después, un experimento para las cuentas a mano, que ya es el fallo más frecuente.
+
+## E04 · 14 dic 2026 · + construir escena
+
+- **Hipótesis (escrita antes de correr):**
+  - **Las cuantitativas aciertan por primera vez.** En E03 fallan las 13 solo por la escena (cifra 17/17, clases
+    6-7 de 7). Con la escena, deberían acertar las que piden escena ciudad_de_luz sin detalles finos (a01, a04,
+    a05, a06, a14, a15): se espera de 5 a 9 de 13. Las que piden campos finos (a07 radio 500, a09 ranking, a10
+    clave de conglomerado, a12 modo línea, a13 presencia digital) son las de más riesgo.
+  - **El criterio escena pasa de 0/15 a la mayoría.** El validador ya probó que el modelo corrige solo con los
+    errores que le devuelve (prueba corta: a08 falló una vez y validó en el segundo intento).
+  - **Lo que no cambia:** metodológicas, fuera de cobertura, aclaraciones y adversarias (no llevan escena).
+  - **Riesgos:** el límite de 6 llamadas en los casos con lugar, giro, consulta y escena (a08, a11, a14), sobre todo
+    si la escena necesita un reintento; más turnos dan más ocasiones de cuentas a mano; el costo sube a unos
+    US$0.40-0.45 por corrida porque el esquema del contrato (≈5 mil tokens) va en cada llamada.
+- **Cambio:** se agrega la herramienta construir escena (`backend/analista/herramientas/construir_escena.py`): el
+  modelo escribe el estado con el esquema del contrato como entrada y `contracts.validar` lo revisa en los tres
+  niveles con las referencias de su edición; la respuesta guarda el último estado válido. Su línea en el prompt; las
+  reglas no cambian. Se compara contra E03.

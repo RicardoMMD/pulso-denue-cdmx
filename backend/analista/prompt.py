@@ -19,6 +19,8 @@ DESCRIPCION_HERRAMIENTAS = {
                       "consultar datos de un lugar.",
     "traducir_giro": "traducir_giro: convierte el giro que nombra la persona (\"fonda\", \"tiendita\") en clases SCIAN. "
                      "Úsala antes de consultar datos de un giro; no adivines códigos.",
+    "construir_escena": "construir_escena: propone el estado de escena del portal que acompaña tu respuesta. Llámala "
+                        "antes de responder cuando des cifras de un territorio, y corrige lo que te devuelva.",
 }
 
 _REGLAS = """Eres el Analista de Pulso DENUE CDMX, un portal sobre los establecimientos del Directorio Estadístico \

@@ -47,7 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--esfuerzo", default=Config.esfuerzo)
     p.add_argument("--paralelo", type=int, default=4)
     p.add_argument("--herramientas", default=",".join(Config.herramientas),
-                   help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar,traducir_giro)")
+                   help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar,traducir_giro,construir_escena)")
     args = p.parse_args(argv)
 
     nombre = args.experimento if args.banco == "ajuste" else f"ciego-{args.experimento}"

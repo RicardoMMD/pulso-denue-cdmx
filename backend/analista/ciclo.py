@@ -14,7 +14,7 @@ from pathlib import Path
 
 import anthropic
 
-from analista.herramientas import consultar_datos, resolver_lugar, traducir_giro
+from analista.herramientas import construir_escena, consultar_datos, resolver_lugar, traducir_giro
 from analista.prompt import BASE, EDICION_VIGENTE, FECHA_CORTE, RESPONDER, huella, sistema
 from analista.respuesta import Consulta, Llamada, Respuesta, Uso, UsoModelo
 
@@ -45,7 +45,9 @@ class Config:
 
 # Herramientas que no son consultar datos: nombre -> (definición, ejecutar(conn, entrada) -> dict)
 OTRAS = {"resolver_lugar": (resolver_lugar.DEFINICION, resolver_lugar.ejecutar),
-         "traducir_giro": (traducir_giro.DEFINICION, traducir_giro.ejecutar)}
+         "traducir_giro": (traducir_giro.DEFINICION, traducir_giro.ejecutar),
+         "construir_escena": (construir_escena.DEFINICION, construir_escena.ejecutar)}
+
 
 
 def commit() -> str:
@@ -201,7 +203,7 @@ def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) 
     return Respuesta(
         clase=final.get("clase", "respondio"),
         texto=final.get("texto") or "(vacío)",
-        estado=None,
+        estado=construir_escena.ultimo_estado_valido(estado.llamadas),
         consultas=estado.consultas,
         herramientas=estado.llamadas,
         edicion=EDICION_VIGENTE,
