@@ -1,0 +1,16 @@
+{
+ "experimento": "E02",
+ "modelo": "claude-sonnet-5-5",
+ "esfuerzo": "medium",
+ "max_llamadas": 6,
+ "max_reintentos_sql": 2,
+ "max_tokens": 16000,
+ "max_turnos": 12,
+ "herramientas": [
+  "consultar_datos",
+  "resolver_lugar"
+ ],
+ "prompt": "b91b7b0308",
+ "commit": "825860e",
+ "banco": "ajuste"
+}

@@ -1,0 +1,155 @@
+{
+ "clase": "aclaracion",
+ "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿De cuál quieres el conteo de negocios?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\nDime cuál y te doy la cifra de la edición vigente (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select cve_territorio, nombre, alcaldia, clasificacion from semantic.territorio where nivel='colonia' and nombre_norm like '%DEL CARMEN%'",
+   "parametros": {},
+   "columnas": [
+    "cve_territorio",
+    "nombre",
+    "alcaldia",
+    "clasificacion"
+   ],
+   "filas": [
+    [
+     "003-039",
+     "Del Carmen",
+     "Coyoacán",
+     "Colonia"
+    ],
+    [
+     "005-055",
+     "Del Carmen",
+     "Gustavo A. Madero",
+     "Colonia"
+    ],
+    [
+     "010-184",
+     "Rancho Del Carmen Del Pueblo San Bartolo Ameyalco",
+     "Álvaro Obregón",
+     "Pueblos y Barrios Originarios"
+    ],
+    [
+     "013-056",
+     "Del Carmen",
+     "Xochimilco",
+     "Colonia"
+    ],
+    [
+     "014-011",
+     "Del Carmen",
+     "Benito Juárez",
+     "Colonia"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 164
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "colonia Del Carmen"
+   },
+   "salida": {
+    "consulta": "colonia Del Carmen",
+    "normalizada": "CARMEN",
+    "estado": "ambiguo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "003-039",
+      "nombre": "Del Carmen",
+      "alcaldia": "Coyoacán",
+      "latitud": 19.35435341884614,
+      "longitud": -99.16366900245139,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 9563.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "005-055",
+      "nombre": "Del Carmen",
+      "alcaldia": "Gustavo A. Madero",
+      "latitud": 19.542976401700997,
+      "longitud": -99.13306498544769,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 7479.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "013-056",
+      "nombre": "Del Carmen",
+      "alcaldia": "Xochimilco",
+      "latitud": 19.251840530730224,
+      "longitud": -99.02666096594595,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 4733.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "014-011",
+      "nombre": "Del Carmen",
+      "alcaldia": "Benito Juárez",
+      "latitud": 19.375653933667845,
+      "longitud": -99.13828260722953,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 3479.0
+     }
+    ],
+    "confianza": "baja",
+    "nota": "Hay varios lugares con ese nombre; pide al usuario que elija: Del Carmen (colonia, Coyoacán); Del Carmen (colonia, Gustavo A. Madero); Del Carmen (colonia, Xochimilco); Del Carmen (colonia, Benito Juárez)"
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select cve_territorio, nombre, alcaldia, clasificacion from semantic.territorio where nivel='colonia' and nombre_norm like '%DEL CARMEN%'"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Hay cuatro colonias llamadas \"Del Carmen\" en la Ciudad de México. ¿De cuál quieres el conteo de negocios?\n- Del Carmen, Coyoacán\n- Del Carmen, Gustavo A. Madero\n- Del Carmen, Xochimilco\n- Del Carmen, Benito Juárez\nDime cuál y te doy la cifra de la edición vigente (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 389,
+    "tokens_cache_lectura": 23838,
+    "tokens_cache_escritura": 1071
+   }
+  ],
+  "dolares": 0.008963,
+  "segundos": 3.32
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

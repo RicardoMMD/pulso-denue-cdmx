@@ -1,0 +1,125 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 (fecha de corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta en el DENUE dentro del último año, es decir, de diciembre de 2025 a noviembre de 2026.\n\nEsta cifra es un cálculo aproximado y no cuenta aperturas con exactitud:\n- La fecha de alta es el mes en que INEGI registró el negocio. Puede ser posterior a la apertura real.\n- El DENUE no registra cierres con precisión. Por eso no conviene restar bajas para obtener un saldo neto.\n- Las ediciones son semestrales, así que no hay una comparación exacta de 12 meses. Entre la edición 2026-05 y la 2026-11, por ejemplo, solo aparecen 845 establecimientos nuevos y 174 que reaparecen.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica d join semantic.edicion e using(edicion) group by 1,2,3 order by 1",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "nuevos",
+    "reaparecen",
+    "bajas"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     133775,
+     0,
+     151652
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     10257,
+     496,
+     8207
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     7446,
+     2092,
+     7571
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     845,
+     174,
+     10
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  },
+  {
+   "sql": "select count(*) filter (where fecha_alta>='2025-11-25') alta_ult_anio, count(*) filter (where fecha_alta>='2025-12-01') alta_desde_dic from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_ult_anio",
+    "alta_desde_dic"
+   ],
+   "filas": [
+    [
+     10627,
+     10627
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 312
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select d.edicion, e.fecha_corte, d.comparable_con_anterior, sum(nuevos) nuevos, sum(reaparecen) reaparecen, sum(bajas) bajas from semantic.dinamica d join semantic.edicion e using(edicion) group by 1,2,3 order by 1"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta>='2025-11-25') alta_ult_anio, count(*) filter (where fecha_alta>='2025-12-01') alta_desde_dic from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 (fecha de corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta en el DENUE dentro del último año, es decir, de diciembre de 2025 a noviembre de 2026.\n\nEsta cifra es un cálculo aproximado y no cuenta aperturas con exactitud:\n- La fecha de alta es el mes en que INEGI registró el negocio. Puede ser posterior a la apertura real.\n- El DENUE no registra cierres con precisión. Por eso no conviene restar bajas para obtener un saldo neto.\n- Las ediciones son semestrales, así que no hay una comparación exacta de 12 meses. Entre la edición 2026-05 y la 2026-11, por ejemplo, solo aparecen 845 establecimientos nuevos y 174 que reaparecen."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 986,
+    "tokens_cache_lectura": 23840,
+    "tokens_cache_escritura": 778
+   }
+  ],
+  "dolares": 0.014201,
+  "segundos": 7.95
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

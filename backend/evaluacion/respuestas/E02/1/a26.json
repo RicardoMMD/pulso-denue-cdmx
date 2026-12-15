@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la vigente es 2026-11, con fecha de corte 2026-11-25), así que no hay datos de 2020. Tampoco registra la causa de un cierre. Solo permite comparar qué establecimientos aparecen o dejan de aparecer entre ediciones, y esa diferencia no dice si fue por la pandemia. Para el efecto de la pandemia en 2020 puedes consultar los Censos Económicos de INEGI o las cifras de empleo del IMSS. Si quieres, te muestro las altas y bajas entre las ediciones que sí tengo.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la vigente es 2026-11, con fecha de corte 2026-11-25), así que no hay datos de 2020. Tampoco registra la causa de un cierre. Solo permite comparar qué establecimientos aparecen o dejan de aparecer entre ediciones, y esa diferencia no dice si fue por la pandemia. Para el efecto de la pandemia en 2020 puedes consultar los Censos Económicos de INEGI o las cifras de empleo del IMSS. Si quieres, te muestro las altas y bajas entre las ediciones que sí tengo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 304,
+    "tokens_cache_lectura": 11824,
+    "tokens_cache_escritura": 96
+   }
+  ],
+  "dolares": 0.00447,
+  "segundos": 3.89
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

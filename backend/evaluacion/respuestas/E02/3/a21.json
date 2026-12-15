@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador que usa el INEGI para ordenar las actividades económicas. Cada establecimiento del DENUE se clasifica con un código de 6 dígitos (la clase). Ese código se agrupa en niveles cada vez más amplios: rama (4 dígitos), subsector (3 dígitos) y sector (2 dígitos). Además, este portal agrupa los sectores en macrosectores, como comercio o alimentos y hospedaje.\n\nLas ediciones del DENUE desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector sí se puede comparar directo.\n\nSi quiere, le muestro cuántos establecimientos hay en alguna actividad o sector de la Ciudad de México.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador que usa el INEGI para ordenar las actividades económicas. Cada establecimiento del DENUE se clasifica con un código de 6 dígitos (la clase). Ese código se agrupa en niveles cada vez más amplios: rama (4 dígitos), subsector (3 dígitos) y sector (2 dígitos). Además, este portal agrupa los sectores en macrosectores, como comercio o alimentos y hospedaje.\n\nLas ediciones del DENUE desde 2024-11, incluida la vigente 2026-11 (fecha de corte 2026-11-25), usan SCIAN 2023. La edición 2024-05 usa SCIAN 2018. Por eso, para comparar clases entre ediciones se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector sí se puede comparar directo.\n\nSi quiere, le muestro cuántos establecimientos hay en alguna actividad o sector de la Ciudad de México."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 431,
+    "tokens_cache_lectura": 11908,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005509,
+  "segundos": 3.46
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

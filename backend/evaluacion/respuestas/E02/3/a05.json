@@ -1,0 +1,149 @@
+{
+ "clase": "respondio",
+ "texto": "El DENUE no tiene una categoría exclusiva de \"taquerías\". Hay dos formas de contarlas en Iztapalapa (edición 2026-11, fecha de corte 2026-11-25):\n\n- **Por giro:** 1,787 establecimientos están en la clase SCIAN 722514, \"Restaurantes con servicio de preparación de tacos y tortas\". Esta clase incluye también tortas, así que es un tope superior.\n- **Por nombre:** 546 establecimientos tienen \"taquer…\" en el nombre comercial. De ellos, 521 están en la clase anterior.\n\nUna cifra razonable de taquerías es de unas 550 si te basas en el nombre. Si cuentas todo el giro de tacos y tortas, son 1,787.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-11' and cve_municipio='007' and nombre_clase ilike '%taquer%' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [],
+   "truncada": false,
+   "error": null,
+   "ms": 306
+  },
+  {
+   "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%TACO%' or nombre_clase_norm like '%TAQUER%' or nombre_clase_norm like '%COMIDA PARA LLEVAR%')",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase"
+   ],
+   "filas": [
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 179
+  },
+  {
+   "sql": "select cve_municipio, alcaldia, count(*) from semantic.establecimiento where edicion='2026-11' and alcaldia ilike '%iztapalapa%' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "cve_municipio",
+    "alcaldia",
+    "count"
+   ],
+   "filas": [
+    [
+     "007",
+     "Iztapalapa",
+     88692
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 427
+  },
+  {
+   "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%taquer%') nombre_taqueria, count(*) filter (where clase_scian='722514' and nombre ilike '%taquer%') ambos from semantic.establecimiento where edicion='2026-11' and cve_municipio='007'",
+   "parametros": {},
+   "columnas": [
+    "clase",
+    "nombre_taqueria",
+    "ambos"
+   ],
+   "filas": [
+    [
+     1787,
+     546,
+     521
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 211
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-11' and cve_municipio='007' and nombre_clase ilike '%taquer%' group by 1,2"
+   },
+   "salida": {
+    "filas": 0
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase from semantic.actividad where version_scian='SCIAN 2023' and (nombre_clase_norm like '%TACO%' or nombre_clase_norm like '%TAQUER%' or nombre_clase_norm like '%COMIDA PARA LLEVAR%')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select cve_municipio, alcaldia, count(*) from semantic.establecimiento where edicion='2026-11' and alcaldia ilike '%iztapalapa%' group by 1,2"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where clase_scian='722514') clase, count(*) filter (where nombre ilike '%taquer%') nombre_taqueria, count(*) filter (where clase_scian='722514' and nombre ilike '%taquer%') ambos from semantic.establecimiento where edicion='2026-11' and cve_municipio='007'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 3
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El DENUE no tiene una categoría exclusiva de \"taquerías\". Hay dos formas de contarlas en Iztapalapa (edición 2026-11, fecha de corte 2026-11-25):\n\n- **Por giro:** 1,787 establecimientos están en la clase SCIAN 722514, \"Restaurantes con servicio de preparación de tacos y tortas\". Esta clase incluye también tortas, así que es un tope superior.\n- **Por nombre:** 546 establecimientos tienen \"taquer…\" en el nombre comercial. De ellos, 521 están en la clase anterior.\n\nUna cifra razonable de taquerías es de unas 550 si te basas en el nombre. Si cuentas todo el giro de tacos y tortas, son 1,787."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 911,
+    "tokens_cache_lectura": 36365,
+    "tokens_cache_escritura": 865
+   }
+  ],
+  "dolares": 0.014925,
+  "segundos": 8.12
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

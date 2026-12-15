@@ -563,7 +563,7 @@ Corte: 8 nov 2026. Capa de datos avanzada; producto sin iniciar.
 
 - Islas de 15 minutos no tiene red peatonal ni accesibilidad calculada (Pandana o r5py).
 - `pgvector` está habilitado en la base y sigue vacío: los vectores para traducir giros viven en archivo (ver "Resultado de traducir giro") y no hay perfiles de similitud vectoriales.
-- La edición DENUE 11/2026 se publica el 25 de noviembre: probar con ella la recarga y la reconciliación.
+- La edición DENUE 11/2026 ya está cargada y es la vigente (H07, 13 dic 2026; ver "Resultado de la carga 11/2026").
 
 ## Resultado del prototipo 1
 
@@ -693,7 +693,23 @@ Herramienta "Traducir giro" del Analista (H10), construida en `traducir-giro/` e
 - **Costo:** ~1 ms cuando resuelve el glosario y ~1.5 s (mediana) cuando interviene Haiku. El modelo de embeddings ocupa 1.2 GB de memoria y 110 ms por consulta sin tarjeta gráfica.
 - **Dónde vive:** en `traducir-giro/` hasta H19, cuando entra al backend junto con resolver lugar, con el modelo y PyTorch en un grupo de dependencias aparte.
 - **Vectores:** en archivo, no en pgvector. Son 948 vectores (2.9 MB) que caben en memoria; pgvector no ahorra lo caro, que es convertir la pregunta en vector. Se reconsidera si hace falta buscar por significado entre establecimientos o notas de metodología.
-- **Pendiente:** cómo carga el modelo el backend en el VPS y el catálogo por edición (H19); regenerar catálogo y vectores con la edición 11/2026 (H07); leer la licencia de Gemma antes de publicar (H25).
+- **Pendiente:** cómo carga el modelo el backend en el VPS y el catálogo por edición (H19); leer la licencia de Gemma antes de publicar (H25). El catálogo y los vectores ya se regeneraron con la 11/2026 (H07).
+
+## Resultado de la carga 11/2026
+
+Primera recarga real del pipeline (H07), del 13 al 14 dic 2026. La 11/2026 (publicada el 25 nov 2026) es la edición vigente; la de comparación es la 05/2026. Repaso visual en `laboratorio/ediciones.html`.
+
+- **El archivo cambió de formato.** Trae 43 columnas en lugar de 42: encabezados en mayúsculas, `CVE_AGEB` y `CVE_MZA` en lugar de `ageb` y `manzana` (mismo contenido) y una columna nueva, `CVEGEO`, que es la unión de entidad, municipio, localidad, AGEB y manzana. El cargador lee por nombre, guarda en las mismas columnas de `raw.denue` y comprueba `CVEGEO` fila por fila sin guardarla. La codificación sigue en ISO-8859-1.
+- **Cambia muy poco.** 463 740 filas (+0.2 %). La reconciliación da 462 719 establecimientos con el mismo id, 174 por salto de id, 845 altas y 10 bajas; casi ninguno cambia de giro o de tamaño. Para comparar: de 05/2025 a 05/2026 hubo unas 9 700 altas y 7 700 bajas. Los metadatos de INEGI dicen que la edición se actualiza "fundamentalmente en el segmento de los establecimientos grandes", y así se ve: la mitad de las altas tiene más de 5 personas (16 % en toda la ciudad), y casi la mitad cae en Cuauhtémoc, Miguel Hidalgo y Benito Juárez (Centro, Roma, Juárez, Granada, Polanco). 15 492 establecimientos se movieron una mediana de 40 m: parecen correcciones de ubicación.
+- **Es comparable con la 05/2026**: mismo SCIAN 2023 y 0.22 % de ids nuevos.
+- **INEGI corrigió el nombre de 42 clases.** Hasta la 05/2026, esas clases traían código SCIAN 2023 con la redacción del SCIAN 2018 ("Corporativos", "Cajas de ahorro popular"); ahora traen la del SCIAN 2023 (39 coinciden con el catálogo de los Censos Económicos 2024). Los códigos y las cifras no cambian. El modelo toma el nombre de la edición más reciente, así que todas las ediciones SCIAN 2023 muestran ya el nombre nuevo.
+- **Compuerta del prototipo 1:** sigue en verde, 82.7 % del padrón (272 de 329). La cobertura del campo conglomerado sube de 21.0 % a 22.1 %: INEGI lo llenó en establecimientos que ya existían.
+- **Lo que se regeneró:** referencias del contrato (`2026-11.json`), esquema del prompt del Analista, cifras esperadas del banco (`esperado/2026-11.json`; las de 2026-05 se siguen reproduciendo) y catálogo y vectores de traducir giro. La herramienta de traducir giro sigue cumpliendo en su banco de ajuste (98 % de acierto, 99 % de rechazo). Las historias siguen fijas en la 05/2026.
+- **Arreglos que salieron de la carga:**
+  - `colonia_gemela` tardó 67 minutos de un build de 1 h 46 min, por una mala estimación del planificador. Reescrita: 5 minutos con las mismas filas (entra en el siguiente build).
+  - El catálogo de traducir giro no era reproducible: los empates de las palabras frecuentes salían en un orden distinto en cada ejecución. Ahora se desempatan por orden alfabético.
+  - Cada experimento del Analista se califica con la edición contra la que respondió, para que una edición nueva no cambie la calificación de los anteriores.
+- **Pendientes:** una de las 10 bajas parece caer fuera del contorno de la ciudad; revisar. Tomar el nombre de clase del catálogo de los Censos, como los demás niveles, para que no cambie con cada carga (pide `make build`; para cuando haya otro motivo).
 
 ## Riesgos, primera versión y próximos pasos
 

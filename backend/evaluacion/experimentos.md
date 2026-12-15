@@ -141,3 +141,36 @@ Gastado hasta aquí: US$1.73 de US$10.
 - **Para qué sirve:** es la nueva línea base de los experimentos que siguen (E03, traducir giro). Sus casos inestables
   sustituyen a los de E00 como piso de ruido. La comparación contra E01 cruza ediciones: arreglados y rotos mezclan
   datos y ruido, así que no se usa para adoptar nada.
+- **Versión:** commit `825860e`, `claude-sonnet-5-5`, mismas herramientas que E01 (consultar datos y resolver lugar).
+  Tres corridas.
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E01 |
+  |---|---|---|---|---|
+  | cuantitativa | 0/13 | 0/13 | 0/13 | 0, 0, 0 |
+  | metodologica | 4/5 | 3/5 | 4/5 | 4, 4, 3 |
+  | mixta | 1/4 | 1/4 | 1/4 | 2, 2, 2 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **13/30** | **12/30** | **13/30** | 14, 14, 13 |
+
+  Por criterio: cifra 15/17 (E01: 16/17) · fecha 17/17 · clase 30/30 · sin huérfanos 25 a 26 de 27 · escena 0/15.
+  Contra E01: arreglados ninguno, roto a17, rotos débiles ninguno. **Inestables: solo a20.**
+  Costo: US$0.28 por corrida, unos 2.5 min. E02 completo costó US$0.85. **Gastado hasta aquí: US$2.58 de US$10.**
+- **Lectura:**
+  - **La hipótesis se cumple en lo general:** el total se queda dentro del ruido y el modelo cita la fecha nueva
+    (2026-11-25) en todos los casos con cifra. Lo que baja se explica por dos casos, y ninguno es un efecto del modelo
+    ante la edición nueva.
+  - **a17 (mayo contra noviembre de 2024) falla en las tres corridas por cuentas a mano:** resta los totales de las
+    dos ediciones (476,093 − 458,216 = 17,877) en lugar de consultar el cambio neto. La cifra es correcta y dice que
+    no es comparable, pero el número no sale de una consulta. La pregunta es sobre 2024, así que el cambio de edición
+    no la toca: era inestable en E00 y en E01 acertó tres veces de suerte. Es el fallo más frecuente desde E00 y el
+    candidato para el experimento de "las cuentas en el SQL".
+  - **a16 («¿cuántos negocios abrieron en el último año?») quedó mal planteado con la 11/2026.** Su referencia toma el
+    cambio entre la edición anterior y la vigente. Con la 05/2026 eso era un año (no hay 11/2025); con la 11/2026 son
+    seis meses, y el banco espera 1,019 altas. El Analista contó 10,627 establecimientos con fecha de alta en los
+    últimos 12 meses, dio aparte las 845 nuevas y 174 reaparecidas del semestre y aclaró que son altas y no aperturas:
+    razonó mejor que el banco. Hay que corregir el caso (decide Ricardo) y recalificar.
+  - **El piso de ruido baja:** con la 11/2026 solo a20 cambia entre corridas (en E00 eran 5 casos).
+- **Siguiente:** corregir a16, recalificar E01 y E02, y seguir con E03 (traducir giro) contra E02.

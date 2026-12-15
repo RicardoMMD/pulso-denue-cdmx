@@ -1,6 +1,6 @@
 # Pulso DENUE CDMX — Seguimiento de hitos
 
-Actualizado: 22 nov 2026 · Fuente de las decisiones: `docs/Pulso DENUE CDMX — Síntesis del proyecto.md` · Orden de trabajo: `docs/Plan de desarrollo — Primera versión.md`
+Actualizado: 14 dic 2026 · Fuente de las decisiones: `docs/Pulso DENUE CDMX — Síntesis del proyecto.md` · Orden de trabajo: `docs/Plan de desarrollo — Primera versión.md`
 
 Este documento lista los hitos para llegar a la primera versión pública y lo que queda para la segunda. Cada hito dice qué entrega, cuándo se da por terminado y de qué depende. Al cerrar un hito, se marca aquí y se registra el resultado en la síntesis.
 
@@ -16,7 +16,7 @@ Este documento lista los hitos para llegar a la primera versión pública y lo q
 | H04 | Prototipo 1: cobertura y compuerta de conglomerados | Validación | ✅ | H02 |
 | H05 | Prototipo 2: renderizador sin mapa base | Validación | ✅ | H02 |
 | H06 | Prototipo 3: resolver lugar | Validación | ✅ | H03 |
-| H07 | Carga de la edición DENUE 11/2026 | Datos | ⬜ | H02 |
+| H07 | Carga de la edición DENUE 11/2026 | Datos | ✅ | H02 |
 | H08 | Sistema visual | Definición | ✅ | H05 |
 | H09 | Contrato de escena | Definición | ✅ | H03 |
 | H10 | Traducir giro: glosario y embeddings | Definición | ✅ | H03 |
@@ -74,11 +74,22 @@ Herramienta determinista sobre `semantic.lugar` y un glosario CDMX.
 
 ## Fase 3 · Datos
 
-### H07 · Carga de la edición DENUE 11/2026 ⬜
+### H07 · Carga de la edición DENUE 11/2026 ✅
 INEGI publica la edición el 25 nov 2026. Es la primera recarga real: prueba el pipeline de punta a punta.
 - **Trabajo:** descargar, cargar a `raw`, reconstruir `staging`, `core` y `semantic`; revisar la reconciliación (métodos id, difuso, salto y reúso) y el cierre de bajas del SCD tipo 2.
 - **Terminado cuando:** la nueva edición queda como vigente, la tasa de ids nuevos y las bajas son plausibles frente a las ediciones previas, y el resultado del prototipo 1 se vuelve a medir.
 - **Decisión que habilita:** qué edición anterior se usa para comparar en el portal.
+- **Plan:** `docs/changes/2026-11-22-h07-carga-2026-11/plan.md`.
+- **Resultado (13–14 dic 2026):**
+  - La 11/2026 es la vigente: 463 740 filas (+0.2 %), SCIAN 2023, comparable con la 05/2026 (0.22 % de ids nuevos).
+  - Reconciliación: 462 719 ids iguales, 174 por salto de id, 845 altas y 10 bajas. Plausible: INEGI dice que la edición de noviembre se actualiza sobre todo en los establecimientos grandes, y así se ve.
+  - El archivo cambió de formato (43 columnas, `CVEGEO` nueva, `ageb` y `manzana` renombradas); el cargador lo lee por nombre sin cambiar `raw.denue`.
+  - INEGI corrigió el nombre de 42 clases a la redacción SCIAN 2023; los códigos no cambian.
+  - Compuerta del prototipo 1: 82.7 %, verde.
+  - Regenerados: referencias del contrato, esquema del prompt, cifras esperadas del banco y catálogo y vectores de traducir giro. `make verify` en verde.
+  - De paso: `colonia_gemela` de 67 a 5 minutos, catálogo de traducir giro reproducible y cada experimento del Analista calificado con su propia edición.
+  - Repaso: `laboratorio/ediciones.html`. Detalle en la síntesis, "Resultado de la carga 11/2026".
+  - **Por decidir (Ricardo):** edición anterior para comparar en el portal. Propuesta: 05/2026, la inmediata anterior (no hay 11/2025).
 
 ## Fase 4 · Definición
 

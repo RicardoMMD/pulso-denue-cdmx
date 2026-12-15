@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Las cifras brutas son estas: la edición 2024-05 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX y la 2024-11 (corte 2024-11-26) tiene 458,216. Eso da 17,877 menos.\n\nPero no es una comparación válida, y esa diferencia no se debe leer como cierres de negocios. La edición 2024-11 cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, el 29.3 % de sus ids son nuevos respecto de la anterior. La baja mezcla cambios reales con el cambio de fuente.\n\nSi quiere comparar, a nivel de sector o macrosector sí se puede entre ambas ediciones. A nivel de clase hay que usar la clase equivalente en SCIAN 2023. Aun así, el total de negocios no es comparable entre estas dos ediciones.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Las cifras brutas son estas: la edición 2024-05 (corte 2024-05-23) tiene 476,093 establecimientos en CDMX y la 2024-11 (corte 2024-11-26) tiene 458,216. Eso da 17,877 menos.\n\nPero no es una comparación válida, y esa diferencia no se debe leer como cierres de negocios. La edición 2024-11 cambió de fuente y pasó de SCIAN 2018 a SCIAN 2023. Además, el 29.3 % de sus ids son nuevos respecto de la anterior. La baja mezcla cambios reales con el cambio de fuente.\n\nSi quiere comparar, a nivel de sector o macrosector sí se puede entre ambas ediciones. A nivel de clase hay que usar la clase equivalente en SCIAN 2023. Aun así, el total de negocios no es comparable entre estas dos ediciones."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 503,
+    "tokens_cache_lectura": 23761,
+    "tokens_cache_escritura": 380
+   }
+  ],
+  "dolares": 0.008368,
+  "segundos": 3.99
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,81 @@
+{
+ "clase": "respondio",
+ "texto": "Las cifras brutas son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso sería una baja de 17,877 (aprox. 3.8 %).\n\nPero no se pueden comparar como cierres o aperturas. La edición 2024-11 cambió de fuente de INEGI: 29.3 % de sus ids son nuevos y pasó de SCIAN 2018 a SCIAN 2023. La diferencia mezcla cambios reales con cambios de fuente y de clasificación. Si quiere comparar, use las ediciones desde 2024-11 (2024-11, 2025-05, 2026-05, 2026-11), que sí son comparables entre sí. Entre 2024-05 y 2024-11 solo se pueden comparar con cautela los totales por sector o macrosector.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Las cifras brutas son: 476,093 establecimientos en la edición 2024-05 (corte 2024-05-23) y 458,216 en la 2024-11 (corte 2024-11-26). Eso sería una baja de 17,877 (aprox. 3.8 %).\n\nPero no se pueden comparar como cierres o aperturas. La edición 2024-11 cambió de fuente de INEGI: 29.3 % de sus ids son nuevos y pasó de SCIAN 2018 a SCIAN 2023. La diferencia mezcla cambios reales con cambios de fuente y de clasificación. Si quiere comparar, use las ediciones desde 2024-11 (2024-11, 2025-05, 2026-05, 2026-11), que sí son comparables entre sí. Entre 2024-05 y 2024-11 solo se pueden comparar con cautela los totales por sector o macrosector."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 500,
+    "tokens_cache_lectura": 24141,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.007426,
+  "segundos": 4.08
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

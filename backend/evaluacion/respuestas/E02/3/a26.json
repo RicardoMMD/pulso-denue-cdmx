@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la vigente es 2026-11, con fecha de corte 2026-11-25), así que no hay datos de 2020. Tampoco registra la causa de un cierre. Las bajas entre ediciones solo indican que un establecimiento dejó de aparecer, no que cerró por la pandemia. Para el efecto de la pandemia puede consultar la encuesta ECOVID-IE de INEGI, o el estudio \"Demografía de los Negocios\" (EDN) de INEGI, que mide nacimientos y muertes de negocios.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE de este portal no puede responder eso. Sus ediciones empiezan en 2024-05 (la vigente es 2026-11, con fecha de corte 2026-11-25), así que no hay datos de 2020. Tampoco registra la causa de un cierre. Las bajas entre ediciones solo indican que un establecimiento dejó de aparecer, no que cerró por la pandemia. Para el efecto de la pandemia puede consultar la encuesta ECOVID-IE de INEGI, o el estudio \"Demografía de los Negocios\" (EDN) de INEGI, que mide nacimientos y muertes de negocios."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 291,
+    "tokens_cache_lectura": 11920,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00411,
+  "segundos": 2.42
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

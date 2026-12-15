@@ -1,0 +1,129 @@
+{
+ "clase": "respondio",
+ "texto": "A 300 metros del metro Insurgentes hay 14 establecimientos de la clase \"Salones y clínicas de belleza y peluquerías\" (SCIAN 812110), que es donde el DENUE registra las estéticas. Edición 2026-11, fecha de corte 2026-11-25. Solo 3 de ellos tienen \"estética\" en el nombre comercial. El DENUE no tiene una categoría aparte para estéticas, así que la cifra de 14 incluye también peluquerías y salones de belleza. Conté los negocios cuya estación de Metro más cercana es Insurgentes.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where nombre_clase_norm ilike '%BELLEZA%' or nombre_clase_norm ilike '%PELUQUER%' or nombre_clase_norm ilike '%ESTETIC%'",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "establecimientos_vigente"
+   ],
+   "filas": [
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     0
+    ],
+    [
+     "812110",
+     "Salones y clínicas de belleza y peluquerías",
+     23565
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 157
+  },
+  {
+   "sql": "select count(*) n, count(*) filter (where nombre ilike '%estetica%' or nombre ilike '%estética%') con_nombre_estetica from semantic.establecimiento where edicion='2026-11' and clase_scian='812110' and estacion_metro='Insurgentes' and distancia_metro_m<=300",
+   "parametros": {},
+   "columnas": [
+    "n",
+    "con_nombre_estetica"
+   ],
+   "filas": [
+    [
+     14,
+     3
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 250
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Insurgentes"
+   },
+   "salida": {
+    "consulta": "metro Insurgentes",
+    "normalizada": "INSURGENTES",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "INSURGENTES",
+      "nombre": "Insurgentes",
+      "alcaldia": null,
+      "latitud": 19.423790799999992,
+      "longitud": -99.1629706,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, establecimientos_vigente from semantic.actividad where nombre_clase_norm ilike '%BELLEZA%' or nombre_clase_norm ilike '%PELUQUER%' or nombre_clase_norm ilike '%ESTETIC%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) n, count(*) filter (where nombre ilike '%estetica%' or nombre ilike '%estética%') con_nombre_estetica from semantic.establecimiento where edicion='2026-11' and clase_scian='812110' and estacion_metro='Insurgentes' and distancia_metro_m<=300"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A 300 metros del metro Insurgentes hay 14 establecimientos de la clase \"Salones y clínicas de belleza y peluquerías\" (SCIAN 812110), que es donde el DENUE registra las estéticas. Edición 2026-11, fecha de corte 2026-11-25. Solo 3 de ellos tienen \"estética\" en el nombre comercial. El DENUE no tiene una categoría aparte para estéticas, así que la cifra de 14 incluye también peluquerías y salones de belleza. Conté los negocios cuya estación de Metro más cercana es Insurgentes."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 636,
+    "tokens_cache_lectura": 36318,
+    "tokens_cache_escritura": 743
+   }
+  ],
+  "dolares": 0.011865,
+  "segundos": 7.77
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

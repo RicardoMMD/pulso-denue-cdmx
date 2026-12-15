@@ -1,0 +1,200 @@
+{
+ "clase": "respondio",
+ "texto": "En la Roma (colonias Roma Norte y Roma Sur) hay 15 establecimientos con \"fonda\" en el nombre comercial. Todos son restaurantes. Es la edición 2026-11 del DENUE, con fecha de corte 2026-11-25.\n\nTen en cuenta que el DENUE no tiene una categoría \"fonda\". Las fondas se registran como restaurantes de comida corrida o a la carta, junto con muchos otros restaurantes. Por eso conté solo los que traen \"fonda\" en el nombre. Las fondas que se llaman de otra forma no entran en esta cifra.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-11' and (nombre_clase ilike '%comida%' or nombre ilike '%fonda%') group by 1,2 order by 3 desc limit 15",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "nombre_clase",
+    "count"
+   ],
+   "filas": [
+    [
+     "722511",
+     "Restaurantes con servicio de preparación de alimentos a la carta o de comida corrida",
+     7820
+    ],
+    [
+     "722518",
+     "Restaurantes que preparan otro tipo de alimentos para llevar",
+     185
+    ],
+    [
+     "722513",
+     "Restaurantes con servicio de preparación de antojitos",
+     99
+    ],
+    [
+     "722514",
+     "Restaurantes con servicio de preparación de tacos y tortas",
+     9
+    ],
+    [
+     "722515",
+     "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+     6
+    ],
+    [
+     "722512",
+     "Restaurantes con servicio de preparación de pescados y mariscos",
+     2
+    ],
+    [
+     "722517",
+     "Restaurantes con servicio de preparación de pizzas, hamburguesas, hot dogs y pollos rostizados para llevar",
+     1
+    ],
+    [
+     "311812",
+     "Panificación tradicional",
+     1
+    ],
+    [
+     "813120",
+     "Asociaciones y organizaciones laborales y sindicales",
+     1
+    ],
+    [
+     "337120",
+     "Fabricación de muebles, excepto cocinas integrales, muebles modulares de baño y muebles de oficina y estantería",
+     1
+    ],
+    [
+     "463310",
+     "Comercio al por menor de calzado",
+     1
+    ],
+    [
+     "464113",
+     "Comercio al por menor de productos naturistas, medicamentos homeopáticos y de complementos alimenticios",
+     1
+    ],
+    [
+     "621211",
+     "Consultorios dentales del sector privado",
+     1
+    ],
+    [
+     "722412",
+     "Bares, cantinas y similares",
+     1
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 614
+  },
+  {
+   "sql": "select count(*) total, count(*) filter (where nombre_clase ilike 'Restaurantes%') rest from semantic.establecimiento where edicion='2026-11' and cve_col in ('015-024','015-025') and nombre ilike '%fonda%'",
+   "parametros": {},
+   "columnas": [
+    "total",
+    "rest"
+   ],
+   "filas": [
+    [
+     15,
+     15
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 144
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "la Roma"
+   },
+   "salida": {
+    "consulta": "la Roma",
+    "normalizada": "ROMA",
+    "estado": "grupo",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-024",
+      "nombre": "Roma Norte",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.418175870204546,
+      "longitud": -99.16465760943362,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 25611.0
+     },
+     {
+      "tipo": "colonia",
+      "clave": "015-025",
+      "nombre": "Roma Sur",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.405599005859017,
+      "longitud": -99.16195326932791,
+      "puntaje": 1.0,
+      "metodo": "glosario",
+      "peso": 18750.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": "La Roma abarca las colonias Roma Norte y Roma Sur."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, nombre_clase, count(*) from semantic.establecimiento where edicion='2026-11' and (nombre_clase ilike '%comida%' or nombre ilike '%fonda%') group by 1,2 order by 3 desc limit 15"
+   },
+   "salida": {
+    "filas": 14
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) total, count(*) filter (where nombre_clase ilike 'Restaurantes%') rest from semantic.establecimiento where edicion='2026-11' and cve_col in ('015-024','015-025') and nombre ilike '%fonda%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la Roma (colonias Roma Norte y Roma Sur) hay 15 establecimientos con \"fonda\" en el nombre comercial. Todos son restaurantes. Es la edición 2026-11 del DENUE, con fecha de corte 2026-11-25.\n\nTen en cuenta que el DENUE no tiene una categoría \"fonda\". Las fondas se registran como restaurantes de comida corrida o a la carta, junto con muchos otros restaurantes. Por eso conté solo los que traen \"fonda\" en el nombre. Las fondas que se llaman de otra forma no entran en esta cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 648,
+    "tokens_cache_lectura": 36810,
+    "tokens_cache_escritura": 1286
+   }
+  ],
+  "dolares": 0.013392,
+  "segundos": 6.26
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

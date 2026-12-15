@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena con varias sucursales aparece como varias filas), y una misma razón social puede repetirse. Por eso, cuando cuento en esta base, cuento establecimientos, no empresas.\n\nAdemás, el DENUE incluye unidades semifijas (puestos que se instalan y retiran) y registra el personal ocupado en rangos, no el tamaño de la empresa completa. Si necesitas contar empresas como tal, el DENUE no lo permite directamente; los Censos Económicos de INEGI hablan de \"unidades económicas\", que es un concepto parecido al de establecimiento.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena con varias sucursales aparece como varias filas), y una misma razón social puede repetirse. Por eso, cuando cuento en esta base, cuento establecimientos, no empresas.\n\nAdemás, el DENUE incluye unidades semifijas (puestos que se instalan y retiran) y registra el personal ocupado en rangos, no el tamaño de la empresa completa. Si necesitas contar empresas como tal, el DENUE no lo permite directamente; los Censos Económicos de INEGI hablan de \"unidades económicas\", que es un concepto parecido al de establecimiento."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 346,
+    "tokens_cache_lectura": 11919,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00466,
+  "segundos": 2.89
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

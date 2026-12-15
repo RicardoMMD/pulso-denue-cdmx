@@ -1,0 +1,193 @@
+{
+ "clase": "respondio",
+ "texto": "Sí, pero muy poco. En Iztapalapa el comercio pasó de 46,955 establecimientos (edición 2026-05, corte 2026-05-20) a 47,015 en la edición vigente 2026-11 (corte 2026-11-25). Son 60 más: 27 nuevos y 33 que reaparecen, sin bajas.\n\n¿Es confiable comparar con la edición anterior? Sí. La 2026-11 está marcada como comparable con la anterior, y solo el 0.22 % de sus ids son nuevos. Tiene una salvedad: el DENUE registra lo que INEGI actualiza, así que un cambio tan pequeño refleja también el ritmo de actualización del directorio y no solo aperturas reales.\n\nLo que no conviene comparar es la edición 2024-11 con la 2024-05. Hubo cambio de fuente y de clasificador (SCIAN 2023), con 29 % de ids nuevos. Desde la 2024-11 la serie sí es comparable. Con ella, el comercio en Iztapalapa fue 46,343 (2024-11), 46,499 (2025-05), 46,955 (2026-05) y 47,015 (2026-11).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, e.proporcion_ids_nuevos, d.alcaldia, d.nombre_macrosector, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' order by e.edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "alcaldia",
+    "nombre_macrosector",
+    "permanecen",
+    "nuevos",
+    "reaparecen",
+    "bajas",
+    "cambio_neto"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false,
+     0.2929,
+     "Iztapalapa",
+     "Comercio",
+     29312,
+     17031,
+     0,
+     14939,
+     2092
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     true,
+     0.0292,
+     "Iztapalapa",
+     "Comercio",
+     45920,
+     558,
+     21,
+     372,
+     207
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     true,
+     0.0209,
+     "Iztapalapa",
+     "Comercio",
+     46440,
+     424,
+     91,
+     48,
+     467
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true,
+     0.0022,
+     "Iztapalapa",
+     "Comercio",
+     46955,
+     27,
+     33,
+     0,
+     60
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 202
+  },
+  {
+   "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by edicion order by edicion",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "canceling statement due to statement timeout",
+   "ms": 8227
+  },
+  {
+   "sql": "select edicion, permanecen+nuevos+reaparecen as comercio_iztapalapa from semantic.dinamica where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "comercio_iztapalapa"
+   ],
+   "filas": [
+    [
+     "2024-11",
+     46343
+    ],
+    [
+     "2025-05",
+     46499
+    ],
+    [
+     "2026-05",
+     46955
+    ],
+    [
+     "2026-11",
+     47015
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 119
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select e.edicion, e.fecha_corte, e.comparable_con_anterior, e.proporcion_ids_nuevos, d.alcaldia, d.nombre_macrosector, d.permanecen, d.nuevos, d.reaparecen, d.bajas, d.cambio_neto from semantic.edicion e left join semantic.dinamica d on d.edicion=e.edicion and d.cve_macrosector='comercio' and d.alcaldia ilike 'Iztapalapa' order by e.edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, count(*) n from semantic.establecimiento where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' group by edicion order by edicion"
+   },
+   "salida": null,
+   "error": "canceling statement due to statement timeout",
+   "consulta": 1
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, permanecen+nuevos+reaparecen as comercio_iztapalapa from semantic.dinamica where cve_macrosector='comercio' and alcaldia ilike 'Iztapalapa' order by edicion"
+   },
+   "salida": {
+    "filas": 4
+   },
+   "error": null,
+   "consulta": 2
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Sí, pero muy poco. En Iztapalapa el comercio pasó de 46,955 establecimientos (edición 2026-05, corte 2026-05-20) a 47,015 en la edición vigente 2026-11 (corte 2026-11-25). Son 60 más: 27 nuevos y 33 que reaparecen, sin bajas.\n\n¿Es confiable comparar con la edición anterior? Sí. La 2026-11 está marcada como comparable con la anterior, y solo el 0.22 % de sus ids son nuevos. Tiene una salvedad: el DENUE registra lo que INEGI actualiza, así que un cambio tan pequeño refleja también el ritmo de actualización del directorio y no solo aperturas reales.\n\nLo que no conviene comparar es la edición 2024-11 con la 2024-05. Hubo cambio de fuente y de clasificador (SCIAN 2023), con 29 % de ids nuevos. Desde la 2024-11 la serie sí es comparable. Con ella, el comercio en Iztapalapa fue 46,343 (2024-11), 46,499 (2025-05), 46,955 (2026-05) y 47,015 (2026-11)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1039,
+    "tokens_cache_lectura": 24628,
+    "tokens_cache_escritura": 13008
+   }
+  ],
+  "dolares": 0.045389,
+  "segundos": 18.88
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

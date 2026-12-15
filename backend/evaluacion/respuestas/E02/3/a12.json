@@ -1,0 +1,85 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro (edición 2026-11, fecha de corte 2026-11-25) hay, según la distancia en línea recta a sus estaciones:\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\nCada establecimiento se cuenta una sola vez en la línea. Las cifras de la Línea 1 no se pueden sumar con las de otras líneas, porque cerca de una correspondencia un negocio cuenta en ambas líneas.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where edicion='2026-11' and linea ilike '%1') order by m.linea, m.radio_m",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     300,
+     14332,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     500,
+     30544,
+     20,
+     "2026-11-25"
+    ],
+    [
+     "Línea 1",
+     800,
+     45134,
+     20,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 119
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select m.linea, m.radio_m, m.establecimientos, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea in (select cve_linea from semantic.metro_linea where edicion='2026-11' and linea ilike '%1') order by m.linea, m.radio_m"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro (edición 2026-11, fecha de corte 2026-11-25) hay, según la distancia en línea recta a sus estaciones:\n- A 300 m: 14,332 establecimientos\n- A 500 m: 30,544 establecimientos\n- A 800 m: 45,134 establecimientos\n\nCada establecimiento se cuenta una sola vez en la línea. Las cifras de la Línea 1 no se pueden sumar con las de otras líneas, porque cerca de una correspondencia un negocio cuenta en ambas líneas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 463,
+    "tokens_cache_lectura": 23850,
+    "tokens_cache_escritura": 336
+   }
+  ],
+  "dolares": 0.007867,
+  "segundos": 4.08
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

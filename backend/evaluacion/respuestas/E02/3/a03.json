@@ -1,0 +1,36 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, Balderas, Chabacano o Pino Suárez. También puedo contar las papelerías a 800 m o menos de cualquier estación del Metro de la ciudad, o por línea (por ejemplo, Línea 3). Dime cuál prefieres. Usaré la edición vigente 2026-11 (fecha de corte 2026-11-25), a menos que indiques otra.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro quieres saber? Por ejemplo, Balderas, Chabacano o Pino Suárez. También puedo contar las papelerías a 800 m o menos de cualquier estación del Metro de la ciudad, o por línea (por ejemplo, Línea 3). Dime cuál prefieres. Usaré la edición vigente 2026-11 (fecha de corte 2026-11-25), a menos que indiques otra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 266,
+    "tokens_cache_lectura": 11915,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00386,
+  "segundos": 2.35
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

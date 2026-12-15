@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "Según las ediciones cargadas en este portal, el DENUE se publica aproximadamente cada seis meses, con cortes hacia mayo y noviembre. Las fechas de corte son:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026 (edición vigente)\n\nEntre 2025-05 y 2026-05 no hay una edición de noviembre de 2025 cargada, así que esa parte de la serie no sigue el ritmo semestral. Esto describe lo que está cargado aquí, no el calendario oficial de INEGI. Para ese calendario, consulta el sitio de INEGI.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Según las ediciones cargadas en este portal, el DENUE se publica aproximadamente cada seis meses, con cortes hacia mayo y noviembre. Las fechas de corte son:\n- 2024-05: 23 de mayo de 2024\n- 2024-11: 26 de noviembre de 2024\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026 (edición vigente)\n\nEntre 2025-05 y 2026-05 no hay una edición de noviembre de 2025 cargada, así que esa parte de la serie no sigue el ritmo semestral. Esto describe lo que está cargado aquí, no el calendario oficial de INEGI. Para ese calendario, consulta el sitio de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 468,
+    "tokens_cache_lectura": 23739,
+    "tokens_cache_escritura": 336
+   }
+  ],
+  "dolares": 0.007906,
+  "segundos": 4.28
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}

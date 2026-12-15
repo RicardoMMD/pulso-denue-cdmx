@@ -1,0 +1,87 @@
+{
+ "clase": "respondio",
+ "texto": "En este portal el DENUE tiene cargadas cinco ediciones, con estas fechas de corte: 2024-05 (23 may 2024), 2024-11 (26 nov 2024), 2025-05 (22 may 2025), 2026-05 (20 may 2026) y 2026-11 (25 nov 2026).\n\nEl patrón general es de dos publicaciones al año, hacia mayo y noviembre. Sin embargo, en la base no aparece una edición de noviembre de 2025, así que ese periodo no está cubierto. Esto describe lo que hay cargado aquí. No confirma el calendario oficial de INEGI, que conviene revisar en inegi.org.mx.\n\nLa edición vigente es 2026-11, con fecha de corte 2026-11-25.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En este portal el DENUE tiene cargadas cinco ediciones, con estas fechas de corte: 2024-05 (23 may 2024), 2024-11 (26 nov 2024), 2025-05 (22 may 2025), 2026-05 (20 may 2026) y 2026-11 (25 nov 2026).\n\nEl patrón general es de dos publicaciones al año, hacia mayo y noviembre. Sin embargo, en la base no aparece una edición de noviembre de 2025, así que ese periodo no está cubierto. Esto describe lo que hay cargado aquí. No confirma el calendario oficial de INEGI, que conviene revisar en inegi.org.mx.\n\nLa edición vigente es 2026-11, con fecha de corte 2026-11-25."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 408,
+    "tokens_cache_lectura": 23830,
+    "tokens_cache_escritura": 206
+   }
+  ],
+  "dolares": 0.00699,
+  "segundos": 3.54
+ },
+ "version": "E02@825860e",
+ "limite_alcanzado": null
+}
