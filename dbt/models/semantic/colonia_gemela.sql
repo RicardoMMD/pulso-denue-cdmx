@@ -9,25 +9,21 @@
 -- y la similitud de cada par es el producto punto de los vectores normalizados (cruce por sector compartido).
 -- Los sectores que explican se calculan solo para los pares del top 5, cruzando sus dos vectores: volver a
 -- cruzar todos los pares (decenas de millones de filas) dependía de las estimaciones del planificador y llegó a
--- tardar más de 55 minutos (14 nov 2026).
+-- tardar más de 55 minutos (14 nov 2026). El 13 dic 2026 volvió a pasar por otra vía (67 minutos): ver vectores
+-- y motivo. Con los dos cambios, una edición tarda unos 47 s en lugar de 435 s, con las mismas filas.
 with perfiles as (
     select edicion, cve_territorio as cve_col, territorio as colonia, alcaldia, cve_sector, nombre_sector, participacion
     from {{ ref('perfil_sector') }}
     where nivel = 'colonia' and establecimientos_territorio >= 30
 ),
 
--- norma de cada vector: raíz de la suma de cuadrados de sus participaciones
-normas as (
-    select edicion, cve_col, sqrt(sum(participacion * participacion)) as norma
-    from perfiles
-    group by 1, 2
-),
-
--- vectores normalizados (una fila por colonia y sector)
+-- vectores normalizados: participación entre la norma del vector de la colonia (raíz de la suma de cuadrados),
+-- con una ventana y no con un join contra las normas: el join por (edicion, cve_col) hacía que el planificador
+-- estimara cien filas donde hay decenas de miles, y con eso elegía bucles anidados en el resto (13 dic 2026)
 vectores as (
-    select p.edicion, p.cve_col, p.cve_sector, p.participacion / n.norma as w
-    from perfiles p
-    join normas n using (edicion, cve_col)
+    select edicion, cve_col, cve_sector,
+           participacion / sqrt(sum(participacion * participacion) over (partition by edicion, cve_col)) as w
+    from perfiles
 ),
 
 -- producto punto de cada par de colonias que comparten al menos un sector
@@ -58,7 +54,9 @@ aportes as (
     join vectores b on b.edicion = t.edicion and b.cve_col = t.cve_col_gemela and b.cve_sector = a.cve_sector
 ),
 
-motivo as (
+-- materialized: se calcula una sola vez. Sin esto, con una mala estimación, el planificador lo volvía a calcular
+-- por cada par del top 5 (6 525 veces por edición); la carga de 11/2026 tardó 67 minutos por eso (13 dic 2026)
+motivo as materialized (
     select a.edicion, a.cve_col, a.cve_col_gemela,
            string_agg(s.nombre_sector, '; ' order by a.rn) as sectores_que_explican
     from aportes a
