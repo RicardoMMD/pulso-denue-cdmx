@@ -1,0 +1,112 @@
+{
+ "clase": "respondio",
+ "texto": "La Ciudad de México tiene 463,738 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). Es el directorio del INEGI, así que puede no incluir parte del comercio ambulante o informal.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Los negocios de la Ciudad de México",
+   "texto": "El DENUE registra {principal} establecimientos en la ciudad.",
+   "nota_cautela": "Es el directorio del INEGI: puede omitir comercio ambulante o informal.",
+   "principal": {
+    "medida": "establecimientos",
+    "fila": "total"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select establecimientos, fecha_corte from semantic.edicion where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     463738,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 252
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, fecha_corte from semantic.edicion where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Los negocios de la Ciudad de México",
+     "texto": "El DENUE registra {principal} establecimientos en la ciudad.",
+     "nota_cautela": "Es el directorio del INEGI: puede omitir comercio ambulante o informal.",
+     "principal": {
+      "medida": "establecimientos",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "La Ciudad de México tiene 463,738 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). Es el directorio del INEGI, así que puede no incluir parte del comercio ambulante o informal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 525,
+    "tokens_cache_lectura": 53998,
+    "tokens_cache_escritura": 314
+   }
+  ],
+  "dolares": 0.011451,
+  "segundos": 4.81
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

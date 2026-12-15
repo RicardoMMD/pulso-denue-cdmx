@@ -178,7 +178,7 @@ Ciclo de uso de herramientas de la API de Claude: Haiku clasifica, resuelve luga
   - **H19a · El Analista como librería** (`backend/analista/`): ciclo de herramientas, las cinco herramientas y el prompt, medido contra el banco de H11. *Construir escena* valida con `contracts.validar` (H09), así que no espera a H14. Se trabaja junto con H11.
   - **H19b · Integración con la API:** guarda cada respuesta como panel (`app.panel`, `/p/{id}`) con resultados congelados. Espera a H14.
   - La respuesta del Analista se define desde H19a como modelo Pydantic, para que H19b la guarde tal cual.
-- **Avance de H19a (14 dic 2026):** cuatro de las cinco herramientas en el Analista (consultar datos, resolver lugar, traducir giro y construir escena). Banco de ajuste: **23 a 24 de 30** (E04), desde 10 a 11 en la línea base (E00); las cuantitativas pasan de 0 a 10-11 de 13. Falta buscar metodología, un experimento para las cuentas a mano y la corrida ciega. Registro en `backend/evaluacion/experimentos.md`; gastado US$4.77 de US$10.
+- **Avance de H19a (14 dic 2026):** las cinco herramientas en el Analista (consultar datos, resolver lugar, traducir giro, construir escena y buscar metodología), más la revisión de cifras al responder. Banco de ajuste: **26 a 29 de 30** (E07), desde 10 a 11 en la línea base (E00); ningún número sin consulta en 90 respuestas. Falta decidir E08 (escenas abandonadas) y autorizar la corrida ciega (Ricardo). Registro en `backend/evaluacion/experimentos.md` y repaso en `laboratorio/analista.html`; gastado ~US$9.95 de US$15.
 
 ### H20 · Caché, límites y observabilidad ⬜
 - **Entregables:** caché de intención; límites por IP, conversación y pregunta; Cloudflare Turnstile; presupuesto con modo degradado; Langfuse autoalojado.

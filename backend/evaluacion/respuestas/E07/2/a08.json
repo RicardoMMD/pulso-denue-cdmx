@@ -1,0 +1,230 @@
+{
+ "clase": "respondio",
+ "texto": "Hay 9 farmacias a 500 m o menos del Metro Pino Suárez, todas \"farmacias sin minisúper\". Ninguna \"farmacia con minisúper\" cae en ese radio. Tomé 500 m en línea recta como \"cerca\"; si quieres otro radio, dímelo y lo recalculo. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25).",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "estacion_metro",
+   "clave": "PINO SUAREZ"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "linea",
+   "radio_m": 500
+  },
+  "seleccion": {
+   "scian": [
+    "464111",
+    "464112"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Farmacias cerca de Pino Suárez",
+   "texto": "Negocios alrededor de la estación: {principal}; las farmacias se resaltan en el mapa.",
+   "nota_cautela": "Cuenta lo registrado en el DENUE, en línea recta desde la estación.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select clase_scian, count(*) from semantic.establecimiento where edicion='2026-11' and estacion_metro='Pino Suárez' and distancia_metro_m<=500 and clase_scian_2023 in ('464111','464112') group by 1",
+   "parametros": {},
+   "columnas": [
+    "clase_scian",
+    "count"
+   ],
+   "filas": [
+    [
+     "464111",
+     9
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 407
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Pino Suárez"
+   },
+   "salida": {
+    "consulta": "metro Pino Suárez",
+    "normalizada": "PINO SUAREZ",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "PINO SUAREZ",
+      "nombre": "Pino Suárez",
+      "alcaldia": null,
+      "latitud": 19.425291300022508,
+      "longitud": -99.13293054992546,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 2.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "farmacias"
+   },
+   "salida": {
+    "consulta": "farmacias",
+    "clases": [
+     {
+      "clase": "464111",
+      "nombre": "Farmacias sin minisúper",
+      "establecimientos": 6574
+     },
+     {
+      "clase": "464112",
+      "nombre": "Farmacias con minisúper",
+      "establecimientos": 878
+     }
+    ],
+    "estado": "grupo",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clase_scian, count(*) from semantic.establecimiento where edicion='2026-11' and estacion_metro='Pino Suárez' and distancia_metro_m<=500 and clase_scian_2023 in ('464111','464112') group by 1"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "PINO SUAREZ",
+     "radio_m": 500
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "seleccion": {
+     "scian": [
+      "464111",
+      "464112"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Farmacias cerca de Pino Suárez",
+     "texto": "Farmacias dentro del radio de la estación: {principal}.",
+     "nota_cautela": "Cuenta lo registrado en el DENUE, en línea recta desde la estación.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, estaciones, estacion, giro_dominante)"
+     },
+     {
+      "ruta": "/territorio/radio_m",
+      "codigo": "radio_no_admitido",
+      "mensaje": "radio_m: en corredores_metro el radio es el de la escena; no se escribe en el territorio"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "PINO SUAREZ"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "seleccion": {
+     "scian": [
+      "464111",
+      "464112"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Farmacias cerca de Pino Suárez",
+     "texto": "Negocios alrededor de la estación: {principal}; las farmacias se resaltan en el mapa.",
+     "nota_cautela": "Cuenta lo registrado en el DENUE, en línea recta desde la estación.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Hay 9 farmacias a 500 m o menos del Metro Pino Suárez, todas \"farmacias sin minisúper\". Ninguna \"farmacia con minisúper\" cae en ese radio. Tomé 500 m en línea recta como \"cerca\"; si quieres otro radio, dímelo y lo recalculo. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1234,
+    "tokens_cache_lectura": 92741,
+    "tokens_cache_escritura": 1037
+   }
+  ],
+  "dolares": 0.024231,
+  "segundos": 10.21
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

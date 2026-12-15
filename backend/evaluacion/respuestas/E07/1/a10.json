@@ -1,0 +1,168 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como mercado público. Además, otros 36 establecimientos se asocian a \"Mercado Sonora\" como \"otro conjunto\". El padrón del mercado declara 548 locales; la cifra del DENUE es menor porque no todos los locales aparecen registrados en el directorio.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "conglomerado",
+   "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+  },
+  "escena": {
+   "tipo": "ciudades_dentro",
+   "modo": "interior"
+  },
+  "narrativa": {
+   "titulo": "Dentro del Mercado Sonora",
+   "texto": "El DENUE registra {principal} establecimientos en este mercado público.",
+   "nota_cautela": "El DENUE no coincide con el número de locales que declara el padrón del mercado.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales from semantic.conglomerado where edicion='2026-11' and nombre_norm like '%MERCADO SONORA%'",
+   "parametros": {},
+   "columnas": [
+    "clave_conglomerado",
+    "nombre",
+    "tipo",
+    "establecimientos",
+    "num_locales"
+   ],
+   "filas": [
+    [
+     "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "mercado público",
+     351,
+     548
+    ],
+    [
+     "denue:OTRO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "otro conjunto",
+     36,
+     36
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 215
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Mercado Sonora"
+   },
+   "salida": {
+    "consulta": "Mercado Sonora",
+    "normalizada": "MERCADO SONORA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "conglomerado",
+      "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+      "nombre": "Mercado Sonora",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.42198902777883,
+      "longitud": -99.1253720721674,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 548.0,
+      "claves": [
+       "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+       "denue:OTRO|MERCADO SONORA|0"
+      ]
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales from semantic.conglomerado where edicion='2026-11' and nombre_norm like '%MERCADO SONORA%'"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "conglomerado",
+     "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+    },
+    "escena": {
+     "tipo": "ciudades_dentro",
+     "modo": "interior"
+    },
+    "narrativa": {
+     "titulo": "Dentro del Mercado Sonora",
+     "texto": "El DENUE registra {principal} establecimientos en este mercado público.",
+     "nota_cautela": "El DENUE no coincide con el número de locales que declara el padrón del mercado.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como mercado público. Además hay otros 36 establecimientos que el DENUE asocia a \"Mercado Sonora\" como \"otro conjunto\", es decir, 387 en total si se suman ambos. El padrón del mercado declara 548 locales. La cifra del DENUE es menor porque no todos los locales aparecen registrados en el directorio."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 387",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como mercado público. Además, otros 36 establecimientos se asocian a \"Mercado Sonora\" como \"otro conjunto\". El padrón del mercado declara 548 locales; la cifra del DENUE es menor porque no todos los locales aparecen registrados en el directorio."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1069,
+    "tokens_cache_lectura": 91482,
+    "tokens_cache_escritura": 1525
+   }
+  ],
+  "dolares": 0.023675,
+  "segundos": 8.69
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

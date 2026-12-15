@@ -1,0 +1,194 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como \"mercado público\". Además hay 36 más que el DENUE agrupa bajo el mismo nombre como \"otro conjunto\", así que el total sería de 387 si cuentas ambos.\n\nEl padrón de mercados de la CDMX declara 548 locales en el mercado. Es una fuente distinta, y el DENUE no registra todos los locales.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "conglomerado",
+   "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+  },
+  "escena": {
+   "tipo": "ciudades_dentro",
+   "modo": "interior"
+  },
+  "narrativa": {
+   "titulo": "Negocios dentro del Mercado Sonora",
+   "texto": "El DENUE registra {principal} establecimientos en el Mercado Sonora, en Venustiano Carranza.",
+   "nota_cautela": "El mercado declara más locales que los que el DENUE registra; son fuentes distintas.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales from semantic.conglomerado where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0')",
+   "parametros": {},
+   "columnas": [
+    "clave_conglomerado",
+    "nombre",
+    "tipo",
+    "establecimientos",
+    "num_locales"
+   ],
+   "filas": [
+    [
+     "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "mercado público",
+     351,
+     548
+    ],
+    [
+     "denue:OTRO|MERCADO SONORA|0",
+     "Mercado Sonora",
+     "otro conjunto",
+     36,
+     36
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 200
+  },
+  {
+   "sql": "select sum(establecimientos) from semantic.conglomerado where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0')",
+   "parametros": {},
+   "columnas": [
+    "sum"
+   ],
+   "filas": [
+    [
+     387
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 190
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Mercado Sonora"
+   },
+   "salida": {
+    "consulta": "Mercado Sonora",
+    "normalizada": "MERCADO SONORA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "conglomerado",
+      "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+      "nombre": "Mercado Sonora",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.42198902777883,
+      "longitud": -99.1253720721674,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 548.0,
+      "claves": [
+       "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+       "denue:OTRO|MERCADO SONORA|0"
+      ]
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clave_conglomerado, nombre, tipo, establecimientos, num_locales from semantic.conglomerado where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0')"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "conglomerado",
+     "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0"
+    },
+    "escena": {
+     "tipo": "ciudades_dentro",
+     "modo": "interior"
+    },
+    "narrativa": {
+     "titulo": "Negocios dentro del Mercado Sonora",
+     "texto": "El DENUE registra {principal} establecimientos en el Mercado Sonora, en Venustiano Carranza.",
+     "nota_cautela": "El mercado declara más locales que los que el DENUE registra; son fuentes distintas.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como \"mercado público\". Además hay 36 más que el DENUE agrupa bajo el mismo nombre como \"otro conjunto\", así que el total sería de 387 si cuentas ambos.\n\nEl padrón de mercados de la CDMX declara 548 locales en el mercado. Es una fuente distinta, y el DENUE no registra todos los locales."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 387",
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select sum(establecimientos) from semantic.conglomerado where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0')"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 2026-11-25), el Mercado Sonora (Venustiano Carranza) tiene 351 establecimientos registrados como \"mercado público\". Además hay 36 más que el DENUE agrupa bajo el mismo nombre como \"otro conjunto\", así que el total sería de 387 si cuentas ambos.\n\nEl padrón de mercados de la CDMX declara 548 locales en el mercado. Es una fuente distinta, y el DENUE no registra todos los locales."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 6,
+    "tokens_entrada": 14,
+    "tokens_salida": 1301,
+    "tokens_cache_lectura": 111410,
+    "tokens_cache_escritura": 1321
+   }
+  ],
+  "dolares": 0.027481,
+  "segundos": 10.34
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

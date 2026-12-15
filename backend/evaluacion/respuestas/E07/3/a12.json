@@ -1,0 +1,183 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 hay **30,544 establecimientos** a 500 m o menos de sus estaciones (DENUE, edición 2026-11, corte 2026-11-25).\n\nSegún la distancia que se use:\n- 300 m: 14,332\n- 500 m: 30,544\n- 800 m: 45,134\n\nLas 20 estaciones de la línea están en CDMX y todas tienen negocios cerca. La distancia es en línea recta. Cada negocio cuenta una sola vez por línea, pero en las correspondencias también cuenta en la otra línea. Por eso no conviene sumar las cifras de varias líneas.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "linea_metro",
+   "clave": "1"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "linea",
+   "radio_m": 500
+  },
+  "narrativa": {
+   "titulo": "Negocios a lo largo de la línea",
+   "texto": "Alrededor de las estaciones de esta línea, a unos pasos de caminata, hay {principal} establecimientos registrados en el DENUE.",
+   "principal": {
+    "medida": "establecimientos"
+   },
+   "nota_cautela": "Distancia en línea recta; las líneas comparten negocios en las correspondencias, así que no se suman entre sí."
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select linea, cve_linea, radio_m, establecimientos, estaciones_con_negocios, estaciones, estaciones_en_cdmx from semantic.metro_linea where edicion='2026-11' and cve_linea='1' order by radio_m",
+   "parametros": {},
+   "columnas": [
+    "linea",
+    "cve_linea",
+    "radio_m",
+    "establecimientos",
+    "estaciones_con_negocios",
+    "estaciones",
+    "estaciones_en_cdmx"
+   ],
+   "filas": [
+    [
+     "Línea 1",
+     "1",
+     300,
+     14332,
+     20,
+     20,
+     20
+    ],
+    [
+     "Línea 1",
+     "1",
+     500,
+     30544,
+     20,
+     20,
+     20
+    ],
+    [
+     "Línea 1",
+     "1",
+     800,
+     45134,
+     20,
+     20,
+     20
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select linea, cve_linea, radio_m, establecimientos, estaciones_con_negocios, estaciones, estaciones_en_cdmx from semantic.metro_linea where edicion='2026-11' and cve_linea='1' order by radio_m"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "linea_metro",
+     "clave": "1"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios a lo largo de la Línea 1",
+     "texto": "Alrededor de las estaciones de la Línea 1, a media distancia de caminata, hay {principal} establecimientos registrados en el DENUE.",
+     "principal": {
+      "medida": "establecimientos"
+     },
+     "nota_cautela": "Distancia en línea recta; las líneas comparten negocios en las correspondencias, así que no se suman entre sí."
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/texto",
+      "codigo": "texto_con_cifras",
+      "mensaje": "texto: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     },
+     {
+      "ruta": "/narrativa/titulo",
+      "codigo": "texto_con_cifras",
+      "mensaje": "titulo: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "linea_metro",
+     "clave": "1"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios a lo largo de la línea",
+     "texto": "Alrededor de las estaciones de esta línea, a unos pasos de caminata, hay {principal} establecimientos registrados en el DENUE.",
+     "principal": {
+      "medida": "establecimientos"
+     },
+     "nota_cautela": "Distancia en línea recta; las líneas comparten negocios en las correspondencias, así que no se suman entre sí."
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 hay **30,544 establecimientos** a 500 m o menos de sus estaciones (DENUE, edición 2026-11, corte 2026-11-25).\n\nSegún la distancia que se use:\n- 300 m: 14,332\n- 500 m: 30,544\n- 800 m: 45,134\n\nLas 20 estaciones de la línea están en CDMX y todas tienen negocios cerca. La distancia es en línea recta. Cada negocio cuenta una sola vez por línea, pero en las correspondencias también cuenta en la otra línea. Por eso no conviene sumar las cifras de varias líneas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1110,
+    "tokens_cache_lectura": 73102,
+    "tokens_cache_escritura": 949
+   }
+  ],
+  "dolares": 0.020803,
+  "segundos": 9.62
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

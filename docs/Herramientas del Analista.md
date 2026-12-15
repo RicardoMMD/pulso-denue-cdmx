@@ -55,6 +55,7 @@ El ciclo es siempre el mismo: clasifica la pregunta, resuelve el lugar y traduce
 - **Cómo funciona:** búsqueda sobre notas metodológicas, el catálogo SCIAN y la documentación de indicadores. Es el único caso donde se busca por significado sobre textos largos.
 - **Qué necesita:** que existan las notas (H22, página de metodología) y los embeddings de esos textos.
 - **Límite:** debe decir qué no cubre el DENUE, y no rellenar con suposiciones.
+- **Dónde está (E06, 14 dic 2026):** `backend/analista/herramientas/buscar_metodologia.py` busca por palabras (puntaje tipo BM25, sin modelo ni red) en `backend/analista/metodologia/notas.md`: diez notas con su fuente, revisadas por Ricardo, que son la semilla de H22. Devuelve hasta tres notas o `sin_resultado`. Con ella las metodológicas del banco de ajuste pasaron a 5 de 5.
 
 ### 5. Construir escena
 

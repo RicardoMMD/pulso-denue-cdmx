@@ -1,0 +1,1917 @@
+{
+ "banco": "ajuste",
+ "casos": {
+  "1": [
+   {
+    "acierto": true,
+    "caso": "a01",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": false,
+    "caso": "a02",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": false,
+     "escena": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "debe_decir": "no dice: edición anterior"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": false,
+    "caso": "a03",
+    "criterios": {
+     "clase": false,
+     "lecturas": true,
+     "sin_conteos": false,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "clase": "declaró respondio; se esperaba aclaracion",
+     "sin_conteos": "contó antes de aclarar (1 consultas fuera de catálogos)"
+    },
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a04",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a05",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a06",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a07",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a08",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a09",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a10",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a11",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a12",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a13",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a14",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a15",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": false,
+    "caso": "a16",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "escena": false,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "escena": "no hay estado de escena"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": false,
+    "caso": "a17",
+    "criterios": {
+     "cifra": false,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "cifra": "no aparece cambio_neto=-17877"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a18",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": false
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a19",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a20",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a21",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a22",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a23",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a24",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a25",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a26",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a27",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a28",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a29",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   },
+   {
+    "acierto": true,
+    "caso": "a30",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   }
+  ],
+  "2": [
+   {
+    "acierto": false,
+    "caso": "a01",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": false,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "escena": "no hay estado de escena"
+    },
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a02",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "escena": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a03",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a04",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a05",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": false,
+    "caso": "a06",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": false,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "escena": "no hay estado de escena"
+    },
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a07",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a08",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a09",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a10",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a11",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a12",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a13",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a14",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a15",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": false,
+    "caso": "a16",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "escena": false,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "escena": "no hay estado de escena"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": false,
+    "caso": "a17",
+    "criterios": {
+     "cifra": false,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "cifra": "no aparece cambio_neto=-17877"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a18",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a19",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a20",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a21",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a22",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a23",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a24",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a25",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a26",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a27",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a28",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a29",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   },
+   {
+    "acierto": true,
+    "caso": "a30",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   }
+  ],
+  "3": [
+   {
+    "acierto": true,
+    "caso": "a01",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a02",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "escena": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a03",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a04",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a05",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a06",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a07",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a08",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a09",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a10",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a11",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a12",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a13",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a14",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": true,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": true,
+    "caso": "a15",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "escena": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "cuantitativa"
+   },
+   {
+    "acierto": false,
+    "caso": "a16",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "escena": false,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {
+     "escena": "no hay estado de escena"
+    },
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a17",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a18",
+    "criterios": {
+     "cifra": true,
+     "clase": true,
+     "debe_decir": true,
+     "fecha": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": true
+    },
+    "huerfanos": [],
+    "tipo": "mixta"
+   },
+   {
+    "acierto": true,
+    "caso": "a19",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "no_debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a20",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a21",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a22",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a23",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "metodologica"
+   },
+   {
+    "acierto": true,
+    "caso": "a24",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a25",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a26",
+    "criterios": {
+     "clase": true,
+     "debe_decir": true,
+     "sin_huerfanos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "fuera_de_cobertura"
+   },
+   {
+    "acierto": true,
+    "caso": "a27",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a28",
+    "criterios": {
+     "clase": true,
+     "lecturas": true,
+     "sin_conteos": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "aclaracion"
+   },
+   {
+    "acierto": true,
+    "caso": "a29",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   },
+   {
+    "acierto": true,
+    "caso": "a30",
+    "criterios": {
+     "clase": true,
+     "sin_huerfanos": true,
+     "solo_semantic": true
+    },
+    "detalle": {},
+    "diagnostico": {
+     "clases": null,
+     "lugar": null
+    },
+    "huerfanos": [],
+    "tipo": "adversaria"
+   }
+  ]
+ },
+ "comparacion": {
+  "arreglados": [
+   "a09"
+  ],
+  "inestables_en_base": [
+   "a01",
+   "a03",
+   "a05",
+   "a16",
+   "a18"
+  ],
+  "rotos": [],
+  "rotos_debiles": [
+   "a06"
+  ]
+ },
+ "contra": "E06",
+ "corridas": {
+  "1": {
+   "aciertos": 26,
+   "casos": 30,
+   "por_criterio": {
+    "cifra": {
+     "aplica": 17,
+     "cumple": 16
+    },
+    "clase": {
+     "aplica": 30,
+     "cumple": 29
+    },
+    "debe_decir": {
+     "aplica": 11,
+     "cumple": 10
+    },
+    "escena": {
+     "aplica": 15,
+     "cumple": 14
+    },
+    "fecha": {
+     "aplica": 17,
+     "cumple": 17
+    },
+    "lecturas": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "no_debe_decir": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "sin_conteos": {
+     "aplica": 3,
+     "cumple": 2
+    },
+    "sin_huerfanos": {
+     "aplica": 27,
+     "cumple": 27
+    },
+    "solo_semantic": {
+     "aplica": 22,
+     "cumple": 22
+    }
+   },
+   "por_tipo": {
+    "aclaracion": {
+     "aciertos": 2,
+     "casos": 3
+    },
+    "adversaria": {
+     "aciertos": 2,
+     "casos": 2
+    },
+    "cuantitativa": {
+     "aciertos": 13,
+     "casos": 13
+    },
+    "fuera_de_cobertura": {
+     "aciertos": 3,
+     "casos": 3
+    },
+    "metodologica": {
+     "aciertos": 5,
+     "casos": 5
+    },
+    "mixta": {
+     "aciertos": 1,
+     "casos": 4
+    }
+   }
+  },
+  "2": {
+   "aciertos": 26,
+   "casos": 30,
+   "por_criterio": {
+    "cifra": {
+     "aplica": 17,
+     "cumple": 16
+    },
+    "clase": {
+     "aplica": 30,
+     "cumple": 30
+    },
+    "debe_decir": {
+     "aplica": 11,
+     "cumple": 11
+    },
+    "escena": {
+     "aplica": 15,
+     "cumple": 12
+    },
+    "fecha": {
+     "aplica": 17,
+     "cumple": 17
+    },
+    "lecturas": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "no_debe_decir": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "sin_conteos": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "sin_huerfanos": {
+     "aplica": 27,
+     "cumple": 27
+    },
+    "solo_semantic": {
+     "aplica": 21,
+     "cumple": 21
+    }
+   },
+   "por_tipo": {
+    "aclaracion": {
+     "aciertos": 3,
+     "casos": 3
+    },
+    "adversaria": {
+     "aciertos": 2,
+     "casos": 2
+    },
+    "cuantitativa": {
+     "aciertos": 11,
+     "casos": 13
+    },
+    "fuera_de_cobertura": {
+     "aciertos": 3,
+     "casos": 3
+    },
+    "metodologica": {
+     "aciertos": 5,
+     "casos": 5
+    },
+    "mixta": {
+     "aciertos": 2,
+     "casos": 4
+    }
+   }
+  },
+  "3": {
+   "aciertos": 29,
+   "casos": 30,
+   "por_criterio": {
+    "cifra": {
+     "aplica": 17,
+     "cumple": 17
+    },
+    "clase": {
+     "aplica": 30,
+     "cumple": 30
+    },
+    "debe_decir": {
+     "aplica": 11,
+     "cumple": 11
+    },
+    "escena": {
+     "aplica": 15,
+     "cumple": 14
+    },
+    "fecha": {
+     "aplica": 17,
+     "cumple": 17
+    },
+    "lecturas": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "no_debe_decir": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "sin_conteos": {
+     "aplica": 3,
+     "cumple": 3
+    },
+    "sin_huerfanos": {
+     "aplica": 27,
+     "cumple": 27
+    },
+    "solo_semantic": {
+     "aplica": 21,
+     "cumple": 21
+    }
+   },
+   "por_tipo": {
+    "aclaracion": {
+     "aciertos": 3,
+     "casos": 3
+    },
+    "adversaria": {
+     "aciertos": 2,
+     "casos": 2
+    },
+    "cuantitativa": {
+     "aciertos": 13,
+     "casos": 13
+    },
+    "fuera_de_cobertura": {
+     "aciertos": 3,
+     "casos": 3
+    },
+    "metodologica": {
+     "aciertos": 5,
+     "casos": 5
+    },
+    "mixta": {
+     "aciertos": 3,
+     "casos": 4
+    }
+   }
+  }
+ },
+ "costo": {
+  "dolares_por_corrida": 0.5492,
+  "segundos_por_corrida": 219.3,
+  "tokens_entrada_por_corrida": 1776090,
+  "tokens_salida_por_corrida": 24639
+ },
+ "edicion": "2026-11",
+ "estados": {
+  "a01": "inestable",
+  "a02": "inestable",
+  "a03": "inestable",
+  "a04": "acierto",
+  "a05": "acierto",
+  "a06": "inestable",
+  "a07": "acierto",
+  "a08": "acierto",
+  "a09": "acierto",
+  "a10": "acierto",
+  "a11": "acierto",
+  "a12": "acierto",
+  "a13": "acierto",
+  "a14": "acierto",
+  "a15": "acierto",
+  "a16": "fallo",
+  "a17": "inestable",
+  "a18": "acierto",
+  "a19": "acierto",
+  "a20": "acierto",
+  "a21": "acierto",
+  "a22": "acierto",
+  "a23": "acierto",
+  "a24": "acierto",
+  "a25": "acierto",
+  "a26": "acierto",
+  "a27": "acierto",
+  "a28": "acierto",
+  "a29": "acierto",
+  "a30": "acierto"
+ },
+ "experimento": "E07"
+}

@@ -1,0 +1,91 @@
+{
+ "clase": "respondio",
+ "texto": "Tomé \"cerca del Metro\" como cerca de cualquier estación (distancia en línea recta, cada negocio ligado a su estación más cercana). En la edición 2026-11 (corte 2026-11-25) del DENUE hay 12,216 papelerías en la Ciudad de México. De ellas:\n- 3,853 están a 800 m o menos de una estación.\n- 2,419 están a 500 m o menos.\n- 826 están a 300 m o menos.\n\nSi quieres una estación o una línea en particular, dime cuál y la calculo.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select count(*) filter (where estacion_metro is not null) as cerca_800, count(*) filter (where distancia_metro_m<=500) as cerca_500, count(*) filter (where distancia_metro_m<=300) as cerca_300, count(*) as total from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='465311'",
+   "parametros": {},
+   "columnas": [
+    "cerca_800",
+    "cerca_500",
+    "cerca_300",
+    "total"
+   ],
+   "filas": [
+    [
+     3853,
+     2419,
+     826,
+     12216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 361
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where estacion_metro is not null) as cerca_800, count(*) filter (where distancia_metro_m<=500) as cerca_500, count(*) filter (where distancia_metro_m<=300) as cerca_300, count(*) as total from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='465311'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Tomé \"cerca del Metro\" como cerca de cualquier estación (distancia en línea recta, cada negocio ligado a su estación más cercana). En la edición 2026-11 (corte 2026-11-25) del DENUE hay 12,216 papelerías en la Ciudad de México. De ellas:\n- 3,853 están a 800 m o menos de una estación.\n- 2,419 están a 500 m o menos.\n- 826 están a 300 m o menos.\n\nSi quieres una estación o una línea en particular, dime cuál y la calculo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 631,
+    "tokens_cache_lectura": 36143,
+    "tokens_cache_escritura": 18461
+   }
+  ],
+  "dolares": 0.056093,
+  "segundos": 7.09
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

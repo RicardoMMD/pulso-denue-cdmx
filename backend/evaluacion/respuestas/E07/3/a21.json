@@ -1,0 +1,68 @@
+{
+ "clase": "respondio",
+ "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador con el que el DENUE asigna una actividad económica a cada establecimiento. Tiene cinco niveles, de lo general a lo específico: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6). El portal agrupa además los sectores en siete macrosectores.\n\nVersiones: la edición 2024-05 usa SCIAN 2018. Desde 2024-11 se usa SCIAN 2023, que es la versión de la edición vigente (2026-11, corte 2026-11-25). En la edición 2026-11, INEGI corrigió el nombre de algunas clases que traían la redacción de 2018. Los códigos no cambiaron.\n\nPara comparar giros entre ediciones a nivel de clase se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector se compara directo.\n\nFuente: INEGI, DENUE; notas de metodología del portal.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "qué es el SCIAN clasificador de actividades"
+   },
+   "salida": {
+    "consulta": "qué es el SCIAN clasificador de actividades",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Versiones del SCIAN y cómo comparar giros",
+      "texto": "El DENUE clasifica cada establecimiento con el Sistema de Clasificación Industrial de América del Norte (SCIAN), en niveles de sector, subsector, rama, subrama y clase. La edición 2024-05 usa SCIAN 2018 y desde 2024-11 se usa SCIAN 2023. Para comparar ediciones por clase se usa la clase equivalente en SCIAN 2023 (`clase_scian_2023`); por sector o macrosector se compara directo. En la edición 2026-11, INEGI corrigió el nombre de algunas clases que traían la redacción del SCIAN 2018; los códigos no cambiaron. El portal agrupa los sectores en siete macrosectores.",
+      "fuente": "`semantic.actividad` y `semantic.edicion`; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 4.872
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 2.654
+     },
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 1.544
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El SCIAN (Sistema de Clasificación Industrial de América del Norte) es el clasificador con el que el DENUE asigna una actividad económica a cada establecimiento. Tiene cinco niveles, de lo general a lo específico: sector (2 dígitos), subsector (3), rama (4), subrama (5) y clase (6). El portal agrupa además los sectores en siete macrosectores.\n\nVersiones: la edición 2024-05 usa SCIAN 2018. Desde 2024-11 se usa SCIAN 2023, que es la versión de la edición vigente (2026-11, corte 2026-11-25). En la edición 2026-11, INEGI corrigió el nombre de algunas clases que traían la redacción de 2018. Los códigos no cambiaron.\n\nPara comparar giros entre ediciones a nivel de clase se usa la clase equivalente en SCIAN 2023. A nivel de sector o macrosector se compara directo.\n\nFuente: INEGI, DENUE; notas de metodología del portal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 487,
+    "tokens_cache_lectura": 35806,
+    "tokens_cache_escritura": 1068
+   }
+  ],
+  "dolares": 0.011133,
+  "segundos": 4.57
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,105 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026. Esa es la mejor aproximación a «abrieron en el último año».\n\nEs una cifra de altas en el registro y no de aperturas exactas. La fecha de alta es el mes en que INEGI incorporó el negocio al DENUE, así que un negocio viejo que se registró hace poco también cuenta.\n\nPor edición, esto es lo que apareció por primera vez:\n- Entre 2025-11 y 2026-05: 7,446 establecimientos nuevos en la edición 2026-05.\n- Entre 2026-05 y 2026-11: 845 nuevos en la edición 2026-11. Esta edición actualiza sobre todo a los establecimientos más grandes, por eso trae pocas altas.\n\nLos 10,627 no coinciden con la suma de esas dos cifras, porque cuentan cosas distintas: la fecha de alta frente a la primera edición en que aparece el negocio.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta>='2025-12-01') as alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) as nuevos_2026_11, (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) as nuevos_2026_05, (select sum(nuevos) from semantic.dinamica where edicion='2026-11') as din_nuevos, (select sum(bajas) from semantic.dinamica where edicion='2026-11') as din_bajas, (select sum(reaparecen) from semantic.dinamica where edicion='2026-11') as reap",
+   "parametros": {},
+   "columnas": [
+    "alta_12m",
+    "nuevos_2026_11",
+    "nuevos_2026_05",
+    "din_nuevos",
+    "din_bajas",
+    "reap"
+   ],
+   "filas": [
+    [
+     10627,
+     845,
+     7446,
+     845,
+     10,
+     174
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 709
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select (select count(*) from semantic.establecimiento where edicion='2026-11' and fecha_alta>='2025-12-01') as alta_12m, (select count(*) from semantic.establecimiento where edicion='2026-11' and es_nuevo_en_edicion) as nuevos_2026_11, (select count(*) from semantic.establecimiento where edicion='2026-05' and es_nuevo_en_edicion) as nuevos_2026_05, (select sum(nuevos) from semantic.dinamica where edicion='2026-11') as din_nuevos, (select sum(bajas) from semantic.dinamica where edicion='2026-11') as din_bajas, (select sum(reaparecen) from semantic.dinamica where edicion='2026-11') as reap"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "fecha de alta, altas y bajas"
+   },
+   "salida": {
+    "consulta": "fecha de alta, altas y bajas",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Fecha de alta, altas y bajas",
+      "texto": "La fecha de alta es el mes en que el establecimiento se incorporó al DENUE, no el día que abrió: un negocio viejo que INEGI registra por primera vez tiene fecha de alta reciente. Entre dos ediciones, un establecimiento es alta si su id no estaba en la anterior (nuevo) o si vuelve tras faltar (reaparece), y es baja si estaba y ya no está. Una baja puede ser un cierre o un registro que dejó de aparecer, y el DENUE tiene rezago en las bajas. Por eso las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE»; `semantic.establecimiento` y `semantic.dinamica`.",
+      "puntaje": 11.451
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 3.272
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 1.497
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (fecha de corte 2026-11-25), 10,627 establecimientos de la ciudad tienen fecha de alta entre diciembre de 2025 y noviembre de 2026. Esa es la mejor aproximación a «abrieron en el último año».\n\nEs una cifra de altas en el registro y no de aperturas exactas. La fecha de alta es el mes en que INEGI incorporó el negocio al DENUE, así que un negocio viejo que se registró hace poco también cuenta.\n\nPor edición, esto es lo que apareció por primera vez:\n- Entre 2025-11 y 2026-05: 7,446 establecimientos nuevos en la edición 2026-05.\n- Entre 2026-05 y 2026-11: 845 nuevos en la edición 2026-11. Esta edición actualiza sobre todo a los establecimientos más grandes, por eso trae pocas altas.\n\nLos 10,627 no coinciden con la suma de esas dos cifras, porque cuentan cosas distintas: la fecha de alta frente a la primera edición en que aparece el negocio."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 1216,
+    "tokens_cache_lectura": 35830,
+    "tokens_cache_escritura": 1539
+   }
+  ],
+  "dolares": 0.019602,
+  "segundos": 9.23
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

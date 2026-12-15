@@ -1,0 +1,241 @@
+{
+ "clase": "respondio",
+ "texto": "En la alcaldía Cuauhtémoc hay 60,963 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.0 % de los 67,715 establecimientos de la alcaldía. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25).",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "015"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Establecimientos en Cuauhtémoc",
+   "texto": "La alcaldía suma {principal} establecimientos, la gran mayoría micronegocios.",
+   "nota_cautela": "Cifras del DENUE según la edición vigente; lo declarado puede diferir de la realidad.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select micronegocios, establecimientos, pct_micronegocios from semantic.resumen_territorio where edicion='2026-11' and cve_territorio='015'",
+   "parametros": {},
+   "columnas": [
+    "micronegocios",
+    "establecimientos",
+    "pct_micronegocios"
+   ],
+   "filas": [
+    [
+     60963,
+     67715,
+     0.9003
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Cuauhtémoc"
+   },
+   "salida": {
+    "consulta": "Cuauhtémoc",
+    "normalizada": "CUAUHTEMOC",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "015",
+      "nombre": "Cuauhtémoc",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.43297772056241,
+      "longitud": -99.14817614796725,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 545884.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Cuauhtémoc (calle); Calle Cuauhtémoc (calle); Calle Cuauhtémoc (calle).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Azcapotzalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Cuajimalpa de Morelos"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Gustavo A. Madero"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Cerrada Cuauhtémoc",
+      "alcaldia": "Iztacalco"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select micronegocios, establecimientos, pct_micronegocios from semantic.resumen_territorio where edicion='2026-11' and cve_territorio='015'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Micronegocios en Cuauhtémoc",
+     "texto": "En la alcaldía hay {principal} micronegocios, de 0 a 10 personas ocupadas.",
+     "nota_cautela": "Cifras del DENUE, edición de corte noviembre de 2026.",
+     "principal": {
+      "medida": "micronegocios"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/nota_cautela",
+      "codigo": "texto_con_cifras",
+      "mensaje": "nota_cautela: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     },
+     {
+      "ruta": "/narrativa/texto",
+      "codigo": "texto_con_cifras",
+      "mensaje": "texto: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Micronegocios en Cuauhtémoc",
+     "texto": "En la alcaldía hay {principal} micronegocios, los de menor personal ocupado.",
+     "nota_cautela": "Cifras del DENUE según la edición vigente; lo declarado puede diferir de la realidad.",
+     "principal": {
+      "medida": "micronegocios"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'micronegocios' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Establecimientos en Cuauhtémoc",
+     "texto": "La alcaldía suma {principal} establecimientos, la gran mayoría micronegocios.",
+     "nota_cautela": "Cifras del DENUE según la edición vigente; lo declarado puede diferir de la realidad.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la alcaldía Cuauhtémoc hay 60,963 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.0 % de los 67,715 establecimientos de la alcaldía. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1289,
+    "tokens_cache_lectura": 93710,
+    "tokens_cache_escritura": 1495
+   }
+  ],
+  "dolares": 0.026023,
+  "segundos": 9.78
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

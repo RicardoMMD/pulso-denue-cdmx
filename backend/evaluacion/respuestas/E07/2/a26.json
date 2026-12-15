@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020 y no se puede medir cuántos negocios cerraron por la pandemia. Además, las bajas entre ediciones no indican la causa del cierre. Como alternativa, el INEGI publicó el estudio \"Estratificación de los establecimientos... (EME)\" y el ejercicio \"Estudio sobre la demografía de los negocios (EDN) 2020\", que mide nacimientos y muertes de negocios durante la pandemia. Si quiere, puedo mostrarle las altas y bajas entre las ediciones disponibles (2024-05 a 2026-11, fecha de corte más reciente 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020 y no se puede medir cuántos negocios cerraron por la pandemia. Además, las bajas entre ediciones no indican la causa del cierre. Como alternativa, el INEGI publicó el estudio \"Estratificación de los establecimientos... (EME)\" y el ejercicio \"Estudio sobre la demografía de los negocios (EDN) 2020\", que mide nacimientos y muertes de negocios durante la pandemia. Si quiere, puedo mostrarle las altas y bajas entre las ediciones disponibles (2024-05 a 2026-11, fecha de corte más reciente 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 335,
+    "tokens_cache_lectura": 17915,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00515,
+  "segundos": 2.86
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

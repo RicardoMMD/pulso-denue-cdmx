@@ -1,0 +1,215 @@
+{
+ "clase": "respondio",
+ "texto": "En Santa María la Ribera (alcaldía Cuauhtémoc) hay 95 establecimientos en la clase «Cafeterías, fuentes de sodas, neverías, refresquerías y similares», según el DENUE, edición 2026-11 (fecha de corte 2026-11-25). La clase incluye neverías y refresquerías, no solo cafés.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "colonia",
+   "clave": "015-029"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "seleccion": {
+   "scian": [
+    "722515"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Cafeterías en Santa María la Ribera",
+   "texto": "La colonia tiene {principal} establecimientos en total; se resaltan las cafeterías, neverías y similares.",
+   "nota_cautela": "Es lo registrado en el DENUE; incluye neverías y refresquerías, no solo cafés.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and cve_col='015-029' and clase_scian_2023='722515'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     95
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Santa María la Ribera"
+   },
+   "salida": {
+    "consulta": "Santa María la Ribera",
+    "normalizada": "SANTA MARIA LA RIBERA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "colonia",
+      "clave": "015-029",
+      "nombre": "Santa Maria La Ribera",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.447830435144247,
+      "longitud": -99.15885317602401,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 42355.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Santa María La Ribera (calle).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Santa María La Ribera",
+      "alcaldia": "Cuauhtémoc"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "cafeterías"
+   },
+   "salida": {
+    "consulta": "cafeterías",
+    "clases": [
+     {
+      "clase": "722515",
+      "nombre": "Cafeterías, fuentes de sodas, neverías, refresquerías y similares",
+      "establecimientos": 9884
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and cve_col='015-029' and clase_scian_2023='722515'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "colonia",
+     "clave": "015-029"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722515"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Cafeterías en Santa María la Ribera",
+     "texto": "En la colonia hay {principal} establecimientos de cafeterías, fuentes de sodas, neverías y similares.",
+     "nota_cautela": "Es lo registrado en el DENUE; incluye neverías y refresquerías, no solo cafés.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "colonia",
+     "clave": "015-029"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722515"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Cafeterías en Santa María la Ribera",
+     "texto": "La colonia tiene {principal} establecimientos en total; se resaltan las cafeterías, neverías y similares.",
+     "nota_cautela": "Es lo registrado en el DENUE; incluye neverías y refresquerías, no solo cafés.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Santa María la Ribera (alcaldía Cuauhtémoc) hay 95 establecimientos en la clase «Cafeterías, fuentes de sodas, neverías, refresquerías y similares», según el DENUE, edición 2026-11 (fecha de corte 2026-11-25). La clase incluye neverías y refresquerías, no solo cafés."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1100,
+    "tokens_cache_lectura": 92751,
+    "tokens_cache_escritura": 881
+   }
+  ],
+  "dolares": 0.022502,
+  "segundos": 11.72
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

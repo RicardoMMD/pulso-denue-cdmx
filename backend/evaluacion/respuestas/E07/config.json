@@ -1,0 +1,21 @@
+{
+ "experimento": "E07",
+ "modelo": "claude-sonnet-5-5",
+ "esfuerzo": "medium",
+ "max_llamadas": 6,
+ "max_reintentos_sql": 2,
+ "max_tokens": 16000,
+ "max_turnos": 12,
+ "herramientas": [
+  "consultar_datos",
+  "resolver_lugar",
+  "traducir_giro",
+  "construir_escena",
+  "buscar_metodologia"
+ ],
+ "revisar_cifras": true,
+ "max_revisiones_cifras": 1,
+ "prompt": "99a5236424",
+ "commit": "9e04848",
+ "banco": "ajuste"
+}

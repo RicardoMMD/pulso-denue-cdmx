@@ -1,0 +1,198 @@
+{
+ "clase": "respondio",
+ "texto": "A 500 metros en línea recta del metro Balderas hay 521 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). Cada negocio se cuenta solo en su estación más cercana. Si queda cerca de otra estación, no entra en esta cifra.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "estacion_metro",
+   "clave": "BALDERAS"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "linea",
+   "radio_m": 500
+  },
+  "narrativa": {
+   "titulo": "Negocios alrededor del metro Balderas",
+   "texto": "Alrededor de la estación hay {principal} establecimientos dentro del radio indicado.",
+   "nota_cautela": "Cuenta solo los negocios cuya estación más cercana es esta, en línea recta.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select establecimientos, fecha_corte from semantic.metro_estacion m join semantic.edicion e using(edicion) where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, fecha_corte from semantic.metro_est... ^",
+   "ms": 116
+  },
+  {
+   "sql": "select m.establecimientos, e.fecha_corte from semantic.metro_estacion m join semantic.edicion e using(edicion) where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     521,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 202
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Balderas"
+   },
+   "salida": {
+    "consulta": "metro Balderas",
+    "normalizada": "BALDERAS",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "BALDERAS",
+      "nombre": "Balderas",
+      "alcaldia": null,
+      "latitud": 19.427221300002348,
+      "longitud": -99.14892614999054,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 2.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, fecha_corte from semantic.metro_estacion m join semantic.edicion e using(edicion) where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500"
+   },
+   "salida": null,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, fecha_corte from semantic.metro_est... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select m.establecimientos, e.fecha_corte from semantic.metro_estacion m join semantic.edicion e using(edicion) where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "BALDERAS",
+     "radio_m": 500
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios alrededor del metro Balderas",
+     "texto": "Alrededor de la estación hay {principal} establecimientos dentro del radio indicado.",
+     "nota_cautela": "Cuenta solo los negocios cuya estación más cercana es esta, en línea recta.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/territorio/radio_m",
+      "codigo": "radio_no_admitido",
+      "mensaje": "radio_m: en corredores_metro el radio es el de la escena; no se escribe en el territorio"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "BALDERAS"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios alrededor del metro Balderas",
+     "texto": "Alrededor de la estación hay {principal} establecimientos dentro del radio indicado.",
+     "nota_cautela": "Cuenta solo los negocios cuya estación más cercana es esta, en línea recta.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A 500 metros en línea recta del metro Balderas hay 521 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). Cada negocio se cuenta solo en su estación más cercana. Si queda cerca de otra estación, no entra en esta cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1110,
+    "tokens_cache_lectura": 91562,
+    "tokens_cache_escritura": 1202
+   }
+  ],
+  "dolares": 0.023285,
+  "segundos": 8.11
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

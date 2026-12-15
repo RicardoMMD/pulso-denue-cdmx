@@ -1,0 +1,119 @@
+{
+ "clase": "respondio",
+ "texto": "INEGI publica una edición del DENUE dos veces al año, en mayo y noviembre. Su calendario la marca como semestral, aunque los metadatos de los archivos dicen \"anual\". La próxima está anunciada para el 20 de mayo de 2027.\n\n- **Ediciones en el portal (CDMX):** 2024-05 (corte 2024-05-23), 2024-11 (2024-11-26), 2025-05 (2025-05-22), 2026-05 (2026-05-20) y 2026-11 (2026-11-25). La 2026-11 es la vigente. No hay edición de noviembre de 2025, así que entre 2025-05 y 2026-05 pasó un año completo.\n- **Actualización completa:** se hace cada cinco años, junto con los Censos Económicos. La última fue en 2024-11.\n- **Entre censos:** cada edición actualiza sobre todo a los establecimientos más grandes. Por eso una edición puede traer pocas altas y bajas sin que la ciudad haya cambiado poco.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 114
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "cada cuándo se actualiza el DENUE"
+   },
+   "salida": {
+    "consulta": "cada cuándo se actualiza el DENUE",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 1.734
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 1.222
+     },
+     {
+      "tema": "Cada cuándo se publica y qué ediciones tiene el portal",
+      "texto": "INEGI publica una edición actualizada del DENUE dos veces al año, en mayo y en noviembre: su calendario de difusión lo marca como semestral. La próxima edición está anunciada para el 20 de mayo de 2027. Los metadatos de los archivos dicen «periodicidad anual», pero las publicaciones son semestrales. El portal tiene cinco ediciones de la Ciudad de México: 2024-05, 2024-11, 2025-05, 2026-05 y 2026-11 (la vigente). En la descarga masiva de INEGI no aparece una edición de noviembre de 2025, así que entre 2025-05 y 2026-05 hay un año completo.",
+      "fuente": "calendario de difusión de INEGI 2027 y comunicado de prensa 115/26 (DENUE 11/2026); `data/raw/MANIFEST.md`; `semantic.edicion`.",
+      "puntaje": 0.995
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "INEGI publica una edición del DENUE dos veces al año, en mayo y noviembre. Su calendario la marca como semestral, aunque los metadatos de los archivos dicen \"anual\". La próxima está anunciada para el 20 de mayo de 2027.\n\n- **Ediciones en el portal (CDMX):** 2024-05 (corte 2024-05-23), 2024-11 (2024-11-26), 2025-05 (2025-05-22), 2026-05 (2026-05-20) y 2026-11 (2026-11-25). La 2026-11 es la vigente. No hay edición de noviembre de 2025, así que entre 2025-05 y 2026-05 pasó un año completo.\n- **Actualización completa:** se hace cada cinco años, junto con los Censos Económicos. La última fue en 2024-11.\n- **Entre censos:** cada edición actualiza sobre todo a los establecimientos más grandes. Por eso una edición puede traer pocas altas y bajas sin que la ciudad haya cambiado poco."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 565,
+    "tokens_cache_lectura": 37019,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.009364,
+  "segundos": 5.11
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

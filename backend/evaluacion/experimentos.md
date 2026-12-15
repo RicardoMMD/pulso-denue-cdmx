@@ -413,3 +413,29 @@ Gastado hasta aquí: US$1.73 de US$10.
   el ranking (`contracts/catalogo.py`). Lo demás como E06. Se compara contra E06.
 - **Nota de método:** la descripción de una herramienta no entra en la huella del prompt de `config.json`; por eso
   E07 es un experimento con nombre propio y no se completan corridas de E06 con este cambio.
+- **Versión:** commit `9e04848`, `claude-sonnet-5-5`, mismas herramientas que E06. Tres corridas.
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E06 |
+  |---|---|---|---|---|
+  | cuantitativa | 13/13 | 11/13 | 13/13 | 11, 11, 11 |
+  | metodologica | 5/5 | 5/5 | 5/5 | 5, 5, 5 |
+  | mixta | 1/4 | 2/4 | 3/4 | 2, 0, 1 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 2/3 | 3/3 | 3/3 | 3, 3, 2 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **26/30** | **26/30** | **29/30** | 26, 24, 24 |
+
+  Por criterio: escena 14, 12 y 14 de 15 · cifra 16, 16 y 17 de 17 · debe_decir 10, 11 y 11 de 11 · sin huérfanos
+  27/27. **D8: arreglado a09; rotos ninguno; roto débil a06** (una escena abandonada, como a01). Inestables: a01, a02,
+  a03, a06 y a17. **Costo:** US$0.55 por corrida. **Gastado hasta aquí: unos US$9.95 de US$15.**
+- **Lectura:**
+  - **La hipótesis se cumple:** a09 usa la ciudad como territorio del ranking en las tres corridas. Por primera vez
+    las 13 cuantitativas aciertan en una corrida (dos de tres).
+  - **Lo que queda, todo inestable salvo a16:**
+    - **Escenas abandonadas** (a16 en las tres; a01 y a06 a veces): el validador devuelve un error, y el modelo
+      responde sin corregirlo. Candidato a E08: recordarle una vez, al responder, que su escena no validó (como la
+      revisión de cifras).
+    - **a17** da la diferencia en una de tres corridas; en las otras quita la resta que la revisión le devuelve.
+    - a02 y a03, cautela o lecturas en una de tres.
+- **Decisión (14 dic 2026, por delegación de Ricardo): E07 se adopta.** Cumple D8 al pie de la letra.

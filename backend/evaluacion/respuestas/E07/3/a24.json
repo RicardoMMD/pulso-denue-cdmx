@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no incluye ventas ni ingresos mensuales de los negocios, así que no puedo decirte cuánto venden las tienditas de Coyoacán. Sí puedo decirte cuántas hay, de qué tamaño son (por personal ocupado), en qué colonias se concentran o cuántas son nuevas. Para ingresos, la fuente más cercana son los Censos Económicos 2024 del INEGI (ingresos por sector y alcaldía, año de referencia 2023). Son cifras de todo el sector, no de tienditas en particular. También sirve la Encuesta Nacional de Micronegocios (ENAMIN) del INEGI. Si quieres, te doy el conteo de tienditas en Coyoacán.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no incluye ventas ni ingresos mensuales de los negocios, así que no puedo decirte cuánto venden las tienditas de Coyoacán. Sí puedo decirte cuántas hay, de qué tamaño son (por personal ocupado), en qué colonias se concentran o cuántas son nuevas. Para ingresos, la fuente más cercana son los Censos Económicos 2024 del INEGI (ingresos por sector y alcaldía, año de referencia 2023). Son cifras de todo el sector, no de tienditas en particular. También sirve la Encuesta Nacional de Micronegocios (ENAMIN) del INEGI. Si quieres, te doy el conteo de tienditas en Coyoacán."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 413,
+    "tokens_cache_lectura": 17915,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005929,
+  "segundos": 3.66
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

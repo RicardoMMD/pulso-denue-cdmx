@@ -1,0 +1,58 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro? En la Ciudad de México hay muchas y la cifra cambia según la que elijas. Hay 12,216 papelerías en toda la ciudad (clase SCIAN 465311), pero cuántas quedan junto al Metro depende de la estación.\n\nPuedo contarlas de estas maneras:\n- Una estación concreta, por ejemplo Balderas, Chabacano o Pino Suárez.\n- Una línea completa, por ejemplo la Línea 2.\n- Todas las estaciones juntas, es decir, las papelerías a 800 m o menos de cualquier estación.\n- Un ranking de las estaciones con más papelerías cerca.\n\nTambién puedes elegir el radio: 300, 500 u 800 m. Dime cuál prefieres y la calculo con la edición vigente, 2026-11 (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "papelerías"
+   },
+   "salida": {
+    "consulta": "papelerías",
+    "clases": [
+     {
+      "clase": "465311",
+      "nombre": "Comercio al por menor de artículos de papelería",
+      "establecimientos": 12216
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro? En la Ciudad de México hay muchas y la cifra cambia según la que elijas. Hay 12,216 papelerías en toda la ciudad (clase SCIAN 465311), pero cuántas quedan junto al Metro depende de la estación.\n\nPuedo contarlas de estas maneras:\n- Una estación concreta, por ejemplo Balderas, Chabacano o Pino Suárez.\n- Una línea completa, por ejemplo la Línea 2.\n- Todas las estaciones juntas, es decir, las papelerías a 800 m o menos de cualquier estación.\n- Un ranking de las estaciones con más papelerías cerca.\n\nTambién puedes elegir el radio: 300, 500 u 800 m. Dime cuál prefieres y la calculo con la edición vigente, 2026-11 (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 889,
+    "tokens_cache_lectura": 35820,
+    "tokens_cache_escritura": 214
+   }
+  ],
+  "dolares": 0.013019,
+  "segundos": 7.39
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}

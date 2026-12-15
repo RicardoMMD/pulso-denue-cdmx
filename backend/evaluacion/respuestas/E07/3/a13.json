@@ -1,0 +1,234 @@
+{
+ "clase": "respondio",
+ "texto": "En Benito Juárez, el 51.4 % de los negocios declara sitio web o correo electrónico: 12,508 de 24,328 establecimientos (edición 2026-11, fecha de corte 2026-11-25).\n\nEsta cifra mide lo que los negocios declararon al DENUE. No mide su presencia digital real, y el DENUE no trae redes sociales.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "014"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "seleccion": {
+   "presencia_digital": true
+  },
+  "narrativa": {
+   "titulo": "Presencia digital en Benito Juárez",
+   "texto": "La alcaldía tiene {principal} establecimientos en el DENUE; una parte declara sitio web o correo.",
+   "nota_cautela": "Mide lo declarado al DENUE, no la presencia digital real; no incluye redes sociales.",
+   "principal": {
+    "medida": "establecimientos",
+    "fila": "total"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select establecimientos, con_presencia_digital, pct_presencia_digital, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and cve_territorio='014' and nivel='alcaldia'",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, con_presencia_digital, pct_presenci... ^",
+   "ms": 227
+  },
+  {
+   "sql": "select r.establecimientos, con_presencia_digital, pct_presencia_digital, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and cve_territorio='014' and nivel='alcaldia'",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "con_presencia_digital",
+    "pct_presencia_digital",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     24328,
+     12508,
+     0.5141,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Benito Juárez"
+   },
+   "salida": {
+    "consulta": "Benito Juárez",
+    "normalizada": "BENITO JUAREZ",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "014",
+      "nombre": "Benito Juárez",
+      "alcaldia": "Benito Juárez",
+      "latitud": 19.380471787024128,
+      "longitud": -99.16324018158278,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 434153.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Benito Juárez (calle); Calle Benito Juárez (calle); Calle Benito Juárez (calle).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Benito Juárez",
+      "alcaldia": "Azcapotzalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Benito Juárez",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Benito Juárez",
+      "alcaldia": "Gustavo A. Madero"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Benito Juárez",
+      "alcaldia": "Iztacalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Benito Juárez",
+      "alcaldia": "Iztapalapa"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, con_presencia_digital, pct_presencia_digital, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and cve_territorio='014' and nivel='alcaldia'"
+   },
+   "salida": null,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, con_presencia_digital, pct_presenci... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select r.establecimientos, con_presencia_digital, pct_presencia_digital, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and cve_territorio='014' and nivel='alcaldia'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "014"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "presencia_digital": true
+    },
+    "narrativa": {
+     "titulo": "Presencia digital en Benito Juárez",
+     "texto": "De los establecimientos de la alcaldía, {principal} declaran sitio web o correo al DENUE.",
+     "nota_cautela": "Mide lo declarado al DENUE, no la presencia digital real; no incluye redes sociales.",
+     "principal": {
+      "medida": "establecimientos_seleccion",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "014"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "presencia_digital": true
+    },
+    "narrativa": {
+     "titulo": "Presencia digital en Benito Juárez",
+     "texto": "La alcaldía tiene {principal} establecimientos en el DENUE; una parte declara sitio web o correo.",
+     "nota_cautela": "Mide lo declarado al DENUE, no la presencia digital real; no incluye redes sociales.",
+     "principal": {
+      "medida": "establecimientos",
+      "fila": "total"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Benito Juárez, el 51.4 % de los negocios declara sitio web o correo electrónico: 12,508 de 24,328 establecimientos (edición 2026-11, fecha de corte 2026-11-25).\n\nEsta cifra mide lo que los negocios declararon al DENUE. No mide su presencia digital real, y el DENUE no trae redes sociales."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 6,
+    "tokens_entrada": 14,
+    "tokens_salida": 1257,
+    "tokens_cache_lectura": 111766,
+    "tokens_cache_escritura": 1278
+   }
+  ],
+  "dolares": 0.02697,
+  "segundos": 10.34
+ },
+ "version": "E07@9e04848",
+ "limite_alcanzado": null
+}
