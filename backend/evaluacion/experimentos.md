@@ -126,3 +126,18 @@ Gastado hasta aquí: US$0.90 (prueba corta y E00).
   11/2026 no cambie la calificación de E00 y E01.
 
 Gastado hasta aquí: US$1.73 de US$10.
+
+## E02 · 14 dic 2026 · E01 sobre la edición 11/2026
+
+- **Hipótesis (escrita antes de correr):**
+  - **El único cambio es la edición.** La 11/2026 es la vigente (H07). El prompt cambia solo en la línea de la edición
+    vigente, y las cifras esperadas salen de `esperado/2026-11.json` (18 de 28 cambian poco frente a 2026-05).
+  - **El acierto por tipo y por criterio se queda dentro del ruido de E01** (13 a 14 de 30; cifra 16/17, fecha 17/17,
+    clase 30/30). Las cuantitativas siguen en 0 por la escena.
+  - **Casos que podrían moverse por los datos:** a02 y a16 (altas y bajas), porque la 11/2026 tiene muchas menos
+    altas que la 05/2026 (1 019 contra 9 538) y el modelo podría explicarlo distinto; y a17 (comparar ediciones).
+  - **Riesgo:** que el modelo siga citando la fecha 2026-05-20 de memoria del esquema anterior. No debería, porque el
+    esquema del prompt ya dice 2026-11-25.
+- **Para qué sirve:** es la nueva línea base de los experimentos que siguen (E03, traducir giro). Sus casos inestables
+  sustituyen a los de E00 como piso de ruido. La comparación contra E01 cruza ediciones: arreglados y rotos mezclan
+  datos y ruido, así que no se usa para adoptar nada.
