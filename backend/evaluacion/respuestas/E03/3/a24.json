@@ -1,0 +1,136 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no registra ventas ni ingresos de los negocios, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán. Lo que sí tiene es el número de establecimientos. En la edición 2026-11 (fecha de corte 2026-11-25) hay 1,881 tiendas de abarrotes, ultramarinos y misceláneas en Coyoacán.\n\nPara ingresos, los Censos Económicos 2024 del INEGI publican montos por sector, pero no por tipo de tienda. El INEGI también tiene la Encuesta Mensual sobre Empresas Comerciales, que mide ventas del comercio al por menor a nivel nacional y por entidad.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='461110' and cve_municipio='003'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     1881
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 193
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "tienditas"
+   },
+   "salida": {
+    "consulta": "tienditas",
+    "clases": [
+     {
+      "clase": "461110",
+      "nombre": "Comercio al por menor en tiendas de abarrotes, ultramarinos y misceláneas",
+      "establecimientos": 39012
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Coyoacán"
+   },
+   "salida": {
+    "consulta": "Coyoacán",
+    "normalizada": "COYOACAN",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "003",
+      "nombre": "Coyoacán",
+      "alcaldia": "Coyoacán",
+      "latitud": 19.327985195770342,
+      "longitud": -99.15105706760905,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 614447.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Coyoacán (calle); Avenida Coyoacán (calle); COYOACAN (conglomerado).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Coyoacán",
+      "alcaldia": "Álvaro Obregón"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Avenida Coyoacán",
+      "alcaldia": "Benito Juárez"
+     },
+     {
+      "tipo": "conglomerado",
+      "nombre": "COYOACAN",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Coyoacán",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and clase_scian_2023='461110' and cve_municipio='003'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no registra ventas ni ingresos de los negocios, así que no puedo decir cuánto venden al mes las tienditas de Coyoacán. Lo que sí tiene es el número de establecimientos. En la edición 2026-11 (fecha de corte 2026-11-25) hay 1,881 tiendas de abarrotes, ultramarinos y misceláneas en Coyoacán.\n\nPara ingresos, los Censos Económicos 2024 del INEGI publican montos por sector, pero no por tipo de tienda. El INEGI también tiene la Encuesta Mensual sobre Empresas Comerciales, que mide ventas del comercio al por menor a nivel nacional y por entidad."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 672,
+    "tokens_cache_lectura": 38031,
+    "tokens_cache_escritura": 976
+   }
+  ],
+  "dolares": 0.012979,
+  "segundos": 5.83
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

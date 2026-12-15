@@ -1,0 +1,102 @@
+{
+ "clase": "respondio",
+ "texto": "En el Mercado Sonora (alcaldía Venustiano Carranza) hay 387 establecimientos en el DENUE, edición 2026-11 (fecha de corte 2026-11-25).\n\nEl DENUE registra el mercado con dos claves de conglomerado: 351 establecimientos declaran \"Mercado público\" y 36 declaran \"Otro\". Sumé ambas claves porque corresponden al mismo mercado. Si solo quieres los que se declaran como mercado público, son 351.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select clave_conglomerado, count(*) from semantic.establecimiento where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0') group by 1",
+   "parametros": {},
+   "columnas": [
+    "clave_conglomerado",
+    "count"
+   ],
+   "filas": [
+    [
+     "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+     351
+    ],
+    [
+     "denue:OTRO|MERCADO SONORA|0",
+     36
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 125
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Mercado Sonora"
+   },
+   "salida": {
+    "consulta": "Mercado Sonora",
+    "normalizada": "MERCADO SONORA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "conglomerado",
+      "clave": "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+      "nombre": "Mercado Sonora",
+      "alcaldia": "Venustiano Carranza",
+      "latitud": 19.42198902777883,
+      "longitud": -99.1253720721674,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 548.0,
+      "claves": [
+       "denue:MERCADO PUBLICO|MERCADO SONORA|0",
+       "denue:OTRO|MERCADO SONORA|0"
+      ]
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select clave_conglomerado, count(*) from semantic.establecimiento where edicion='2026-11' and clave_conglomerado in ('denue:MERCADO PUBLICO|MERCADO SONORA|0','denue:OTRO|MERCADO SONORA|0') group by 1"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En el Mercado Sonora (alcaldía Venustiano Carranza) hay 387 establecimientos en el DENUE, edición 2026-11 (fecha de corte 2026-11-25).\n\nEl DENUE registra el mercado con dos claves de conglomerado: 351 establecimientos declaran \"Mercado público\" y 36 declaran \"Otro\". Sumé ambas claves porque corresponden al mismo mercado. Si solo quieres los que se declaran como mercado público, son 351."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 509,
+    "tokens_cache_lectura": 37935,
+    "tokens_cache_escritura": 236
+   }
+  ],
+  "dolares": 0.009489,
+  "segundos": 4.55
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

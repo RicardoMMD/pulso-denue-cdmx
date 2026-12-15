@@ -1,0 +1,69 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable: locales fijos y también puestos \"semifijos\", que se instalan y se retiran, como los de tianguis o la vía pública. En la edición 2026-11 (corte 2026-11-25) hay 20,557 semifijos entre 463,738 establecimientos de la CDMX.\n\nEl comercio ambulante propiamente dicho, es decir, quien se mueve sin un punto fijo, no queda cubierto de forma sistemática. El Censo Económico tampoco lo cubre. Por eso el DENUE no sirve para saber cuántos vendedores ambulantes hay. Para eso hay que consultar la ENOE de INEGI, que mide la informalidad laboral, o los registros de la alcaldía o de la Secretaría de Desarrollo Económico.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, count(*) filter (where tipo_unidad='Semifijo') semifijos, count(*) total from semantic.establecimiento where edicion='2026-11' group by 1,2",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "semifijos",
+    "total"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     "2026-11-25",
+     20557,
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 323
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, count(*) filter (where tipo_unidad='Semifijo') semifijos, count(*) total from semantic.establecimiento where edicion='2026-11' group by 1,2"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con un lugar identificable: locales fijos y también puestos \"semifijos\", que se instalan y se retiran, como los de tianguis o la vía pública. En la edición 2026-11 (corte 2026-11-25) hay 20,557 semifijos entre 463,738 establecimientos de la CDMX.\n\nEl comercio ambulante propiamente dicho, es decir, quien se mueve sin un punto fijo, no queda cubierto de forma sistemática. El Censo Económico tampoco lo cubre. Por eso el DENUE no sirve para saber cuántos vendedores ambulantes hay. Para eso hay que consultar la ENOE de INEGI, que mide la informalidad laboral, o los registros de la alcaldía o de la Secretaría de Desarrollo Económico."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 473,
+    "tokens_cache_lectura": 24748,
+    "tokens_cache_escritura": 280
+   }
+  ],
+  "dolares": 0.007917,
+  "segundos": 4.35
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

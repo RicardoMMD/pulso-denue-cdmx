@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece como una fila por cada sucursal, y cada una cuenta por separado.\n\nAdemás, un mismo dueño puede tener varios establecimientos con razones sociales distintas, y también hay establecimientos semifijos (puestos que se instalan y retiran). Por eso, al contar filas del DENUE se cuentan establecimientos, no empresas ni personas dueñas.\n\nEsta explicación es conceptual y no usa cifras de una edición concreta.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su propia ubicación. Una empresa puede tener muchos establecimientos. Por ejemplo, una cadena de tiendas aparece como una fila por cada sucursal, y cada una cuenta por separado.\n\nAdemás, un mismo dueño puede tener varios establecimientos con razones sociales distintas, y también hay establecimientos semifijos (puestos que se instalan y retiran). Por eso, al contar filas del DENUE se cuentan establecimientos, no empresas ni personas dueñas.\n\nEsta explicación es conceptual y no usa cifras de una edición concreta."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 311,
+    "tokens_cache_lectura": 12422,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.00436,
+  "segundos": 2.69
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

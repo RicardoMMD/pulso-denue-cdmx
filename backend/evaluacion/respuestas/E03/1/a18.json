@@ -1,0 +1,73 @@
+{
+ "clase": "respondio",
+ "texto": "Casi, pero no del todo. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,715 establecimientos. El Censo Económico 2024 (año de referencia 2023) contó 63,215 unidades económicas. El DENUE trae un 7.1 % más (razón de 1.071).\n\nEl Censo no cubre gobierno (sector 93). Si se comparan solo los sectores que sí cubre el Censo, el DENUE tiene 67,210 contra 63,215, es decir un 6.3 % más. Los dos conteos son parecidos pero no idénticos. Las fuentes tienen fechas y métodos distintos: el Censo es de 2023 y el DENUE es una edición más reciente.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue)/sum(unidades_censo),3) razon, sum(case when en_alcance_censo then establecimientos_denue end) d_alcance, sum(case when en_alcance_censo then unidades_censo end) c_alcance, round(sum(case when en_alcance_censo then establecimientos_denue end)/sum(case when en_alcance_censo then unidades_censo end),3) razon_alcance from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%'",
+   "parametros": {},
+   "columnas": [
+    "d",
+    "c",
+    "razon",
+    "d_alcance",
+    "c_alcance",
+    "razon_alcance"
+   ],
+   "filas": [
+    [
+     67715,
+     63215,
+     1.071,
+     67210,
+     63215,
+     1.063
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 218
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select sum(establecimientos_denue) d, sum(unidades_censo) c, round(sum(establecimientos_denue)/sum(unidades_censo),3) razon, sum(case when en_alcance_censo then establecimientos_denue end) d_alcance, sum(case when en_alcance_censo then unidades_censo end) c_alcance, round(sum(case when en_alcance_censo then establecimientos_denue end)/sum(case when en_alcance_censo then unidades_censo end),3) razon_alcance from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauht%'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Casi, pero no del todo. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,715 establecimientos. El Censo Económico 2024 (año de referencia 2023) contó 63,215 unidades económicas. El DENUE trae un 7.1 % más (razón de 1.071).\n\nEl Censo no cubre gobierno (sector 93). Si se comparan solo los sectores que sí cubre el Censo, el DENUE tiene 67,210 contra 63,215, es decir un 6.3 % más. Los dos conteos son parecidos pero no idénticos. Las fuentes tienen fechas y métodos distintos: el Censo es de 2023 y el DENUE es una edición más reciente."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 589,
+    "tokens_cache_lectura": 24760,
+    "tokens_cache_escritura": 448
+   }
+  ],
+  "dolares": 0.009498,
+  "segundos": 4.42
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

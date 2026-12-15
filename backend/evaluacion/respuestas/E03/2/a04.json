@@ -1,0 +1,65 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 463,738 establecimientos en la Ciudad de México. Es el número de unidades económicas que registra el directorio, así que puede diferir del total real de negocios, por ejemplo los informales o ambulantes.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select establecimientos, fecha_corte from semantic.edicion where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     463738,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 174
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, fecha_corte from semantic.edicion where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 463,738 establecimientos en la Ciudad de México. Es el número de unidades económicas que registra el directorio, así que puede diferir del total real de negocios, por ejemplo los informales o ambulantes."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 255,
+    "tokens_cache_lectura": 24840,
+    "tokens_cache_escritura": 131
+   }
+  ],
+  "dolares": 0.005373,
+  "segundos": 4.25
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

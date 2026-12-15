@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su dirección y ubicación. Una empresa puede tener varios establecimientos (por ejemplo, una cadena con muchas sucursales), y cada sucursal aparece como una fila distinta. Por eso, contar filas del DENUE da establecimientos, no empresas.\n\nAdemás, el DENUE incluye puestos semifijos y negocios muy pequeños (muchos con 0 a 5 personas ocupadas) que quizá no sean empresas formalmente constituidas. La base trae la razón social cuando se declara, pero no es un conteo de empresas. Si necesitas empresas como tal, la fuente de INEGI para eso son los Censos Económicos, que miden \"unidades económicas\".",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad que se cuenta es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su dirección y ubicación. Una empresa puede tener varios establecimientos (por ejemplo, una cadena con muchas sucursales), y cada sucursal aparece como una fila distinta. Por eso, contar filas del DENUE da establecimientos, no empresas.\n\nAdemás, el DENUE incluye puestos semifijos y negocios muy pequeños (muchos con 0 a 5 personas ocupadas) que quizá no sean empresas formalmente constituidas. La base trae la razón social cuando se declara, pero no es un conteo de empresas. Si necesitas empresas como tal, la fuente de INEGI para eso son los Censos Económicos, que miden \"unidades económicas\"."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 351,
+    "tokens_cache_lectura": 12327,
+    "tokens_cache_escritura": 95
+   }
+  ],
+  "dolares": 0.004988,
+  "segundos": 4.0
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

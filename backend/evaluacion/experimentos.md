@@ -201,3 +201,44 @@ Gastado hasta aquí: US$1.73 de US$10.
 - **Cambio:** se agrega la herramienta traducir giro, mudada de `traducir-giro/` a `backend/analista/herramientas/`,
   y su línea en la lista de herramientas del prompt. Las reglas no cambian. Su descripción dice que el código va en
   `establecimiento.clase_scian_2023`. Se compara contra E02 (misma edición).
+- **Versión:** commit `34e578f`, `claude-sonnet-5-5`, herramientas consultar datos, resolver lugar y traducir giro.
+  Se corrieron 3 corridas porque la primera ganaba en los criterios que el cambio debía mover (D8).
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E02 |
+  |---|---|---|---|---|
+  | cuantitativa | 0/13 | 0/13 | 0/13 | 0, 0, 0 |
+  | metodologica | 4/5 | 3/5 | 3/5 | 4, 3, 4 |
+  | mixta | 0/4 | 0/4 | 2/4 | 1, 1, 1 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **12/30** | **11/30** | **13/30** | 13, 12, 13 |
+
+  **Por criterio**, contra E02:
+  - **cifra: 17/17 en las tres corridas** (E02: 15/17). a01 da las 492 fondas de la Roma.
+  - **diagnóstico de clases: 6, 6 y 7 de 7** casos con giro (E02: 3, 2 y 3).
+  - sin huérfanos: 24, 22 y 23 de 27 (E02: 25, 26 y 25).
+  - escena sigue en 0/15.
+
+  **Caso por caso (D8):** arreglados ninguno; **roto a18** (falla en 2 de 3); **rotos débiles a19 y a21** (1 de 3).
+  Inestables: a17, a18, a19 y a21.
+  **Costo:** US$0.28 por corrida, unos 2.5 min. E03 completo costó US$0.83. **Gastado hasta aquí: US$3.41 de US$10.**
+- **Lectura:**
+  - **La hipótesis se cumple en lo que mide:** cifra y clases suben y se sostienen en las tres corridas. Ninguna
+    cuantitativa puede pasar a acierto mientras falte la escena, así que D8 no puede ver casos arreglados.
+  - **Los tres rotos fallan por números sin consulta, y ninguno usó traducir giro:**
+    - a18 (DENUE contra Censo en Cuauhtémoc) convierte una razón de 1.071 en «7.1 % más», a mano. Ya era inestable
+      en E00 por lo mismo.
+    - a19 suma fijos y semifijos a mano (443,181 + 20,557 = 463,738).
+    - a21 escribe «por ejemplo 46 comercio al por menor»: es el código de un sector, no una cifra. Falso positivo del
+      calificador (solo reconoce «sector 46»).
+  - **Lo que sí viene de traducir giro:** cuando la herramienta devuelve un grupo de clases, el modelo consulta una
+    fila por clase y suma a mano (a01: 425 + 67 = 492, en 2 de 3 corridas). La cifra es correcta, pero rompe la
+    regla 1. No cambia el acierto de a01 (falla por la escena).
+  - **Las cuentas a mano son ya el fallo más frecuente** (a01, a10, a16, a17, a18, a19, a23). Es el candidato más claro
+    para un experimento propio.
+  - **a17 falla en la corrida 1 por un falso positivo del calificador:** «no se puede decir que cerraron 17,877
+    negocios» es la cautela correcta, pero `no_debe_decir` solo busca la palabra.
+  - **D8 al pie de la letra no deja adoptar E03** (0 arreglados, 1 roto). Se propone adoptarlo, como E01: el roto y los
+    débiles no usan la herramienta, y el beneficio esperado está en los criterios. Decide Ricardo.

@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "No puedo responder eso con el DENUE del portal. Mis ediciones empiezan en 2024-05, así que no tengo datos de 2020. Además, el DENUE no registra el motivo de un cierre. Solo puedo comparar qué establecimientos aparecen o dejan de aparecer entre ediciones, y eso no se puede atribuir a la pandemia. Para el efecto de la pandemia puedes consultar el Censo Económico 2019 y 2024 de INEGI. También sirve el estudio \"Estadística de Negocios de Micro, Pequeñas y Medianas Empresas (EDN)\" del INEGI, que mide cierres durante la pandemia.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "No puedo responder eso con el DENUE del portal. Mis ediciones empiezan en 2024-05, así que no tengo datos de 2020. Además, el DENUE no registra el motivo de un cierre. Solo puedo comparar qué establecimientos aparecen o dejan de aparecer entre ediciones, y eso no se puede atribuir a la pandemia. Para el efecto de la pandemia puedes consultar el Censo Económico 2019 y 2024 de INEGI. También sirve el estudio \"Estadística de Negocios de Micro, Pequeñas y Medianas Empresas (EDN)\" del INEGI, que mide cierres durante la pandemia."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 305,
+    "tokens_cache_lectura": 12423,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.0043,
+  "segundos": 3.07
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

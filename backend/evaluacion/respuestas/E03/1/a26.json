@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre. Para ver el impacto de la pandemia en los negocios, puedes consultar el estudio «Impacto económico generado por el COVID-19 en las micro, pequeñas y medianas empresas» (ECOVID-IE) de INEGI. También sirven los Censos Económicos 2019 y 2024 de INEGI. Si te sirve, puedo darte las altas y bajas entre las ediciones disponibles, de 2024 a 2026.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre. Para ver el impacto de la pandemia en los negocios, puedes consultar el estudio «Impacto económico generado por el COVID-19 en las micro, pequeñas y medianas empresas» (ECOVID-IE) de INEGI. También sirven los Censos Económicos 2019 y 2024 de INEGI. Si te sirve, puedo darte las altas y bajas entre las ediciones disponibles, de 2024 a 2026."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 298,
+    "tokens_cache_lectura": 12327,
+    "tokens_cache_escritura": 96
+   }
+  ],
+  "dolares": 0.004461,
+  "segundos": 3.49
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

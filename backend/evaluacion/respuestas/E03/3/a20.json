@@ -1,0 +1,93 @@
+{
+ "clase": "respondio",
+ "texto": "Según las ediciones cargadas en este portal, el DENUE se publica cada seis meses, hacia mayo y noviembre. Esa periodicidad la deduzco de las fechas de corte. No consulté ninguna norma de INEGI que la establezca.\n\nEdiciones y fechas de corte:\n- 2024-05: 23 de mayo de 2024 (SCIAN 2018)\n- 2024-11: 26 de noviembre de 2024 (SCIAN 2023)\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026, la edición vigente\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Ahí el intervalo entre ediciones fue de un año.\n\nLa edición 2024-11 cambió de fuente y de clasificador (SCIAN 2023), así que no es comparable con la de 2024-05.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, es_vigente from semantic.edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "es_vigente"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     false
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false
+    ],
+    [
+     "2025-05",
+     "2025-05-22",
+     "SCIAN 2023",
+     false
+    ],
+    [
+     "2026-05",
+     "2026-05-20",
+     "SCIAN 2023",
+     false
+    ],
+    [
+     "2026-11",
+     "2026-11-25",
+     "SCIAN 2023",
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 113
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, es_vigente from semantic.edicion order by edicion"
+   },
+   "salida": {
+    "filas": 5
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Según las ediciones cargadas en este portal, el DENUE se publica cada seis meses, hacia mayo y noviembre. Esa periodicidad la deduzco de las fechas de corte. No consulté ninguna norma de INEGI que la establezca.\n\nEdiciones y fechas de corte:\n- 2024-05: 23 de mayo de 2024 (SCIAN 2018)\n- 2024-11: 26 de noviembre de 2024 (SCIAN 2023)\n- 2025-05: 22 de mayo de 2025\n- 2026-05: 20 de mayo de 2026\n- 2026-11: 25 de noviembre de 2026, la edición vigente\n\nEn la serie cargada no aparece una edición de noviembre de 2025. Ahí el intervalo entre ediciones fue de un año.\n\nLa edición 2024-11 cambió de fuente y de clasificador (SCIAN 2023), así que no es comparable con la de 2024-05."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 554,
+    "tokens_cache_lectura": 24836,
+    "tokens_cache_escritura": 345
+   }
+  ],
+  "dolares": 0.008898,
+  "segundos": 4.24
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,67 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 463,738 establecimientos en la Ciudad de México. Es el directorio de INEGI y no incluye todo el comercio ambulante informal.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, establecimientos from semantic.edicion where es_vigente",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     "2026-11-25",
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 138
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, establecimientos from semantic.edicion where es_vigente"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición vigente del DENUE (2026-11, fecha de corte 2026-11-25) hay 463,738 establecimientos en la Ciudad de México. Es el directorio de INEGI y no incluye todo el comercio ambulante informal."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 234,
+    "tokens_cache_lectura": 12420,
+    "tokens_cache_escritura": 12561
+   }
+  ],
+  "dolares": 0.034996,
+  "segundos": 6.12
+ },
+ "version": "E03@34e578f",
+ "limite_alcanzado": null
+}
