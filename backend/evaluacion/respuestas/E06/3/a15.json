@@ -1,0 +1,268 @@
+{
+ "clase": "respondio",
+ "texto": "En la alcaldía Cuauhtémoc hay 60,963 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.0 % de sus 67,715 establecimientos. Fuente: DENUE, edición 2026-11, fecha de corte 2026-11-25.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "015"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Establecimientos en Cuauhtémoc",
+   "texto": "La alcaldía suma {principal} establecimientos, y la gran mayoría son micronegocios.",
+   "nota_cautela": "El DENUE registra lo declarado a INEGI; no es un censo de todos los negocios.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select establecimientos, micronegocios, pct_micronegocios, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and nivel='alcaldia' and cve_territorio='015'",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, micronegocios, pct_micronegocios, f... ^",
+   "ms": 227
+  },
+  {
+   "sql": "select r.establecimientos, r.micronegocios, r.pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and nivel='alcaldia' and cve_territorio='015'",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "micronegocios",
+    "pct_micronegocios",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     67715,
+     60963,
+     0.9003,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Cuauhtémoc"
+   },
+   "salida": {
+    "consulta": "Cuauhtémoc",
+    "normalizada": "CUAUHTEMOC",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "015",
+      "nombre": "Cuauhtémoc",
+      "alcaldia": "Cuauhtémoc",
+      "latitud": 19.43297772056241,
+      "longitud": -99.14817614796725,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 545884.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Cuauhtémoc (calle); Calle Cuauhtémoc (calle); Calle Cuauhtémoc (calle).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Azcapotzalco"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Coyoacán"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Cuajimalpa de Morelos"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Calle Cuauhtémoc",
+      "alcaldia": "Gustavo A. Madero"
+     },
+     {
+      "tipo": "calle",
+      "nombre": "Cerrada Cuauhtémoc",
+      "alcaldia": "Iztacalco"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, micronegocios, pct_micronegocios, fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and nivel='alcaldia' and cve_territorio='015'"
+   },
+   "salida": null,
+   "error": "column reference \"establecimientos\" is ambiguous LINE 1: select establecimientos, micronegocios, pct_micronegocios, f... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select r.establecimientos, r.micronegocios, r.pct_micronegocios, e.fecha_corte from semantic.resumen_territorio r join semantic.edicion e using (edicion) where edicion='2026-11' and nivel='alcaldia' and cve_territorio='015'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Micronegocios en Cuauhtémoc",
+     "texto": "En {territorio} hay {principal} micronegocios, de 0 a 10 personas ocupadas, entre {establecimientos} establecimientos.",
+     "nota_cautela": "El DENUE registra lo declarado a INEGI; no es un censo de todos los negocios.",
+     "principal": {
+      "medida": "micronegocios"
+     },
+     "secundarias": [
+      {
+       "medida": "establecimientos",
+       "nombre": "establecimientos"
+      }
+     ]
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/texto",
+      "codigo": "texto_con_cifras",
+      "mensaje": "texto: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Micronegocios en Cuauhtémoc",
+     "texto": "Hay {principal} micronegocios entre {establecimientos} establecimientos de la alcaldía.",
+     "nota_cautela": "El DENUE registra lo declarado a INEGI; no es un censo de todos los negocios.",
+     "principal": {
+      "medida": "micronegocios"
+     },
+     "secundarias": [
+      {
+       "medida": "establecimientos",
+       "nombre": "establecimientos"
+      }
+     ]
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'micronegocios' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "015"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Establecimientos en Cuauhtémoc",
+     "texto": "La alcaldía suma {principal} establecimientos, y la gran mayoría son micronegocios.",
+     "nota_cautela": "El DENUE registra lo declarado a INEGI; no es un censo de todos los negocios.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la alcaldía Cuauhtémoc hay 60,963 micronegocios (establecimientos de 0 a 10 personas ocupadas). Son el 90.0 % de sus 67,715 establecimientos. Fuente: DENUE, edición 2026-11, fecha de corte 2026-11-25."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 7,
+    "tokens_entrada": 16,
+    "tokens_salida": 1546,
+    "tokens_cache_lectura": 131267,
+    "tokens_cache_escritura": 1688
+   }
+  ],
+  "dolares": 0.032839,
+  "segundos": 12.3
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,220 @@
+{
+ "clase": "respondio",
+ "texto": "En Iztapalapa hay 1,787 establecimientos de la clase SCIAN 722514 (restaurantes con servicio de preparación de tacos y tortas), que es la que corresponde a las taquerías. Los datos son de la edición 2026-11 del DENUE, con fecha de corte 2026-11-25. La clase incluye también tortas y otros negocios parecidos. Por eso la cifra es una aproximación al número de taquerías.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "alcaldia",
+   "clave": "007"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "seleccion": {
+   "scian": [
+    "722514"
+   ]
+  },
+  "narrativa": {
+   "titulo": "Taquerías en Iztapalapa",
+   "texto": "Iztapalapa tiene {principal} establecimientos en total; se resalta el giro de tacos y tortas.",
+   "nota_cautela": "Incluye también tortas; es la clase SCIAN más cercana a taquería.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and cve_municipio='007' and clase_scian_2023='722514'",
+   "parametros": {},
+   "columnas": [
+    "count"
+   ],
+   "filas": [
+    [
+     1787
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 457
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "traducir_giro",
+   "entrada": {
+    "consulta": "taquerías"
+   },
+   "salida": {
+    "consulta": "taquerías",
+    "clases": [
+     {
+      "clase": "722514",
+      "nombre": "Restaurantes con servicio de preparación de tacos y tortas",
+      "establecimientos": 10306
+     }
+    ],
+    "estado": "resuelto",
+    "capa": "glosario",
+    "confianza": "alta",
+    "nota": "Giro del glosario (exacto)."
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "Iztapalapa"
+   },
+   "salida": {
+    "consulta": "Iztapalapa",
+    "normalizada": "IZTAPALAPA",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "alcaldia",
+      "clave": "007",
+      "nombre": "Iztapalapa",
+      "alcaldia": "Iztapalapa",
+      "latitud": 19.342819314844483,
+      "longitud": -99.04688080089754,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 1835486.0
+     }
+    ],
+    "confianza": "media",
+    "nota": "También podría referirse a: Calle Iztapalapa (calle); Iztapalapa (estacion metro).",
+    "otros_posibles": [
+     {
+      "tipo": "calle",
+      "nombre": "Calle Iztapalapa",
+      "alcaldia": "Iztapalapa"
+     },
+     {
+      "tipo": "estacion_metro",
+      "nombre": "Iztapalapa",
+      "alcaldia": null
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) from semantic.establecimiento where edicion='2026-11' and cve_municipio='007' and clase_scian_2023='722514'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722514"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Taquerías en Iztapalapa",
+     "texto": "En {territorio} hay {principal} establecimientos de preparación de tacos y tortas.",
+     "nota_cautela": "Incluye también tortas; es la clase SCIAN más cercana a taquería.",
+     "principal": {
+      "medida": "establecimientos_seleccion"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/principal/medida",
+      "codigo": "cifra_no_disponible",
+      "mensaje": "medida: 'establecimientos_seleccion' no existe en la vista exacta de este estado (establecimientos, macrosector, participacion)"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "alcaldia",
+     "clave": "007"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "seleccion": {
+     "scian": [
+      "722514"
+     ]
+    },
+    "narrativa": {
+     "titulo": "Taquerías en Iztapalapa",
+     "texto": "Iztapalapa tiene {principal} establecimientos en total; se resalta el giro de tacos y tortas.",
+     "nota_cautela": "Incluye también tortas; es la clase SCIAN más cercana a taquería.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En Iztapalapa hay 1,787 establecimientos de la clase SCIAN 722514 (restaurantes con servicio de preparación de tacos y tortas), que es la que corresponde a las taquerías. Los datos son de la edición 2026-11 del DENUE, con fecha de corte 2026-11-25. La clase incluye también tortas y otros negocios parecidos. Por eso la cifra es una aproximación al número de taquerías."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 5,
+    "tokens_entrada": 12,
+    "tokens_salida": 1095,
+    "tokens_cache_lectura": 92372,
+    "tokens_cache_escritura": 970
+   }
+  ],
+  "dolares": 0.022636,
+  "segundos": 13.66
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

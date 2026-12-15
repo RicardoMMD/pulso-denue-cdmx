@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no trae ventas ni ingresos por establecimiento. Solo registra qué negocios hay, dónde están, su giro, el rango de personal ocupado y sus datos de contacto. Por eso no puedo decirte cuánto venden al mes las tienditas de Coyoacán.\n\nPara ingresos, puedes consultar los Censos Económicos 2024 de INEGI (año de referencia 2023). Dan ingresos por alcaldía y sector, pero son totales anuales y no distinguen tienditas. También puedes ver la Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI, aunque es nacional o estatal.\n\nCon el DENUE sí puedo contarte cuántas tienditas (abarrotes y similares) hay en Coyoacán, en qué colonias se concentran o cuántas son micronegocios. Si quieres alguna de esas cifras, dímelo y la consulto con la edición vigente (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no trae ventas ni ingresos por establecimiento. Solo registra qué negocios hay, dónde están, su giro, el rango de personal ocupado y sus datos de contacto. Por eso no puedo decirte cuánto venden al mes las tienditas de Coyoacán.\n\nPara ingresos, puedes consultar los Censos Económicos 2024 de INEGI (año de referencia 2023). Dan ingresos por alcaldía y sector, pero son totales anuales y no distinguen tienditas. También puedes ver la Encuesta Mensual sobre Empresas Comerciales (EMEC) de INEGI, aunque es nacional o estatal.\n\nCon el DENUE sí puedo contarte cuántas tienditas (abarrotes y similares) hay en Coyoacán, en qué colonias se concentran o cuántas son micronegocios. Si quieres alguna de esas cifras, dímelo y la consulto con la edición vigente (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 472,
+    "tokens_cache_lectura": 17852,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.006513,
+  "segundos": 4.09
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

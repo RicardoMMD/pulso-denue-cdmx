@@ -1,0 +1,134 @@
+{
+ "clase": "respondio",
+ "texto": "El DENUE registra 463,738 establecimientos en la Ciudad de México (edición 2026-11, fecha de corte 2026-11-25). De ellos, 423,509 (91.3 %) son micronegocios, de 0 a 10 personas ocupadas.\n\nEs un directorio de establecimientos, no un censo, así que puede no incluir parte del comercio ambulante.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Los negocios de la Ciudad de México",
+   "texto": "El DENUE registra {principal} establecimientos en la ciudad, y la gran mayoría son micronegocios.",
+   "nota_cautela": "Es un directorio de establecimientos, no un censo; puede omitir comercio ambulante.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, establecimientos, micronegocios, pct_micronegocios from semantic.resumen_territorio where nivel='ciudad' and edicion='2026-11'",
+   "parametros": {},
+   "columnas": [],
+   "filas": [],
+   "truncada": false,
+   "error": "column \"fecha_corte\" does not exist LINE 1: select edicion, fecha_corte, establecimientos, micronegocios... ^",
+   "ms": 228
+  },
+  {
+   "sql": "select r.edicion, e.fecha_corte, r.establecimientos, r.micronegocios, r.pct_micronegocios from semantic.resumen_territorio r join semantic.edicion e using(edicion) where r.nivel='ciudad' and r.edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "establecimientos",
+    "micronegocios",
+    "pct_micronegocios"
+   ],
+   "filas": [
+    [
+     "2026-11",
+     "2026-11-25",
+     463738,
+     423509,
+     0.9133
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 236
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, establecimientos, micronegocios, pct_micronegocios from semantic.resumen_territorio where nivel='ciudad' and edicion='2026-11'"
+   },
+   "salida": null,
+   "error": "column \"fecha_corte\" does not exist LINE 1: select edicion, fecha_corte, establecimientos, micronegocios... ^",
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select r.edicion, e.fecha_corte, r.establecimientos, r.micronegocios, r.pct_micronegocios from semantic.resumen_territorio r join semantic.edicion e using(edicion) where r.nivel='ciudad' and r.edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Los negocios de la Ciudad de México",
+     "texto": "El DENUE registra {principal} establecimientos en la ciudad, y la gran mayoría son micronegocios.",
+     "nota_cautela": "Es un directorio de establecimientos, no un censo; puede omitir comercio ambulante.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "El DENUE registra 463,738 establecimientos en la Ciudad de México (edición 2026-11, fecha de corte 2026-11-25). De ellos, 423,509 (91.3 %) son micronegocios, de 0 a 10 personas ocupadas.\n\nEs un directorio de establecimientos, no un censo, así que puede no incluir parte del comercio ambulante."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 757,
+    "tokens_cache_lectura": 54126,
+    "tokens_cache_escritura": 18582
+   }
+  ],
+  "dolares": 0.059458,
+  "segundos": 10.02
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,113 @@
+{
+ "clase": "respondio",
+ "texto": "Porque la edición de noviembre de 2024 cambió de fuente, y la diferencia entre las dos no se puede leer como aperturas o cierres.\n\n- **Actualización completa por los Censos Económicos.** Cada cinco años, con los Censos, el INEGI actualiza el DENUE por completo. Eso ocurrió en 2024-11 (corte 2024-11-26).\n- **Cambio de clasificador.** La edición 2024-05 (corte 2024-05-23) usa SCIAN 2018. La 2024-11 usa SCIAN 2023. Por eso las clases no se comparan directo. Por sector o macrosector sí se puede, y por clase hay que usar la equivalente en SCIAN 2023.\n- **Muchos ids nuevos.** Cerca del 29 % de los ids de 2024-11 (0.2929) no estaban en la edición anterior.\n- **Los totales no sirven como cambio real.** La edición 2024-05 tiene 476,093 establecimientos en CDMX y la 2024-11 tiene 458,216. Esa diferencia mezcla el cambio de fuente con cambios reales, así que no indica cierres.\n\nDesde 2024-11 las ediciones sí son comparables entre sí: 2025-05, 2026-05 y 2026-11 (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "fecha_corte",
+    "version_scian",
+    "comparable_con_anterior",
+    "proporcion_ids_nuevos",
+    "establecimientos"
+   ],
+   "filas": [
+    [
+     "2024-05",
+     "2024-05-23",
+     "SCIAN 2018",
+     null,
+     null,
+     476093
+    ],
+    [
+     "2024-11",
+     "2024-11-26",
+     "SCIAN 2023",
+     false,
+     0.2929,
+     458216
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 115
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "comparar edición 2024-05 con 2024-11 cambio de fuente SCIAN"
+   },
+   "salida": {
+    "consulta": "comparar edición 2024-05 con 2024-11 cambio de fuente SCIAN",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 8.369
+     },
+     {
+      "tema": "Versiones del SCIAN y cómo comparar giros",
+      "texto": "El DENUE clasifica cada establecimiento con el Sistema de Clasificación Industrial de América del Norte (SCIAN), en niveles de sector, subsector, rama, subrama y clase. La edición 2024-05 usa SCIAN 2018 y desde 2024-11 se usa SCIAN 2023. Para comparar ediciones por clase se usa la clase equivalente en SCIAN 2023 (`clase_scian_2023`); por sector o macrosector se compara directo. En la edición 2026-11, INEGI corrigió el nombre de algunas clases que traían la redacción del SCIAN 2018; los códigos no cambiaron. El portal agrupa los sectores en siete macrosectores.",
+      "fuente": "`semantic.actividad` y `semantic.edicion`; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 5.733
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 2.758
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, fecha_corte, version_scian, comparable_con_anterior, proporcion_ids_nuevos, establecimientos from semantic.edicion where edicion in ('2024-05','2024-11') order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Porque la edición de noviembre de 2024 cambió de fuente, y la diferencia entre las dos no se puede leer como aperturas o cierres.\n\n- **Actualización completa por los Censos Económicos.** Cada cinco años, con los Censos, el INEGI actualiza el DENUE por completo. Eso ocurrió en 2024-11 (corte 2024-11-26).\n- **Cambio de clasificador.** La edición 2024-05 (corte 2024-05-23) usa SCIAN 2018. La 2024-11 usa SCIAN 2023. Por eso las clases no se comparan directo. Por sector o macrosector sí se puede, y por clase hay que usar la equivalente en SCIAN 2023.\n- **Muchos ids nuevos.** Cerca del 29 % de los ids de 2024-11 (0.2929) no estaban en la edición anterior.\n- **Los totales no sirven como cambio real.** La edición 2024-05 tiene 476,093 establecimientos en CDMX y la 2024-11 tiene 458,216. Esa diferencia mezcla el cambio de fuente con cambios reales, así que no indica cierres.\n\nDesde 2024-11 las ediciones sí son comparables entre sí: 2025-05, 2026-05 y 2026-11 (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 726,
+    "tokens_cache_lectura": 35716,
+    "tokens_cache_escritura": 1388
+   }
+  ],
+  "dolares": 0.014314,
+  "segundos": 5.9
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

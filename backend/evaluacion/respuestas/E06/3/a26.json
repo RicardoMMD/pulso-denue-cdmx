@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "Con el DENUE de este portal no puedo responder eso. Las ediciones disponibles empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre (pandemia u otro). Solo permite ver bajas entre ediciones, a partir de 2024. Para el efecto de la pandemia puedes consultar los Censos Económicos 2019 y 2024 de INEGI, o la Encuesta sobre el Impacto Económico Generado por COVID-19 en las Empresas (ECOVID-IE) de INEGI. Si quieres, te muestro las altas y bajas entre las ediciones recientes del DENUE (la vigente es 2026-11, con fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "Con el DENUE de este portal no puedo responder eso. Las ediciones disponibles empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre (pandemia u otro). Solo permite ver bajas entre ediciones, a partir de 2024. Para el efecto de la pandemia puedes consultar los Censos Económicos 2019 y 2024 de INEGI, o la Encuesta sobre el Impacto Económico Generado por COVID-19 en las Empresas (ECOVID-IE) de INEGI. Si quieres, te muestro las altas y bajas entre las ediciones recientes del DENUE (la vigente es 2026-11, con fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 334,
+    "tokens_cache_lectura": 17852,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005133,
+  "segundos": 2.82
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

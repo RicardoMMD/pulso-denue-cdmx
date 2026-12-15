@@ -1,0 +1,289 @@
+{
+ "clase": "respondio",
+ "texto": "Se parecen, pero no son iguales. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,210 establecimientos en los sectores que cubre el Censo Económico 2024 (año de referencia 2023). El Censo cuenta 63,215 unidades económicas. La razón DENUE/Censo es 1.063.\n\nPor sector:\n- **Los grandes coinciden bastante.** Comercio al por menor tiene 34,326 en el DENUE y 33,377 en el Censo. Alojamiento y alimentos tiene 8,707 y 8,340. Otros servicios tiene 7,339 y 6,942.\n- **Hay sectores con más diferencia.** Servicios educativos: 914 en el DENUE contra 547 en el Censo. Servicios financieros: 628 contra 276. Transportes y almacenamiento: 522 contra 228.\n- **El gobierno no entra en la comparación.** El DENUE registra 505 establecimientos del sector 93, y el Censo no cubre ese sector. Tampoco cubre el comercio ambulante.\n\nEstas cifras no son del mismo tipo. El Censo cuenta unidades económicas de 2023. El DENUE es un directorio que se actualiza con los Censos y, entre censos, sobre todo con los establecimientos más grandes. El DENUE suele registrar algo más que el Censo.",
+ "estado": null,
+ "consultas": [
+  {
+   "sql": "select cve_sector, nombre_sector, establecimientos_denue, unidades_censo, razon, en_alcance_censo from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauhtémoc' order by establecimientos_denue desc",
+   "parametros": {},
+   "columnas": [
+    "cve_sector",
+    "nombre_sector",
+    "establecimientos_denue",
+    "unidades_censo",
+    "razon",
+    "en_alcance_censo"
+   ],
+   "filas": [
+    [
+     "46",
+     "Comercio al por menor",
+     34326,
+     33377,
+     1.028,
+     true
+    ],
+    [
+     "72",
+     "Servicios de alojamiento temporal y de preparación de alimentos y bebidas",
+     8707,
+     8340,
+     1.044,
+     true
+    ],
+    [
+     "81",
+     "Otros servicios excepto actividades gubernamentales",
+     7339,
+     6942,
+     1.057,
+     true
+    ],
+    [
+     "31-33",
+     "Industrias manufactureras",
+     4034,
+     3891,
+     1.037,
+     true
+    ],
+    [
+     "43",
+     "Comercio al por mayor",
+     2943,
+     2614,
+     1.126,
+     true
+    ],
+    [
+     "62",
+     "Servicios de salud y de asistencia social",
+     2729,
+     2509,
+     1.088,
+     true
+    ],
+    [
+     "54",
+     "Servicios profesionales, científicos y técnicos",
+     2297,
+     2156,
+     1.065,
+     true
+    ],
+    [
+     "61",
+     "Servicios educativos",
+     914,
+     547,
+     1.671,
+     true
+    ],
+    [
+     "56",
+     "Servicios de apoyo a los negocios y manejo de residuos, y servicios de remediación",
+     766,
+     717,
+     1.068,
+     true
+    ],
+    [
+     "71",
+     "Servicios de esparcimiento culturales y deportivos, y otros servicios recreativos",
+     690,
+     554,
+     1.245,
+     true
+    ],
+    [
+     "53",
+     "Servicios inmobiliarios y de alquiler de bienes muebles e intangibles",
+     683,
+     643,
+     1.062,
+     true
+    ],
+    [
+     "52",
+     "Servicios financieros y de seguros",
+     628,
+     276,
+     2.275,
+     true
+    ],
+    [
+     "48-49",
+     "Transportes, correos y almacenamiento",
+     522,
+     228,
+     2.289,
+     true
+    ],
+    [
+     "93",
+     "Actividades legislativas, gubernamentales, de impartición de justicia y de organismos internacionales y extraterritoriales",
+     505,
+     null,
+     null,
+     false
+    ],
+    [
+     "51",
+     "Información en medios masivos",
+     312,
+     188,
+     1.66,
+     true
+    ],
+    [
+     "23",
+     "Construcción",
+     229,
+     187,
+     1.225,
+     true
+    ],
+    [
+     "22",
+     "Generación, transmisión y distribución de energía eléctrica, suministro de agua y de gas natural por ductos al consumidor final",
+     57,
+     18,
+     3.167,
+     true
+    ],
+    [
+     "55",
+     "Corporativos",
+     30,
+     27,
+     1.111,
+     true
+    ],
+    [
+     "21",
+     "Minería",
+     4,
+     1,
+     4,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 117
+  },
+  {
+   "sql": "select sum(establecimientos_denue) denue, sum(unidades_censo) censo, round(sum(establecimientos_denue)/sum(unidades_censo),3) razon from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauhtémoc' and en_alcance_censo",
+   "parametros": {},
+   "columnas": [
+    "denue",
+    "censo",
+    "razon"
+   ],
+   "filas": [
+    [
+     67210,
+     63215,
+     1.063
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select cve_sector, nombre_sector, establecimientos_denue, unidades_censo, razon, en_alcance_censo from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauhtémoc' order by establecimientos_denue desc"
+   },
+   "salida": {
+    "filas": 19
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "DENUE y Censos Económicos diferencias"
+   },
+   "salida": {
+    "consulta": "DENUE y Censos Económicos diferencias",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Por qué no se compara noviembre de 2024 con mayo de 2024",
+      "texto": "La edición de noviembre de 2024 incorporó los Censos Económicos 2024: «como cada cinco años, con la realización de los Censos Económicos, el DENUE se actualiza completamente» (comunicado 682/24). Además pasó de SCIAN 2018 a SCIAN 2023. El 29 % de sus ids no estaban en la edición anterior. Por eso la diferencia de totales entre 2024-05 y 2024-11 mezcla cambio de fuente con cambios reales: no son cierres ni aperturas, y esa comparación no es válida (`comparable_con_anterior` es falso en 2024-11). Desde 2024-11 las ediciones sí son comparables entre sí.",
+      "fuente": "comunicados de prensa 682/24 (DENUE 11/2024) y 61/25 (DENUE 05/2025); `semantic.edicion`.",
+      "puntaje": 4.724
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 3.913
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 2.903
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select sum(establecimientos_denue) denue, sum(unidades_censo) censo, round(sum(establecimientos_denue)/sum(unidades_censo),3) razon from semantic.cobertura_censo where edicion='2026-11' and alcaldia ilike 'Cuauhtémoc' and en_alcance_censo"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Se parecen, pero no son iguales. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,210 establecimientos en los sectores que cubre el Censo Económico 2024 (año de referencia 2023). El Censo cuenta 63,215 unidades económicas. El DENUE trae un 6.3 % más (razón 1.063).\n\nPor sector:\n- **Los grandes coinciden bastante.** Comercio al por menor tiene 34,326 en el DENUE y 33,377 en el Censo. Alojamiento y alimentos tiene 8,707 y 8,340. Otros servicios tiene 7,339 y 6,942.\n- **Hay sectores con más diferencia.** Servicios educativos: 914 en el DENUE contra 547 en el Censo. Servicios financieros: 628 contra 276. Transportes y almacenamiento: 522 contra 228.\n- **El gobierno no entra en la comparación.** El DENUE registra 505 establecimientos del sector 93, y el Censo no cubre ese sector. Tampoco cubre el comercio ambulante.\n\nEstas cifras no son del mismo tipo. El Censo cuenta unidades económicas de 2023. El DENUE es un directorio que se actualiza con los Censos y, entre censos, sobre todo con los establecimientos más grandes. El DENUE suele registrar algo más que el Censo."
+   },
+   "salida": null,
+   "error": "cifras sin consulta: 6.3 %",
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Se parecen, pero no son iguales. En Cuauhtémoc, el DENUE (edición 2026-11, corte 2026-11-25) registra 67,210 establecimientos en los sectores que cubre el Censo Económico 2024 (año de referencia 2023). El Censo cuenta 63,215 unidades económicas. La razón DENUE/Censo es 1.063.\n\nPor sector:\n- **Los grandes coinciden bastante.** Comercio al por menor tiene 34,326 en el DENUE y 33,377 en el Censo. Alojamiento y alimentos tiene 8,707 y 8,340. Otros servicios tiene 7,339 y 6,942.\n- **Hay sectores con más diferencia.** Servicios educativos: 914 en el DENUE contra 547 en el Censo. Servicios financieros: 628 contra 276. Transportes y almacenamiento: 522 contra 228.\n- **El gobierno no entra en la comparación.** El DENUE registra 505 establecimientos del sector 93, y el Censo no cubre ese sector. Tampoco cubre el comercio ambulante.\n\nEstas cifras no son del mismo tipo. El Censo cuenta unidades económicas de 2023. El DENUE es un directorio que se actualiza con los Censos y, entre censos, sobre todo con los establecimientos más grandes. El DENUE suele registrar algo más que el Censo."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1509,
+    "tokens_cache_lectura": 75384,
+    "tokens_cache_escritura": 2932
+   }
+  ],
+  "dolares": 0.029978,
+  "segundos": 12.66
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

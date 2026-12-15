@@ -1,0 +1,68 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE incluye establecimientos fijos y semifijos. Los semifijos son puestos que se instalan y se retiran, y en la base aparecen como \"Semifijo\". No incluye el comercio ambulante que se desplaza, ni la actividad informal sin ubicación fija. Por eso cubre solo una parte del comercio en la vía pública. Tampoco lo cubren los Censos Económicos de INEGI. Si necesitas medir la informalidad, una opción es la ENOE de INEGI, que es una encuesta de empleo. Esta respuesta no usa cifras, así que no depende de una edición.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "comercio ambulante vendedores ambulantes cobertura DENUE"
+   },
+   "salida": {
+    "consulta": "comercio ambulante vendedores ambulantes cobertura DENUE",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Tamaño de los negocios, fijos y semifijos, comercio informal",
+      "texto": "El personal ocupado viene en rangos, no en conteos exactos: de «0 a 5 personas» a «251 y más personas». Un micronegocio tiene de 0 a 10 personas. El DENUE incluye establecimientos fijos y semifijos (instalaciones que no se mueven aunque sean frágiles), pero no el comercio ambulante que se desplaza ni la actividad informal sin ubicación fija, así que cubre solo en parte el comercio en vía pública.",
+      "fuente": "`semantic.establecimiento`; diccionario de datos del DENUE (INEGI); síntesis del proyecto.",
+      "puntaje": 3.301
+     },
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 2.793
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 1.171
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE incluye establecimientos fijos y semifijos. Los semifijos son puestos que se instalan y se retiran, y en la base aparecen como \"Semifijo\". No incluye el comercio ambulante que se desplaza, ni la actividad informal sin ubicación fija. Por eso cubre solo una parte del comercio en la vía pública. Tampoco lo cubren los Censos Económicos de INEGI. Si necesitas medir la informalidad, una opción es la ENOE de INEGI, que es una encuesta de empleo. Esta respuesta no usa cifras, así que no depende de una edición."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 361,
+    "tokens_cache_lectura": 35606,
+    "tokens_cache_escritura": 983
+   }
+  ],
+  "dolares": 0.00964,
+  "segundos": 5.01
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

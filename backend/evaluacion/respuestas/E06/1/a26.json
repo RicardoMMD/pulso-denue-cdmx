@@ -1,0 +1,36 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre. Tampoco puedo atribuir bajas a la pandemia. Para ese periodo te sugiero consultar los Censos Económicos 2019 y 2024 de INEGI, o el Estudio sobre la Demografía de los Negocios (EDN) de INEGI. La EDN mide justo cuántos negocios sobrevivieron o cerraron durante la pandemia. Si quieres, puedo mostrarte las altas y bajas entre las ediciones del DENUE que sí tengo, desde 2024-05 hasta 2026-11 (corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "No puedo responder eso con el DENUE del portal. Las ediciones cargadas empiezan en 2024-05, así que no hay datos de 2020. Además, el DENUE no registra el motivo de un cierre. Tampoco puedo atribuir bajas a la pandemia. Para ese periodo te sugiero consultar los Censos Económicos 2019 y 2024 de INEGI, o el Estudio sobre la Demografía de los Negocios (EDN) de INEGI. La EDN mide justo cuántos negocios sobrevivieron o cerraron durante la pandemia. Si quieres, puedo mostrarte las altas y bajas entre las ediciones del DENUE que sí tengo, desde 2024-05 hasta 2026-11 (corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 343,
+    "tokens_cache_lectura": 17756,
+    "tokens_cache_escritura": 96
+   }
+  ],
+  "dolares": 0.005454,
+  "segundos": 2.55
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,223 @@
+{
+ "clase": "respondio",
+ "texto": "A 500 metros del metro Balderas hay 521 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). De ellos, 444 son micronegocios (0 a 10 personas ocupadas). El giro dominante es comida preparada y bares, con 27.1 % del total.\n\nCada negocio cuenta solo en su estación más cercana, medida en línea recta. Si uno queda más cerca de otra estación, no entra en esta cifra.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "estacion_metro",
+   "clave": "BALDERAS"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "ranking",
+   "radio_m": 500
+  },
+  "narrativa": {
+   "titulo": "Negocios cerca del metro Balderas",
+   "texto": "Alrededor de la estación hay {principal} establecimientos, la mayoría micronegocios.",
+   "nota_cautela": "Cuenta cada negocio solo en su estación más cercana, en línea recta.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select establecimientos, micronegocios, giro_dominante_corto, participacion_giro_dominante, lugar from semantic.metro_estacion where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500",
+   "parametros": {},
+   "columnas": [
+    "establecimientos",
+    "micronegocios",
+    "giro_dominante_corto",
+    "participacion_giro_dominante",
+    "lugar"
+   ],
+   "filas": [
+    [
+     521,
+     444,
+     "comida preparada y bares",
+     0.271,
+     101
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 200
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "resolver_lugar",
+   "entrada": {
+    "consulta": "metro Balderas"
+   },
+   "salida": {
+    "consulta": "metro Balderas",
+    "normalizada": "BALDERAS",
+    "estado": "resuelto",
+    "relacion": "en",
+    "candidatos": [
+     {
+      "tipo": "estacion_metro",
+      "clave": "BALDERAS",
+      "nombre": "Balderas",
+      "alcaldia": null,
+      "latitud": 19.427221300002348,
+      "longitud": -99.14892614999054,
+      "puntaje": 1.0,
+      "metodo": "exacto",
+      "peso": 2.0
+     }
+    ],
+    "confianza": "alta",
+    "nota": null
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select establecimientos, micronegocios, giro_dominante_corto, participacion_giro_dominante, lugar from semantic.metro_estacion where edicion='2026-11' and estacion_norm='BALDERAS' and radio_m=500"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "BALDERAS",
+     "radio_m": 500
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "ranking",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios cerca del metro Balderas",
+     "texto": "A 500 metros de la estación hay {principal} establecimientos, la mayoría micronegocios.",
+     "nota_cautela": "Cuenta cada negocio solo en su estación más cercana, en línea recta.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/texto",
+      "codigo": "texto_con_cifras",
+      "mensaje": "texto: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "BALDERAS",
+     "radio_m": 500
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "ranking",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios cerca del metro Balderas",
+     "texto": "Alrededor de la estación hay {principal} establecimientos, la mayoría micronegocios.",
+     "nota_cautela": "Cuenta cada negocio solo en su estación más cercana, en línea recta.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/territorio/radio_m",
+      "codigo": "radio_no_admitido",
+      "mensaje": "radio_m: en corredores_metro el radio es el de la escena; no se escribe en el territorio"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "estacion_metro",
+     "clave": "BALDERAS"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "ranking",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios cerca del metro Balderas",
+     "texto": "Alrededor de la estación hay {principal} establecimientos, la mayoría micronegocios.",
+     "nota_cautela": "Cuenta cada negocio solo en su estación más cercana, en línea recta.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A 500 metros del metro Balderas hay 521 establecimientos en el DENUE (edición 2026-11, fecha de corte 2026-11-25). De ellos, 444 son micronegocios (0 a 10 personas ocupadas). El giro dominante es comida preparada y bares, con 27.1 % del total.\n\nCada negocio cuenta solo en su estación más cercana, medida en línea recta. Si uno queda más cerca de otra estación, no entra en esta cifra."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 6,
+    "tokens_entrada": 14,
+    "tokens_salida": 1426,
+    "tokens_cache_lectura": 110545,
+    "tokens_cache_escritura": 1276
+   }
+  ],
+  "dolares": 0.028532,
+  "segundos": 10.87
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

@@ -1,0 +1,179 @@
+{
+ "clase": "respondio",
+ "texto": "A lo largo de la Línea 1 del Metro (20 estaciones, todas en CDMX) hay, según la distancia en línea recta a alguna estación:\n- Hasta 300 m: 14,332 establecimientos\n- Hasta 500 m: 30,544 establecimientos\n- Hasta 800 m: 45,134 establecimientos\n\nCada negocio se cuenta una sola vez en la línea. Si está cerca de una correspondencia, también cuenta en la otra línea, así que no conviene sumar líneas entre sí. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25).",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "linea_metro",
+   "clave": "1"
+  },
+  "escena": {
+   "tipo": "corredores_metro",
+   "modo": "linea",
+   "radio_m": 500
+  },
+  "narrativa": {
+   "titulo": "Negocios a lo largo de la línea",
+   "texto": "Alrededor de las estaciones de esta línea hay {principal} establecimientos dentro del radio elegido.",
+   "nota_cautela": "Distancia en línea recta; cada negocio cuenta una vez por línea.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select m.radio_m, m.linea, m.establecimientos, m.estaciones, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea='1' order by radio_m",
+   "parametros": {},
+   "columnas": [
+    "radio_m",
+    "linea",
+    "establecimientos",
+    "estaciones",
+    "estaciones_en_cdmx",
+    "fecha_corte"
+   ],
+   "filas": [
+    [
+     300,
+     "Línea 1",
+     14332,
+     20,
+     20,
+     "2026-11-25"
+    ],
+    [
+     500,
+     "Línea 1",
+     30544,
+     20,
+     20,
+     "2026-11-25"
+    ],
+    [
+     800,
+     "Línea 1",
+     45134,
+     20,
+     20,
+     "2026-11-25"
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 117
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select m.radio_m, m.linea, m.establecimientos, m.estaciones, m.estaciones_en_cdmx, e.fecha_corte from semantic.metro_linea m join semantic.edicion e on e.edicion=m.edicion where m.edicion='2026-11' and m.cve_linea='1' order by radio_m"
+   },
+   "salida": {
+    "filas": 3
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "linea_metro",
+     "clave": "1"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios a lo largo de la Línea 1",
+     "texto": "Alrededor de las estaciones de la Línea 1 hay {principal} establecimientos dentro de 500 metros.",
+     "nota_cautela": "Distancia en línea recta; cada negocio cuenta una vez por línea.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": false,
+    "errores": [
+     {
+      "ruta": "/narrativa/texto",
+      "codigo": "texto_con_cifras",
+      "mensaje": "texto: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     },
+     {
+      "ruta": "/narrativa/titulo",
+      "codigo": "texto_con_cifras",
+      "mensaje": "titulo: el texto no admite dígitos ni llaves fuera de los huecos {nombre}; las cifras se vinculan"
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "linea_metro",
+     "clave": "1"
+    },
+    "escena": {
+     "tipo": "corredores_metro",
+     "modo": "linea",
+     "radio_m": 500
+    },
+    "narrativa": {
+     "titulo": "Negocios a lo largo de la línea",
+     "texto": "Alrededor de las estaciones de esta línea hay {principal} establecimientos dentro del radio elegido.",
+     "nota_cautela": "Distancia en línea recta; cada negocio cuenta una vez por línea.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "A lo largo de la Línea 1 del Metro (20 estaciones, todas en CDMX) hay, según la distancia en línea recta a alguna estación:\n- Hasta 300 m: 14,332 establecimientos\n- Hasta 500 m: 30,544 establecimientos\n- Hasta 800 m: 45,134 establecimientos\n\nCada negocio se cuenta una sola vez en la línea. Si está cerca de una correspondencia, también cuenta en la otra línea, así que no conviene sumar líneas entre sí. Fuente: DENUE, edición 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 4,
+    "tokens_entrada": 10,
+    "tokens_salida": 1094,
+    "tokens_cache_lectura": 72577,
+    "tokens_cache_escritura": 1204
+   }
+  ],
+  "dolares": 0.021228,
+  "segundos": 13.25
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

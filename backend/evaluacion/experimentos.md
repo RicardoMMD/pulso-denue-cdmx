@@ -370,3 +370,35 @@ Gastado hasta aquí: US$1.73 de US$10.
 - **Cambio:** se agrega la herramienta buscar metodología (`backend/analista/herramientas/buscar_metodologia.py`)
   sobre `backend/analista/metodologia/notas.md` (diez notas con fuente, revisadas por Ricardo el 14 dic 2026), y su
   línea en el prompt. Lo demás como E05 (con la revisión de cifras). Se compara contra E05.
+- **Versión:** commit `a48dd9b`, `claude-sonnet-5-5`, herramientas de E05 más buscar metodología, con la revisión
+  de cifras. Tres corridas.
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E05 |
+  |---|---|---|---|---|
+  | cuantitativa | 11/13 | 11/13 | 11/13 | 12, 11, 11 |
+  | metodologica | 5/5 | 5/5 | 5/5 | 4, 4, 4 |
+  | mixta | 2/4 | 0/4 | 1/4 | 1, 2, 1 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 3/3 | 2/3 | 3, 2, 3 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **26/30** | **24/30** | **24/30** | 25, 24, 24 |
+
+  Por criterio: debe_decir 10, 10 y 9 de 11 (E05: 8, 9, 9) · escena 12, 11 y 12 de 15 (E05: 13) · cifra 16, 15 y 16
+  de 17 · sin huérfanos 27/27. **D8: arreglado a23; rotos ninguno; roto débil a05.** Inestables: a01, a03, a05, a16
+  y a18. La herramienta se usó en 9 casos de la corrida 1 (las metodológicas y las mixtas). **Costo:** US$0.59 por
+  corrida (la primera, US$0.72, escribió la caché de un prefijo nuevo). **Gastado hasta aquí: unos US$8.30 de US$15.**
+- **Lectura:**
+  - **La hipótesis se cumple en lo que mide:** las metodológicas pasan a 5/5 en las tres corridas; a23 ya menciona
+    el Censo Económico 2024.
+  - **Dos efectos no previstos:**
+    - **a17 deja de dar la cifra** en las tres corridas: da los dos totales y explica que no son comparables, pero ya
+      no la diferencia. La revisión de cifras le devuelve la resta hecha a mano y, con la nota que dice que la
+      comparación «no es válida», prefiere quitarla en vez de calcularla en el SQL. El banco pide la cifra con la
+      cautela. Era inestable en E05, así que D8 no lo cuenta.
+    - **La escena se abandona más:** en a02 la llamada extra lo llevó una vez al límite de 6 y, en las otras dos, el
+      modelo respondió sin reintentar tras una escena no válida. Lo mismo en a01 y a05. Es un patrón que viene de
+      E04: el modelo recibe el error de la escena y a veces responde sin corregirla.
+  - **Lo que queda:** a09 (E07); un recordatorio para corregir la escena antes de responder, como la revisión de
+    cifras (candidato a E08); y decidir si a17 debe dar la diferencia o si basta con los dos totales y la cautela.
+- **Decisión (14 dic 2026, por delegación de Ricardo): E06 se adopta.** Cumple D8 al pie de la letra.

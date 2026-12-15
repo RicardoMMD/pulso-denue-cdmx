@@ -1,0 +1,182 @@
+{
+ "clase": "respondio",
+ "texto": "Unos 10,627 establecimientos tienen fecha de alta en el DENUE dentro del último año. Eso cuenta de diciembre de 2025 a la edición 2026-11, con fecha de corte 2026-11-25.\n\nEsta cifra mide cuándo INEGI registró el negocio, no cuándo abrió. Un negocio viejo que INEGI apenas incorporó también aparece como alta reciente. Por eso no es un conteo exacto de aperturas. Tampoco hay forma de contar cierres con certeza, porque el DENUE tarda en registrar las bajas.\n\nLa edición 2026-11 aporta pocas altas. Solo 1,019 ids nuevos o reaparecidos frente a 2026-05, y 10 bajas. INEGI dice que esa edición actualiza sobre todo a los establecimientos más grandes. Eso no significa que la ciudad haya cambiado poco.\n\nFuente: INEGI, DENUE.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Altas recientes en la ciudad",
+   "texto": "En el último año se incorporaron {principal} establecimientos al DENUE de la Ciudad de México.",
+   "nota_cautela": "La fecha de alta es cuando INEGI registra el negocio, no cuando abrió.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select count(*) filter (where fecha_alta > date '2025-11-25') as alta_ultimos_12m, count(*) filter (where fecha_alta >= date '2025-12-01') as alta_dic25_a_nov26, count(*) filter (where es_nuevo_en_edicion) as nuevos_en_2026_11 from semantic.establecimiento where edicion='2026-11'",
+   "parametros": {},
+   "columnas": [
+    "alta_ultimos_12m",
+    "alta_dic25_a_nov26",
+    "nuevos_en_2026_11"
+   ],
+   "filas": [
+    [
+     10627,
+     10627,
+     845
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 293
+  },
+  {
+   "sql": "select edicion, nuevos, bajas, comparable_con_anterior from semantic.resumen_territorio where nivel='ciudad' and edicion in ('2026-05','2026-11')",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "nuevos",
+    "bajas",
+    "comparable_con_anterior"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     9538,
+     7571,
+     true
+    ],
+    [
+     "2026-11",
+     1019,
+     10,
+     true
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 116
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "fecha de alta, altas y bajas entre ediciones"
+   },
+   "salida": {
+    "consulta": "fecha de alta, altas y bajas entre ediciones",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "Fecha de alta, altas y bajas",
+      "texto": "La fecha de alta es el mes en que el establecimiento se incorporó al DENUE, no el día que abrió: un negocio viejo que INEGI registra por primera vez tiene fecha de alta reciente. Entre dos ediciones, un establecimiento es alta si su id no estaba en la anterior (nuevo) o si vuelve tras faltar (reaparece), y es baja si estaba y ya no está. Una baja puede ser un cierre o un registro que dejó de aparecer, y el DENUE tiene rezago en las bajas. Por eso las altas y bajas miden cambios en el registro, no aperturas ni cierres exactos.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE»; `semantic.establecimiento` y `semantic.dinamica`.",
+      "puntaje": 11.817
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 4.0
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 1.884
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select count(*) filter (where fecha_alta > date '2025-11-25') as alta_ultimos_12m, count(*) filter (where fecha_alta >= date '2025-12-01') as alta_dic25_a_nov26, count(*) filter (where es_nuevo_en_edicion) as nuevos_en_2026_11 from semantic.establecimiento where edicion='2026-11'"
+   },
+   "salida": {
+    "filas": 1
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, nuevos, bajas, comparable_con_anterior from semantic.resumen_territorio where nivel='ciudad' and edicion in ('2026-05','2026-11')"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 1
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Altas recientes en la ciudad",
+     "texto": "En el último año se incorporaron {principal} establecimientos al DENUE de la Ciudad de México.",
+     "nota_cautela": "La fecha de alta es cuando INEGI registra el negocio, no cuando abrió.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Unos 10,627 establecimientos tienen fecha de alta en el DENUE dentro del último año. Eso cuenta de diciembre de 2025 a la edición 2026-11, con fecha de corte 2026-11-25.\n\nEsta cifra mide cuándo INEGI registró el negocio, no cuándo abrió. Un negocio viejo que INEGI apenas incorporó también aparece como alta reciente. Por eso no es un conteo exacto de aperturas. Tampoco hay forma de contar cierres con certeza, porque el DENUE tarda en registrar las bajas.\n\nLa edición 2026-11 aporta pocas altas. Solo 1,019 ids nuevos o reaparecidos frente a 2026-05, y 10 bajas. INEGI dice que esa edición actualiza sobre todo a los establecimientos más grandes. Eso no significa que la ciudad haya cambiado poco.\n\nFuente: INEGI, DENUE."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1355,
+    "tokens_cache_lectura": 55159,
+    "tokens_cache_escritura": 2098
+   }
+  ],
+  "dolares": 0.024327,
+  "segundos": 10.44
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

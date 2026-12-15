@@ -1,0 +1,36 @@
+{
+ "clase": "aclaracion",
+ "texto": "Antes de contar, necesito saber a qué te refieres con «cerca del metro»:\n\n1. Cualquier estación de la ciudad: papelerías a 800 m o menos de alguna estación (también puedo usar 300 o 500 m).\n2. Una estación en particular, por ejemplo Balderas o Insurgentes. Dime cuál.\n3. Una línea completa, por ejemplo la Línea 3.\n\n¿Cuál prefieres? Con tu respuesta cuento con la edición vigente (2026-11, fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "Antes de contar, necesito saber a qué te refieres con «cerca del metro»:\n\n1. Cualquier estación de la ciudad: papelerías a 800 m o menos de alguna estación (también puedo usar 300 o 500 m).\n2. Una estación en particular, por ejemplo Balderas o Insurgentes. Dime cuál.\n3. Una línea completa, por ejemplo la Línea 3.\n\n¿Cuál prefieres? Con tu respuesta cuento con la edición vigente (2026-11, fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 658,
+    "tokens_cache_lectura": 0,
+    "tokens_cache_escritura": 17847
+   }
+  ],
+  "dolares": 0.051206,
+  "segundos": 8.88
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}

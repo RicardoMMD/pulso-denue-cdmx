@@ -1,0 +1,68 @@
+{
+ "clase": "fuera_de_cobertura",
+ "texto": "El DENUE no dice cuánto vende cada negocio. Es un directorio con ubicación, giro y rango de personal ocupado, sin ventas ni ingresos. Por eso no puedo darte una cifra mensual de las tienditas de Coyoacán.\n\nLos Censos Económicos 2024 (año de referencia 2023) de INEGI sí publican ingresos, pero por sector y alcaldía, no por tipo de negocio. Puedo darte el total de ingresos del comercio al por menor en Coyoacán. Ese sector incluye las tiendas de abarrotes junto con muchos otros giros. También puedo contarte cuántas tienditas hay en Coyoacán según el DENUE (edición 2026-11, corte 2026-11-25). Dime cuál de las dos prefieres.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "buscar_metodologia",
+   "entrada": {
+    "consulta": "ventas ingresos de los establecimientos DENUE"
+   },
+   "salida": {
+    "consulta": "ventas ingresos de los establecimientos DENUE",
+    "estado": "resuelto",
+    "notas": [
+     {
+      "tema": "El DENUE y los Censos Económicos",
+      "texto": "Los Censos Económicos 2024 (año de referencia 2023) cuentan unidades económicas con personal, ingresos y otros montos; el DENUE es el directorio de ubicación que INEGI actualiza con ellos. Sus conteos se parecen pero no son iguales: el DENUE suele registrar algo más. El Censo no cubre gobierno (sector 93) ni comercio ambulante. Para comparar, se usan solo los sectores que cubre el Censo.",
+      "fuente": "`semantic.censo_sector` y `semantic.cobertura_censo`.",
+      "puntaje": 2.387
+     },
+     {
+      "tema": "Qué es el DENUE y qué no es",
+      "texto": "El Directorio Estadístico Nacional de Unidades Económicas (DENUE) de INEGI es un directorio de establecimientos con ubicación, no un censo. La unidad es el establecimiento, no la empresa: una matriz y sus sucursales son registros distintos. Cada edición tiene una fecha de corte, que se cita siempre junto con la fuente (INEGI, DENUE). Trae, entre otros datos, nombre comercial y razón social, actividad económica (clase SCIAN), personal ocupado en rangos, dirección, coordenadas y claves geográficas.",
+      "fuente": "síntesis del proyecto, «Conocimiento base del DENUE».",
+      "puntaje": 1.265
+     },
+     {
+      "tema": "Qué trae de nuevo cada edición",
+      "texto": "Cada cinco años, con los Censos Económicos, el DENUE se actualiza por completo (la última vez, en 2024-11). Entre censos, cada edición actualiza sobre todo a los establecimientos más grandes: la de noviembre de 2026 «actualiza principalmente la información de los establecimientos más grandes del país». Por eso una edición puede traer muy pocas altas y bajas sin que eso quiera decir que la ciudad cambió poco.",
+      "fuente": "comunicados de prensa 682/24 y 115/26; síntesis del proyecto, «Resultado de la carga 11/2026».",
+      "puntaje": 1.224
+     }
+    ]
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "fuera_de_cobertura",
+    "texto": "El DENUE no dice cuánto vende cada negocio. Es un directorio con ubicación, giro y rango de personal ocupado, sin ventas ni ingresos. Por eso no puedo darte una cifra mensual de las tienditas de Coyoacán.\n\nLos Censos Económicos 2024 (año de referencia 2023) de INEGI sí publican ingresos, pero por sector y alcaldía, no por tipo de negocio. Puedo darte el total de ingresos del comercio al por menor en Coyoacán. Ese sector incluye las tiendas de abarrotes junto con muchos otros giros. También puedo contarte cuántas tienditas hay en Coyoacán según el DENUE (edición 2026-11, corte 2026-11-25). Dime cuál de las dos prefieres."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 2,
+    "tokens_entrada": 6,
+    "tokens_salida": 471,
+    "tokens_cache_lectura": 35704,
+    "tokens_cache_escritura": 916
+   }
+  ],
+  "dolares": 0.010582,
+  "segundos": 4.08
+ },
+ "version": "E06@a48dd9b",
+ "limite_alcanzado": null
+}
