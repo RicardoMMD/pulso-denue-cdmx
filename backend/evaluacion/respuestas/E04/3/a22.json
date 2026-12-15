@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su ubicación y actividad (clase SCIAN). Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas cuenta una vez por cada sucursal), y varios establecimientos pueden compartir razón social.\n\nAdemás, el DENUE incluye puestos semifijos y otros negocios que quizá no sean empresas formales. Por eso, cuando decimos \"negocio\" en este portal nos referimos a un establecimiento, no a una empresa. Tampoco mide ventas ni cuántas empresas hay: solo registra el estrato de personal ocupado. Para datos de producción o ingresos conviene consultar los Censos Económicos 2024 de INEGI.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local, puesto o sitio físico donde se realiza una actividad económica, con su ubicación y actividad (clase SCIAN). Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas cuenta una vez por cada sucursal), y varios establecimientos pueden compartir razón social.\n\nAdemás, el DENUE incluye puestos semifijos y otros negocios que quizá no sean empresas formales. Por eso, cuando decimos \"negocio\" en este portal nos referimos a un establecimiento, no a una empresa. Tampoco mide ventas ni cuántas empresas hay: solo registra el estrato de personal ocupado. Para datos de producción o ingresos conviene consultar los Censos Económicos 2024 de INEGI."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 353,
+    "tokens_cache_lectura": 17400,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005278,
+  "segundos": 3.22
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

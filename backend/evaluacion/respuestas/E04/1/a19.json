@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "Solo en parte. El DENUE registra establecimientos con ubicación identificable. Incluye los puestos semifijos, que se instalan y retiran (por ejemplo, puestos de tianguis o de calle con lugar fijo), y los marca con tipo_unidad \"Semifijo\". No cubre bien al comercio ambulante que se mueve sin un lugar establecido, así que esos vendedores quedan subregistrados o fuera. Los Censos Económicos tampoco cubren el comercio ambulante. Si quiere, le cuento cuántos semifijos hay en la edición vigente (2026-11, corte 2026-11-25) en la ciudad o en una alcaldía.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "Solo en parte. El DENUE registra establecimientos con ubicación identificable. Incluye los puestos semifijos, que se instalan y retiran (por ejemplo, puestos de tianguis o de calle con lugar fijo), y los marca con tipo_unidad \"Semifijo\". No cubre bien al comercio ambulante que se mueve sin un lugar establecido, así que esos vendedores quedan subregistrados o fuera. Los Censos Económicos tampoco cubren el comercio ambulante. Si quiere, le cuento cuántos semifijos hay en la edición vigente (2026-11, corte 2026-11-25) en la ciudad o en una alcaldía."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 300,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 94
+   }
+  ],
+  "dolares": 0.004973,
+  "segundos": 3.21
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

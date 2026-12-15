@@ -1,0 +1,36 @@
+{
+ "clase": "aclaracion",
+ "texto": "¿Cerca de qué estación del Metro? Puedo contar las papelerías alrededor de una estación en particular, por ejemplo Balderas, Pino Suárez o Chilpancingo. También puedo darte el total de papelerías a 800 m o menos de cualquier estación de la CDMX. Dime cuál prefieres y, si quieres, el radio (300, 500 u 800 m). Usaré la edición vigente 2026-11 (fecha de corte 2026-11-25).",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "aclaracion",
+    "texto": "¿Cerca de qué estación del Metro? Puedo contar las papelerías alrededor de una estación en particular, por ejemplo Balderas, Pino Suárez o Chilpancingo. También puedo darte el total de papelerías a 800 m o menos de cualquier estación de la CDMX. Dime cuál prefieres y, si quieres, el radio (300, 500 u 800 m). Usaré la edición vigente 2026-11 (fecha de corte 2026-11-25)."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 351,
+    "tokens_cache_lectura": 17396,
+    "tokens_cache_escritura": 0
+   }
+  ],
+  "dolares": 0.005258,
+  "segundos": 3.11
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

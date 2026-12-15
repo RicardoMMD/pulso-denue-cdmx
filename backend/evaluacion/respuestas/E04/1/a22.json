@@ -1,0 +1,36 @@
+{
+ "clase": "respondio",
+ "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y giro. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas aparece varias veces, una por sucursal), y una misma persona o razón social puede operar varios.\n\nAdemás:\n- Incluye negocios muy pequeños, puestos semifijos y a veces unidades sin registro formal; por eso no equivale a «empresas registradas».\n- El tamaño se mide por rangos de personal ocupado, no por ventas.\n- Contar filas del DENUE es contar establecimientos, no empresas ni dueños.\n\nSi quieres, te doy una cifra concreta (edición vigente 2026-11, corte 2026-11-25) de establecimientos en una alcaldía o colonia.",
+ "estado": null,
+ "consultas": [],
+ "herramientas": [
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "No. En el DENUE la unidad es el establecimiento: un local o sitio físico donde se realiza una actividad económica, con su ubicación y giro. Una empresa puede tener muchos establecimientos (por ejemplo, una cadena de tiendas aparece varias veces, una por sucursal), y una misma persona o razón social puede operar varios.\n\nAdemás:\n- Incluye negocios muy pequeños, puestos semifijos y a veces unidades sin registro formal; por eso no equivale a «empresas registradas».\n- El tamaño se mide por rangos de personal ocupado, no por ventas.\n- Contar filas del DENUE es contar establecimientos, no empresas ni dueños.\n\nSi quieres, te doy una cifra concreta (edición vigente 2026-11, corte 2026-11-25) de establecimientos en una alcaldía o colonia."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 1,
+    "tokens_entrada": 4,
+    "tokens_salida": 360,
+    "tokens_cache_lectura": 17305,
+    "tokens_cache_escritura": 95
+   }
+  ],
+  "dolares": 0.005576,
+  "segundos": 3.04
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}

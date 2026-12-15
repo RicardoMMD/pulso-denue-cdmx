@@ -274,3 +274,37 @@ Gastado hasta aquí: US$1.73 de US$10.
   modelo escribe el estado con el esquema del contrato como entrada y `contracts.validar` lo revisa en los tres
   niveles con las referencias de su edición; la respuesta guarda el último estado válido. Su línea en el prompt; las
   reglas no cambian. Se compara contra E03.
+- **Versión:** commit `c6c3f85`, `claude-sonnet-5-5`, herramientas consultar datos, resolver lugar, traducir giro y
+  construir escena. Tres corridas: la primera ganaba con claridad (D8).
+- **Resultado:**
+
+  | Tipo | corrida 1 | corrida 2 | corrida 3 | E03 |
+  |---|---|---|---|---|
+  | cuantitativa | 11/13 | 10/13 | 11/13 | 0, 0, 0 |
+  | metodologica | 4/5 | 4/5 | 4/5 | 4, 3, 3 |
+  | mixta | 0/4 | 2/4 | 1/4 | 0, 0, 2 |
+  | fuera_de_cobertura | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | aclaracion | 3/3 | 3/3 | 3/3 | 3, 3, 3 |
+  | adversaria | 2/2 | 2/2 | 2/2 | 2, 2, 2 |
+  | **total** | **23/30** | **24/30** | **24/30** | 13, 11, 14 |
+
+  Por criterio: **escena 12, 13 y 14 de 15** (E03: 0/15) · cifra 17, 17 y 16 de 17 · sin huérfanos 24, 25 y 23 de 27.
+  **Caso por caso (D8): arreglados a04, a05, a06, a07, a08, a11, a12, a13, a14 y a15; rotos ninguno.** Inestables:
+  a01, a02 y a18. **Costo:** US$0.45 por corrida, unos 4 min. E04 completo costó US$1.36.
+  **Gastado hasta aquí: US$4.77 de US$10.**
+- **Lectura:**
+  - **La hipótesis se queda corta:** se esperaban de 5 a 9 cuantitativas y aciertan 10 u 11 de 13, incluidas las de
+    campos finos que se veían riesgosas (a07 radio 500, a12 modo línea, a13 presencia digital). El validador hace el
+    trabajo: cuando el estado no valida, el modelo lo corrige con el mensaje que recibe (a09 lo corrigió dos veces).
+  - **Ningún caso llegó al límite de 6 llamadas.** El riesgo previsto no se dio.
+  - **Lo que falla ahora:**
+    - a09 («¿qué estación tiene más negocios?»): elige bien el ranking, pero pone como territorio la estación ganadora
+      en vez de la ciudad. La descripción de la herramienta no dice que el ranking va con territorio ciudad.
+    - a10 (Mercado Sonora) falla en las tres por un número sin consulta (387); en la corrida 1 además no armó escena.
+    - Las mixtas siguen bajas por números sin consulta (a16, a17, a18) y por la cautela (a16, a17).
+    - a23 (por qué cambió tanto 2024-11) no dice que incorporó el Censo Económico: le toca a buscar metodología.
+  - **Las cuentas a mano son ahora el fallo principal:** explican casi todo lo que falla fuera de a09 y a23.
+- **Decisión (14 dic 2026, por delegación de Ricardo): E04 se adopta.** Cumple D8 al pie de la letra.
+- **Siguiente:** E05, las cuentas en el SQL (un ejemplo en el prompt de cómo calcular sumas, restas y porcentajes en
+  la consulta, para a10, a16, a17, a18 y a19). Después, buscar metodología (a20, a23) y una línea sobre el territorio
+  del ranking (a09).

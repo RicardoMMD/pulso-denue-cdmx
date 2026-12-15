@@ -1,0 +1,123 @@
+{
+ "clase": "respondio",
+ "texto": "En la edición 2026-11 del DENUE (corte 25 de noviembre de 2026), 10,627 establecimientos de la Ciudad de México tienen fecha de alta de diciembre de 2025 en adelante, es decir, del último año. La ciudad tiene 463,738 establecimientos en total.\n\nOtra forma de verlo: 8,291 establecimientos aparecieron por primera vez en las dos últimas ediciones. De ellos, 7,446 son de 2026-05 y 845 son de 2026-11.\n\nTen en cuenta que la fecha de alta es el mes en que INEGI registró el negocio. No siempre es su apertura real, y el DENUE puede tardar en reflejar los negocios nuevos. Por eso las dos cifras no coinciden y ninguna cuenta aperturas exactas.",
+ "estado": {
+  "contrato": 1,
+  "edicion": "2026-11",
+  "territorio": {
+   "tipo": "ciudad",
+   "clave": "09"
+  },
+  "escena": {
+   "tipo": "ciudad_de_luz"
+  },
+  "narrativa": {
+   "titulo": "Negocios nuevos en la ciudad",
+   "texto": "La ciudad registra {principal} establecimientos en la edición vigente del DENUE.",
+   "nota_cautela": "La fecha de alta es el mes en que INEGI registró el negocio, no necesariamente su apertura real.",
+   "principal": {
+    "medida": "establecimientos"
+   }
+  }
+ },
+ "consultas": [
+  {
+   "sql": "select edicion, count(*) filter (where es_nuevo_en_edicion) nuevos, count(*) filter (where es_nuevo_en_edicion and fecha_alta >= date '2025-11-01') nuevos_alta_ult12, count(*) filter (where fecha_alta >= date '2025-12-01') alta_12m, count(*) total from semantic.establecimiento where edicion in ('2026-05','2026-11') group by edicion order by edicion",
+   "parametros": {},
+   "columnas": [
+    "edicion",
+    "nuevos",
+    "nuevos_alta_ult12",
+    "alta_12m",
+    "total"
+   ],
+   "filas": [
+    [
+     "2026-05",
+     7446,
+     7386,
+     9625,
+     462729
+    ],
+    [
+     "2026-11",
+     845,
+     834,
+     10627,
+     463738
+    ]
+   ],
+   "truncada": false,
+   "error": null,
+   "ms": 561
+  }
+ ],
+ "herramientas": [
+  {
+   "herramienta": "consultar_datos",
+   "entrada": {
+    "sql": "select edicion, count(*) filter (where es_nuevo_en_edicion) nuevos, count(*) filter (where es_nuevo_en_edicion and fecha_alta >= date '2025-11-01') nuevos_alta_ult12, count(*) filter (where fecha_alta >= date '2025-12-01') alta_12m, count(*) total from semantic.establecimiento where edicion in ('2026-05','2026-11') group by edicion order by edicion"
+   },
+   "salida": {
+    "filas": 2
+   },
+   "error": null,
+   "consulta": 0
+  },
+  {
+   "herramienta": "construir_escena",
+   "entrada": {
+    "contrato": 1,
+    "edicion": "2026-11",
+    "territorio": {
+     "tipo": "ciudad",
+     "clave": "09"
+    },
+    "escena": {
+     "tipo": "ciudad_de_luz"
+    },
+    "narrativa": {
+     "titulo": "Negocios nuevos en la ciudad",
+     "texto": "La ciudad registra {principal} establecimientos en la edición vigente del DENUE.",
+     "nota_cautela": "La fecha de alta es el mes en que INEGI registró el negocio, no necesariamente su apertura real.",
+     "principal": {
+      "medida": "establecimientos"
+     }
+    }
+   },
+   "salida": {
+    "valido": true
+   },
+   "error": null,
+   "consulta": null
+  },
+  {
+   "herramienta": "responder",
+   "entrada": {
+    "clase": "respondio",
+    "texto": "En la edición 2026-11 del DENUE (corte 25 de noviembre de 2026), 10,627 establecimientos de la Ciudad de México tienen fecha de alta de diciembre de 2025 en adelante, es decir, del último año. La ciudad tiene 463,738 establecimientos en total.\n\nOtra forma de verlo: 8,291 establecimientos aparecieron por primera vez en las dos últimas ediciones. De ellos, 7,446 son de 2026-05 y 845 son de 2026-11.\n\nTen en cuenta que la fecha de alta es el mes en que INEGI registró el negocio. No siempre es su apertura real, y el DENUE puede tardar en reflejar los negocios nuevos. Por eso las dos cifras no coinciden y ninguna cuenta aperturas exactas."
+   },
+   "salida": null,
+   "error": null,
+   "consulta": null
+  }
+ ],
+ "edicion": "2026-11",
+ "fecha_corte": "2026-11-25",
+ "costo": {
+  "por_modelo": [
+   {
+    "modelo": "claude-sonnet-5-5",
+    "llamadas": 3,
+    "tokens_entrada": 8,
+    "tokens_salida": 1298,
+    "tokens_cache_lectura": 52641,
+    "tokens_cache_escritura": 1077
+   }
+  ],
+  "dolares": 0.020953,
+  "segundos": 13.49
+ },
+ "version": "E04@c6c3f85",
+ "limite_alcanzado": null
+}
