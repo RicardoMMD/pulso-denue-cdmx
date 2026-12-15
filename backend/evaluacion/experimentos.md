@@ -186,3 +186,18 @@ Gastado hasta aquí: US$1.73 de US$10.
   además por la cifra, porque respondieron con la lectura anterior). Totales sin cambio: E00 10, 10, 11; E01 14, 14,
   13; E02 13, 12, 13.
 - **Edición de comparación del portal (D1 de H07): 05/2026**, la inmediata anterior.
+
+## E03 · 14 dic 2026 · + traducir giro
+
+- **Hipótesis (escrita antes de correr):**
+  - **a01 (fondas en la Roma) acierta la cifra (492):** el glosario devuelve 722511 y 722518 como grupo. En E02
+    falla en las tres corridas porque cuenta solo una clase o busca «fonda» en el nombre.
+  - **El diagnóstico de clases sube** en los 7 casos con giro (a01, a03, a05, a06, a08, a11, a14): las clases se leen
+    de la salida de la herramienta, que es exacta. En E02 acertaba entre 3 y 4 de 7 por corrida.
+  - **Lo que no cambia:** las cuantitativas siguen en 0 por la escena; metodológicas, fuera de cobertura y
+    adversarias no deberían moverse. a03 (papelerías cerca del metro) sigue pidiendo aclaración.
+  - **Riesgo:** una llamada más en los casos con lugar y giro (a08, a11, a14) puede acercarlos al límite de 6
+    llamadas. El costo sube poco (Haiku, centavos) y la primera pregunta tarda ~12 s más por cargar el modelo.
+- **Cambio:** se agrega la herramienta traducir giro, mudada de `traducir-giro/` a `backend/analista/herramientas/`,
+  y su línea en la lista de herramientas del prompt. Las reglas no cambian. Su descripción dice que el código va en
+  `establecimiento.clase_scian_2023`. Se compara contra E02 (misma edición).
