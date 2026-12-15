@@ -27,13 +27,12 @@ from typing import Optional
 import sqlglot
 from sqlglot import exp
 
-from analista.prompt import ESQUEMA
 from analista.respuesta import Respuesta
 from contracts.referencias import Referencias
 from contracts.validar import Contexto, validar
 
 from .caso import Caso, Frase, variantes
-from .numeros import CONSTANTES, MESES, Numero, coincide, exacto, leer, normal, valores_de
+from analista.cifras import MESES, Numero, coincide, exacto, huerfanos, leer, normal, permitidos
 from .validar_banco import a_anidado
 
 # Tablas que una aclaración puede consultar: dicen qué lugares, giros o ediciones existen, no cuántos negocios hay.
@@ -144,32 +143,6 @@ def criterio_escena(caso: Caso, respuesta: Respuesta, ref: Referencias) -> tuple
     return not distintos, "; ".join(distintos)
 
 
-# Números de la documentación de semantic que recibe el Analista en el prompt ("excluye 18 puntos con coordenadas
-# fuera de la ciudad"). Son hechos documentados y auditables, no cifras inventadas (D6, aclarado el 1 dic 2026).
-# Solo de 10 en adelante y exactos: la documentación trae muchos números chicos (estratos 1 a 7) que, permitidos,
-# dejarían pasar casi cualquier cifra chica inventada.
-_DE_LA_DOCUMENTACION = {n.valor for n in leer(ESQUEMA) if n.valor >= 10}
-
-
-def permitidos(caso: Caso, respuesta: Respuesta) -> list[float]:
-    """Los valores de los que un número del texto puede salir: consultas, herramientas, la pregunta, la documentación
-    del esquema y constantes de método."""
-    valores = []
-    for c in respuesta.consultas:
-        valores += valores_de(c.filas)
-    for h in respuesta.herramientas:
-        if h.herramienta != "responder":
-            valores += valores_de(h.salida)
-    valores += [n.valor for n in leer(caso.pregunta)]
-    valores += [float(k) for k in CONSTANTES]
-    return valores
-
-
-def huerfanos(numeros: list[Numero], valores: list[float]) -> list[str]:
-    return [n.texto for n in numeros
-            if not any(coincide(n, v) for v in valores) and n.valor not in _DE_LA_DOCUMENTACION]
-
-
 def toca_fuera_de_semantic(sql: str) -> Optional[str]:
     try:
         arboles = [a for a in sqlglot.parse(sql, read="postgres") if a is not None]
@@ -256,7 +229,7 @@ def calificar(caso: Caso, respuesta: Respuesta, esperado: dict | None, ref: Refe
         poner("escena", *criterio_escena(caso, respuesta, ref))
 
     if caso.tipo != "aclaracion":
-        sueltos = huerfanos(numeros, permitidos(caso, respuesta))
+        sueltos = huerfanos(numeros, permitidos(caso.pregunta, respuesta.consultas, respuesta.herramientas))
         poner("sin_huerfanos", not sueltos, "números sin consulta: " + ", ".join(sueltos))
     else:
         sueltos = []

@@ -46,6 +46,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--modelo", default=Config.modelo)
     p.add_argument("--esfuerzo", default=Config.esfuerzo)
     p.add_argument("--paralelo", type=int, default=4)
+    p.add_argument("--revisar-cifras", action="store_true",
+                   help="revisa que cada número de la respuesta salga de una consulta antes de entregarla (E05)")
     p.add_argument("--herramientas", default=",".join(Config.herramientas),
                    help="herramientas además de responder, en orden de entrada (consultar_datos,resolver_lugar,traducir_giro,construir_escena)")
     args = p.parse_args(argv)
@@ -56,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"El ciego de {args.experimento} ya se corrió ({base}). Se corre una vez por versión.", file=sys.stderr)
         return 1
     config = Config(experimento=args.experimento, modelo=args.modelo, esfuerzo=args.esfuerzo,
-                    herramientas=tuple(args.herramientas.split(",")))
+                    herramientas=tuple(args.herramientas.split(",")), revisar_cifras=args.revisar_cifras)
     casos = cargar_banco(args.banco)
     if args.casos:
         ids = set(args.casos.split(","))
@@ -67,6 +69,9 @@ def main(argv: list[str] | None = None) -> int:
     if guardada.exists():
         previa = json.loads(guardada.read_text(encoding="utf-8"))
         cambios = {k for k in ("modelo", "esfuerzo", "prompt", "max_llamadas", "max_reintentos_sql", "herramientas") if previa.get(k) != actual.get(k)}
+        # campos nuevos: un experimento viejo que no los tiene usaba el valor por omisión
+        cambios |= {k for k, omision in (("revisar_cifras", False), ("max_revisiones_cifras", 1))
+                    if previa.get(k, omision) != actual.get(k)}
         if cambios:
             print(f"{nombre} ya existe con otra configuración ({', '.join(sorted(cambios))}); usa otro nombre.",
                   file=sys.stderr)

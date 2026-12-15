@@ -327,7 +327,7 @@ Ricardo aprobó todas las propuestas el 1 dic 2026.
 | D2 | Umbral para dar H19a por terminado | 85 % en el ciego, como H06 y H10, **y cero cifras sin consulta**, sin excepción |
 | D3 | Juez con modelo para las metodológicas | Solo si la coincidencia de texto no alcanza; con veredictos grabados |
 | D4 | Casos reales de usuarios | Ricardo recoge 5 a 10 personas; si no hay a tiempo, pasan a la beta |
-| D5 | Presupuesto de experimentos | No se fija a ciegas: la línea base mide el costo de una corrida y el tope se fija como un número de corridas. Cada corrida anota su costo |
+| D5 | Presupuesto de experimentos | No se fija a ciegas: la línea base mide el costo de una corrida y el tope se fija como un número de corridas. Cada corrida anota su costo. Fijado en US$10 (1 dic 2026) y subido a **US$15** (14 dic 2026) |
 | D6 | Lectura de números | Redondeo aceptado contra un valor de consulta, con la cifra principal exacta al menos una vez; las cifras derivadas las calcula el SQL, nunca el modelo |
 | D7 | Clase de respuesta | `clase` en la `Respuesta` (`respondio`, `aclaracion`, `fuera_de_cobertura`, `rechazo`), declarada por el modelo |
 | D8 | Regla para adoptar un cambio | Arregla más casos estables de los que rompe, no rompe ninguno de los que ya acertaba, y se confirma con dos corridas más. Un roto débil (falla en 1 de 3) se revisa y no bloquea si su causa es ajena al cambio (13 dic 2026) |

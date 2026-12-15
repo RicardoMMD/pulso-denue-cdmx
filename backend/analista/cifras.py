@@ -1,4 +1,8 @@
-"""Lectura de números en el texto de una respuesta (D6), sin modelo: reglas explícitas que se pueden auditar.
+"""Cifras con respaldo (D6): lectura de números en un texto y la regla de que cada uno salga de una consulta, una
+herramienta, la pregunta o la documentación. Sin modelo: reglas explícitas que se pueden auditar.
+
+La usan el Analista, que revisa su respuesta antes de entregarla (E05), y el calificador del banco: así los dos
+aplican exactamente la misma regla. Se mudó de `evaluacion/numeros.py` el 14 dic 2026.
 
 Cada número leído trae su valor y su *precisión*: la unidad de la última cifra que el texto muestra. «2,987» tiene
 precisión 1 (está completo); «3 mil», «casi 3 000» y «3,000» tienen precisión 1000; «2.99 mil», 10; «51.9 %», 0.1.
@@ -148,3 +152,41 @@ def valores_de(datos) -> list[float]:
         for v in datos:
             salida += valores_de(v)
     return salida
+
+
+# --- Respaldo de las cifras de una respuesta -------------------------------------------------------------------
+
+# Números de la documentación de semantic que recibe el Analista en el prompt ("excluye 18 puntos con coordenadas
+# fuera de la ciudad"). Son hechos documentados y auditables, no cifras inventadas (D6, aclarado el 1 dic 2026).
+# Solo de 10 en adelante y exactos: la documentación trae muchos números chicos (estratos 1 a 7) que, permitidos,
+# dejarían pasar casi cualquier cifra chica inventada.
+def _de_la_documentacion() -> set[float]:
+    from analista.prompt import ESQUEMA
+    return {n.valor for n in leer(ESQUEMA) if n.valor >= 10}
+
+
+_DE_LA_DOCUMENTACION = _de_la_documentacion()
+
+
+def permitidos(pregunta: str, consultas, herramientas) -> list[float]:
+    """Los valores de los que un número del texto puede salir: consultas, herramientas, la pregunta, la documentación
+    del esquema y constantes de método. `consultas` y `herramientas` son las de la Respuesta (Consulta y Llamada)."""
+    valores = []
+    for c in consultas:
+        valores += valores_de(c.filas)
+    for h in herramientas:
+        if h.herramienta != "responder":
+            valores += valores_de(h.salida)
+    valores += [n.valor for n in leer(pregunta)]
+    valores += [float(k) for k in CONSTANTES]
+    return valores
+
+
+def huerfanos(numeros: list[Numero], valores: list[float]) -> list[str]:
+    return [n.texto for n in numeros
+            if not any(coincide(n, v) for v in valores) and n.valor not in _DE_LA_DOCUMENTACION]
+
+
+def sin_respaldo(texto: str, pregunta: str, consultas, herramientas) -> list[str]:
+    """Los números del texto que no salen de ninguna consulta, herramienta, de la pregunta ni de la documentación."""
+    return huerfanos(leer(texto), permitidos(pregunta, consultas, herramientas))

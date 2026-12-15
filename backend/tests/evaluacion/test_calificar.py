@@ -7,7 +7,7 @@ from analista.respuesta import Consulta, Llamada, Respuesta, Uso
 from contracts.referencias import cargar
 from evaluacion.caso import Caso
 from evaluacion.calificar import calificar
-from evaluacion.numeros import leer
+from analista.cifras import leer
 
 REF = cargar("2026-05")
 FECHA = "2026-05-20"
@@ -312,7 +312,7 @@ def test_codigo_de_sector_con_su_nombre_no_es_cifra():
 
 def test_no_debe_decir_respeta_la_negacion():
     from evaluacion.calificar import afirma
-    from evaluacion.numeros import normal
+    from analista.cifras import normal
     assert not afirma(normal("No se puede decir que cerraron 17,877 negocios."), "cerraron")
     assert not afirma(normal("Eso no significa que desaparecieran."), "desaparecieran")
     assert afirma(normal("Cerraron 17,877 negocios."), "cerraron")

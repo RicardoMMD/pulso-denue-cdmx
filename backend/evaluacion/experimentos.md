@@ -308,3 +308,22 @@ Gastado hasta aquí: US$1.73 de US$10.
 - **Siguiente:** E05, las cuentas en el SQL (un ejemplo en el prompt de cómo calcular sumas, restas y porcentajes en
   la consulta, para a10, a16, a17, a18 y a19). Después, buscar metodología (a20, a23) y una línea sobre el territorio
   del ranking (a09).
+
+**Decisiones de Ricardo (14 dic 2026), para corregir lo que falla en E04:**
+- **D5, presupuesto del subproyecto: sube a US$15** (gastado: US$4.77).
+- Orden: E05 revisión de cifras al responder; E06 buscar metodología, con notas que redacta Claude y revisa Ricardo
+  antes de correr; E07 territorio del ranking. Después, el repaso en `laboratorio/analista.html`.
+
+## E05 · 14 dic 2026 · + revisión de cifras al responder
+
+- **Hipótesis (escrita antes de correr):**
+  - **Sin huérfanos sube de 23-25 a 26-27 de 27.** Cuando el modelo llama a responder, el sistema le devuelve una
+    vez los números sin respaldo. En la prueba corta (a10, a18) los dos se corrigieron al primer reintento.
+  - **a10 y a18 pasan de fallo a acierto**, y las mixtas suben (a16, a17 dependen también de la cautela).
+  - **Riesgos:** el modelo puede quitar cifras que el banco sí pide en lugar de calcularlas (en la prueba corta
+    quitó las dos); hay que vigilar el criterio cifra. Un turno más en los casos que se devuelven sube un poco el costo.
+  - **Lo que no cambia:** escena, clases y los casos que ya acertaban.
+- **Cambio:** la regla D6 se muda del calificador al Analista (`analista/cifras.py`, antes `evaluacion/numeros.py`),
+  y los dos la usan. Con `revisar_cifras`, el ciclo revisa el texto de responder con `sin_respaldo` y, si hay números
+  sueltos, lo devuelve una vez con el mensaje de calcularlos en SQL o quitarlos. Prompt y herramientas, como E04.
+  Se compara contra E04.

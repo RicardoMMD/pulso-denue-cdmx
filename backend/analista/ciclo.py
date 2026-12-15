@@ -14,6 +14,7 @@ from pathlib import Path
 
 import anthropic
 
+from analista.cifras import sin_respaldo
 from analista.herramientas import construir_escena, consultar_datos, resolver_lugar, traducir_giro
 from analista.prompt import BASE, EDICION_VIGENTE, FECHA_CORTE, RESPONDER, huella, sistema
 from analista.respuesta import Consulta, Llamada, Respuesta, Uso, UsoModelo
@@ -38,6 +39,8 @@ class Config:
     max_tokens: int = 16000
     max_turnos: int = 12          # tope duro de vueltas al modelo, por si algo no cierra
     herramientas: tuple[str, ...] = BASE   # en el orden en que entraron (plan, "Las herramientas")
+    revisar_cifras: bool = False  # E05: antes de entregar, revisa que cada número salga de una consulta (D6)
+    max_revisiones_cifras: int = 1
 
     def a_dict(self) -> dict:
         return {**self.__dict__, "herramientas": list(self.herramientas), "prompt": huella(self.herramientas)}
@@ -143,6 +146,7 @@ def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) 
     texto_sistema = sistema(config.herramientas)
     final: dict | None = None
     recordado = False
+    revisiones = 0
 
     for _ in range(config.max_turnos):
         r = client.beta.messages.create(
@@ -180,8 +184,22 @@ def responder(pregunta: str, conn, client: anthropic.Anthropic, config: Config) 
         resultados = []
         for b in usos_herramienta:
             if b.name == "responder":
-                final = dict(b.input)
-                estado.llamadas.append(Llamada(herramienta="responder", entrada=dict(b.input)))
+                entrada = dict(b.input)
+                sueltos = (sin_respaldo(entrada.get("texto", ""), pregunta, estado.consultas, estado.llamadas)
+                           if config.revisar_cifras and revisiones < config.max_revisiones_cifras else [])
+                if sueltos:
+                    # No se entrega: se devuelve una vez para que calcule esos números en SQL o los quite (E05).
+                    revisiones += 1
+                    msg = (f"Estos números de tu texto no salen de ninguna consulta ni herramienta: "
+                           f"{', '.join(sueltos)}. Si son sumas, restas o porcentajes, calcúlalos con una consulta "
+                           f"(por ejemplo sum(...), a - b o round(100.0 * a / b, 1)); si no hacen falta, quítalos. "
+                           f"Luego vuelve a llamar a responder.")
+                    estado.llamadas.append(Llamada(herramienta="responder", entrada=entrada,
+                                                   error="cifras sin consulta: " + ", ".join(sueltos)))
+                    resultados.append({"type": "tool_result", "tool_use_id": b.id, "content": msg, "is_error": True})
+                    continue
+                final = entrada
+                estado.llamadas.append(Llamada(herramienta="responder", entrada=entrada))
                 resultados.append({"type": "tool_result", "tool_use_id": b.id, "content": "Entregado."})
             elif b.name == "consultar_datos":
                 texto, es_error = _usar_consultar(estado, conn, dict(b.input), config)
