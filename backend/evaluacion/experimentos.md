@@ -439,3 +439,7 @@ Gastado hasta aquí: US$1.73 de US$10.
     - **a17** da la diferencia en una de tres corridas; en las otras quita la resta que la revisión le devuelve.
     - a02 y a03, cautela o lecturas en una de tres.
 - **Decisión (14 dic 2026, por delegación de Ricardo): E07 se adopta.** Cumple D8 al pie de la letra.
+
+**Pausa del afinado (14 dic 2026, decisión de Ricardo):** el afinado del Analista se retoma después; el desarrollo
+sigue con la ruta Ciudad (H13). Quedan pendientes: E08 (escenas abandonadas), qué debe dar a17 y la corrida ciega,
+que autoriza Ricardo. Estado al pausar: E07, 26 a 29 de 30 en el banco de ajuste; gastado ~US$9.95 de US$15.
